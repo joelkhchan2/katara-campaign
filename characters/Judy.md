@@ -3,7 +3,7 @@
 **Player:** Katara (13). New to the game: two sessions in two years before this campaign. **Class:** Elven fighter, level 3. **Subclass:** not chosen yet. No character sheet on file.
 
 ## Background
-- A Christmas elf. Her family left the North Pole and runs a bookshop in Waterdeep. Session 2 opened in that shop.
+- A Christmas elf. Her family left the North Pole and runs a bookshop in Waterdeep called **Wrapped and Read**, where every book gets wrapped in ribbon. Session 2 opened in that shop.
 - Met Dormir in Session 1 in the Baldur's Gate marketplace while fighting unstable unicorns. They are friends.
 - Gabrielle's Session 2 notes say Judy may know where Starsilver could be found.
 

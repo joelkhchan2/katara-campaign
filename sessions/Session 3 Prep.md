@@ -6,17 +6,20 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 - Players: Judy (Katara), Dormir (Gabrielle), Levi's new character (Levi is 9 and new). Lyric and Priscilla sit this one out.
 - 3 hours with a 15-minute break. 2014 rules. Level 3. Death saves are "unconscious saves" for Levi's first sessions.
 - Base reason: fame and chaos. The bookshop is overrun, Dormir needs a forge, and Levi walks in looking for a place.
-- Bryan Statereal, a real estate agent, shows five listings. They pick one, the owner will give it away if the creatures go, and the crawl is the price.
+- Bryan Listington (renamed from an earlier pun, based loosely on a real agent Joel knows), a real estate agent, shows five listings. They pick one, the owner will give it away if the creatures go, and the crawl is the price.
 - All five listings are built: Lantern House, Thimble Cottage, Skyglass Tower, Cloud-Moored Teahouse, Upside-Down House.
-- Clue D: the unstable creatures recover when the Hawk leaves (planted in the Clarion and in the Lantern House finale).
-- The Wonders hint: the Clarion lists the six as rumor and says a scholar thinks they "may once have been one powerful artifact." The Breaking stays GM only.
+- Clue D: the unstable creatures recover when the Hawk leaves (planted in the Gate & Ledger and in the Lantern House finale).
+- The Wonders hint: the Gate & Ledger lists the six as rumor and says a scholar thinks they "may once have been one powerful artifact." The Breaking stays GM only.
 - Closing beat: six lead cards. The table chooses what to chase next.
 - Levi's sheets: Champion Fighter, Battle Master Fighter, Barbarian (Eagle), Rogue (Thief), Ranger (bird companion), Artificer (Armorer).
+
+- Newspaper: *The Gate & Ledger* (the same paper that printed Session 2's "Midwinter Mayhem" hydra story), Waterdeep edition, with a correction callback. Delivered by Squawk, a gossiping pigeon who gives the highlights as a recap for Levi. Reporter: Nosey Nora Notebook.
+- Names: the bookshop is **Wrapped and Read** on **Wobble Lane**. The glow-crabs are **Sir Pinchley and his Four Cousins** (5 crabs). The enchanted spoons are the **Teaspoon Brigade**. Listing names stay as they are.
 
 ## Shape
 | Time | Beat |
 |---|---|
-| 0:00 to 0:20 | Setup and the Clarion |
+| 0:00 to 0:20 | Setup and the Gate & Ledger |
 | 0:20 to 0:40 | The overrun bookshop |
 | 0:40 to 1:00 | Bryan and the listings |
 | 1:00 to 1:15 | The catch |

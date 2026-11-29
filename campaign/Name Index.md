@@ -24,8 +24,9 @@ Check here before reusing a name. **Played** means it happened at the table. Any
 ## Session 3 NPCs (planned)
 | Name | Who |
 |---|---|
-| Bryan Statereal | A cheerful real estate agent who shows the party five listings. |
-| Marta Fenwick | A loud reporter with a tiny pencil. |
+| Bryan Listington | A cheerful real estate agent who shows the party five listings. |
+| Nosey Nora Notebook | The Gate & Ledger's Waterdeep correspondent, with a loud voice and a tiny pencil. |
+| Squawk | A fat pigeon who delivers the Gate & Ledger and gives gossipy highlights. |
 
 ## Villains
 | Name | Who |
@@ -34,10 +35,12 @@ Check here before reusing a name. **Played** means it happened at the table. Any
 | Noelle | Spelled "Noel" in Gabrielle's notes. Fought the party, not redeemed. In Christmas jail. |
 
 ## Places
+**Wrapped and Read** is Judy's family bookshop on Wobble Lane in Waterdeep, run by a family of ex-Christmas elves who wrap every book in ribbon.
+
 Waterdeep (Judy's bookshop), Baldur's Gate (the Session 1 marketplace), the Stable (Feywild demiplane), the North Pole (Santa's office, the stables, the emergency bunker), Christmas jail, the Amberspire Mountains.
 
 ## Bases (Session 3, one will be chosen)
-The Lantern House, Thimble Cottage, the Skyglass Tower, the Cloud-Moored Teahouse and the Upside-Down House. Quill Lane is where Judy's family bookshop stands. See `locations/`.
+The Lantern House, Thimble Cottage, the Skyglass Tower, the Cloud-Moored Teahouse and the Upside-Down House. Wobble Lane is where Judy's family bookshop stands. See `locations/`.
 
 ## Items
 The Horn, the Star, the Vial, Starsilver. See `Six Wonders.md`.
