@@ -21,6 +21,11 @@ Check here before reusing a name. **Played** means it happened at the table. Any
 | Pib | Keeper of the list and security. May hold the bunker key. |
 | Rudolph | Immune to the night madness. |
 
+## Session 3 NPCs (planned)
+| Name | Who |
+|---|---|
+| Bryan Statereal | A cheerful real estate agent who shows the party five listings. |
+
 ## Villains
 | Name | Who |
 |---|---|
