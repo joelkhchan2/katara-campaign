@@ -1,83 +1,39 @@
-# Session 3 Prep: Settling In
+# Session 3 Prep: Gawkers and Gables
 
-An interlude. The party gets a base, each PC gets a backstory beat, there is one short silly fight to refresh combat, and the session ends on an open Hawk clue. Estimated 3 to 4 hours.
-Level: 3 (they levelled at the end of Session 2). Tone: mostly comedy and mystery, with a little wonder. PG, no evil or paranormal threats.
+The full run-ready material is in `sessions/session-3-companion.html`. This doc holds the decisions and the shape.
 
-## Where things stand (DM only)
-- Level 3. Judy, Dormir, Lyric.
-- The Hawk holds the Horn and the Vial. Santa keeps the Star. Dormir has Starsilver.
-- Noelle is in Christmas jail.
-- Nobody knows what The Hawk plans next. Katara likes the Hawk story and wants to learn more.
-- The party has around 10 gp and a few Session 2 items.
+## Decisions (Joel)
+- Players: Judy (Katara), Dormir (Gabrielle), Levi's new character (Levi is 9 and new). Lyric and Priscilla sit this one out.
+- 3 hours with a 15-minute break. 2014 rules. Level 3. Death saves are "unconscious saves" for Levi's first sessions.
+- Base reason: fame and chaos. The bookshop is overrun, Dormir needs a forge, and Levi walks in looking for a place.
+- Bryan Statereal, a real estate agent, shows five listings. They pick one, the owner will give it away if the creatures go, and the crawl is the price.
+- All five listings are built: Lantern House, Thimble Cottage, Skyglass Tower, Cloud-Moored Teahouse, Upside-Down House.
+- Clue D: the unstable creatures recover when the Hawk leaves (planted in the Clarion and in the Lantern House finale).
+- The Wonders hint: the Clarion lists the six as rumor and says a scholar thinks they "may once have been one powerful artifact." The Breaking stays GM only.
+- Closing beat: six lead cards. The table chooses what to chase next.
+- Levi's sheets: Champion Fighter, Battle Master Fighter, Barbarian (Eagle), Rogue (Thief), Ranger (bird companion), Artificer (Armorer).
 
-## Previously (read aloud, 4 sentences)
-"Last time you went to the North Pole, where the reindeer had gone feral and Santa had gone missing. You found him in a bunker, but you did not catch the thing behind it, a moth-winged stranger called The Hawk. Dormir came away with a piece of the Star's silver. And everyone in Waterdeep now knows your names."
+## Shape
+| Time | Beat |
+|---|---|
+| 0:00 to 0:20 | Setup and the Clarion |
+| 0:20 to 0:40 | The overrun bookshop |
+| 0:40 to 1:00 | Bryan and the listings |
+| 1:00 to 1:15 | The catch |
+| 1:15 to 1:45 | Crawl, rooms 1 and 2 |
+| 1:45 to 2:00 | Break |
+| 2:00 to 2:30 | Finale and claiming the base |
+| 2:30 to 2:40 | Settling in |
+| 2:40 to 3:00 | The Wonder leads |
 
-## Beats
-
-### 1. Cold open: the keys (about 15 minutes)
-A clerk from the city hands the party a ring of keys to a base of operations. Two versions are fully prepped: the Lantern House (`locations/The Lantern House.md`) and Thimble Cottage (`locations/Thimble Cottage.md`). The text below is written for the Lantern House. For the cottage, reskin the squatters (crows or squirrels in the rafters) and swap the moths for the cottage's own oddity (the extra door).
-
-The clerk hands over keys to an old lighthouse on the cliffs. It is a reward for the North Pole business, or a bureaucratic mistake. Clerk: bored, deadpan, will not explain. Read-aloud:
-"The lighthouse stands alone on the cliff, wind pulling at its door. Gulls complain from the rail. Inside, dust and old lamp oil, and 90 steps up a stairwell that has seen better days. Somewhere above you, something is rustling."
-Hand it back: "What do you do?"
-- The rustling is the squatters (Beat 4). Let them explore first.
-
-### 2. Backstory beats (about 20 minutes each, questions only)
-Ask these as open questions. Do not answer for the players.
-- **Judy (Katara):** What does Judy notice in a lighthouse that only someone from the North Pole would? Why did her family leave? Who in the bookshop does she miss, if anyone?
-- **Dormir (Gabrielle):** The first night, she sets up the forge. What is she making with the Starsilver, and who is it for?
-- **Lyric (Priscilla):** How is her shop doing now, who helped rebuild, and what is the first song she plays in the new place?
-
-### 3. The base (about 20 minutes)
-They pick three upgrades together, paid from the raven hoard (Beat 4).
-| Upgrade | Cost | What it does |
-|---|---|---|
-| A forge | 100 gp | A real forge for Dormir to work. No mechanical effect yet. |
-| A reading room | 75 gp | A quiet room for research. One free hour of "study" per session on a clue. |
-| A shop counter | 75 gp | Somewhere for Lyric to sell, and for the party to meet visitors. |
-Total 250 gp. Leave about 50 gp. If they choose something else, price it in this range.
-
-### 4. The squatters (a short silly fight, about 30 minutes)
-Three ravens' nests' worth of birds have taken over the lamp room and hoarded shiny things: coins, spoons, a thimble, one very good lens cap. The birds are territorial and theatrical, not evil.
-- **Setup:** Lamp room at the top of the stairs. The big lens and mirrors throw light everywhere. A gallery rail around the outside.
-- **Creatures:** 3 swarms of ravens (stat block below). Aim for about 300 XP, an easy to medium fight for 3 level-3 PCs.
-- **Ways through:**
-  - **Fight:** Dormir's Radiance of the Dawn or Warding Flare in the lamp room, Judy's weapon attacks, Lyric's cantrips.
-  - **Talk:** the ravens understand coins and trades. A shiny offering may buy a truce.
-  - **Trick:** the lens focuses light. A mirror turned the right way startles the whole flock.
-- **Make it sillier:** the birds steal an item from a PC mid-fight (a thimble, a hat). **Make it hotter:** a fourth swarm joins on round 3. **Shorter:** the flock bolts when two swarms are down.
-- **The hoard:** about 300 gp of mixed coins and shiny junk. Items are worth less in the shop (the spoons are not silver).
-
-**Swarm of Ravens** (SRD, verify against your books): AC 12, HP 24, speed 10 ft, fly 50 ft. Resistance to bludgeoning, piercing and slashing. Immune to charmed, frightened, grappled, paralyzed, petrified, prone, restrained, stunned. Passive Perception 15. **Beaks:** +4 to hit, reach 0 ft, one creature in the swarm's space, 7 (2d6) piercing, or 3 (1d6) if the swarm has half HP or fewer. CR 1/4.
-
-### 5. Level-3 choices (about 15 minutes)
-Offer short menus. The players choose.
-- **Judy, Fighter subclass:** Champion (simple and strong), Battle Master (tricks and maneuvers), Eldritch Knight (a little magic).
-- **Lyric, Bard college:** Lore (clever and knowledgeable) or Valor (fights alongside the party). Check what Priscilla wants.
-- **Dormir:** new spells for level 3 (second-level slots). Ask Gabrielle.
-
-### 6. Ending: the open Hawk clue (about 15 minutes)
-At night the party watches the moths gather at the lamp. Do not explain them. Offer three observations the table may pick up on:
-1. The moths do not circle the flame the way moths normally do. They line up, as if waiting.
-2. The keeper's logbook on the shelf has pages torn out. The last entry reads only a date and "they came back."
-3. On the lamp room floor, someone has drawn a rough ring of six small marks in the dust.
-
-Do not say what any of this means. Ask: "What do you think it is?" Whatever the table guesses becomes a seed for Session 4. Keep a note of their theories in this file.
-
-**One true Hawk fact for Katara (pick one, DM's choice):**
-- He has a name the old Feywild courts used for him.
-- He was seen carrying the Vial openly, as if it were something he needs.
-- He did not take the Horn by force. It was given to him.
-
-## Loot
-About 300 gp, as above.
-
-## Where it goes next
-(Fill in after the session.) The table's theory about the moths, the six marks, and the logbook decide where Session 4 goes: toward a Wonder or toward The Hawk's past.
+## Lead clue per listing
+- Lantern House: the six marks and the moths (the Horn and the Hawk's trail).
+- Thimble Cottage: a stopped clock (the Vial).
+- Skyglass Tower: a seed packet and a map (the Seed).
+- Cloud-Moored Teahouse: a listening shell with deep-sea song (the Song).
+- Upside-Down House: an Amberspire maker's mark (the Hammer).
 
 ## Review notes
-- Judy's character card is to be filled in later.
-- Both bases are fully prepped. Pick one at the table, or let the players choose.
-- Swarm of ravens uses the 2014 stats (24 HP). The 2024 version has 11 HP and a Cacophony attack, which would make the fight much easier. Confirm the edition.
-- Level-3 menus use the 2014 books (Dormir's sheet is 2014): Light domain spells at 3 are Flaming Sphere and Scorching Ray, a level-3 cleric has four 1st-level and two 2nd-level slots, Fighter subclasses are Champion, Battle Master and Eldritch Knight, and Bard colleges are Lore and Valor.
+- Numbers on Levi's sheets, the encounter XP, and the stat blocks are calculated from the 2014 rules and need checking against the books before print.
+- Judy's sheet is blank. Dormir's card uses her level-2 sheet.
+- The rust monster and giant wasp have effects softened for this table (see the stat blocks).

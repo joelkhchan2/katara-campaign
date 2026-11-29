@@ -25,6 +25,7 @@ Check here before reusing a name. **Played** means it happened at the table. Any
 | Name | Who |
 |---|---|
 | Bryan Statereal | A cheerful real estate agent who shows the party five listings. |
+| Marta Fenwick | A loud reporter with a tiny pencil. |
 
 ## Villains
 | Name | Who |
@@ -36,7 +37,7 @@ Check here before reusing a name. **Played** means it happened at the table. Any
 Waterdeep (Judy's bookshop), Baldur's Gate (the Session 1 marketplace), the Stable (Feywild demiplane), the North Pole (Santa's office, the stables, the emergency bunker), Christmas jail, the Amberspire Mountains.
 
 ## Bases (Session 3, one will be chosen)
-The Lantern House (a lighthouse on the Waterdeep cliffs) and Thimble Cottage (a cottage that is bigger inside). See `locations/`.
+The Lantern House, Thimble Cottage, the Skyglass Tower, the Cloud-Moored Teahouse and the Upside-Down House. Quill Lane is where Judy's family bookshop stands. See `locations/`.
 
 ## Items
 The Horn, the Star, the Vial, Starsilver. See `Six Wonders.md`.

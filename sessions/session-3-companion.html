@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Session 3 Companion</title>
+<style>
+:root{
+  --bg:#fbf7ef; --ink:#2b2418; --muted:#6b5f4a; --rule:#d9cdb2; --card:#fffdf8;
+  --accent:#8a4b1f; --accent2:#2f6b5a; --warn:#a33b2a; --soft:#f3ead7; --paper:#efe3c4;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1812; --ink:#efe6d2; --muted:#b8aa8c; --rule:#3a3427; --card:#241f17;
+    --accent:#e0a064; --accent2:#7cc3ad; --warn:#e48a78; --soft:#2a2418; --paper:#3a3220;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 80px}
+header.top{padding:28px 0 8px;border-bottom:3px double var(--rule)}
+h1{font-size:2rem;margin:0 0 4px;color:var(--accent)}
+h2{font-size:1.45rem;margin:34px 0 8px;padding-top:10px;border-top:2px solid var(--rule);color:var(--accent)}
+h3{font-size:1.15rem;margin:22px 0 6px}
+h4{font-size:1rem;margin:14px 0 4px;color:var(--accent2);text-transform:uppercase;letter-spacing:.04em}
+p{margin:.5em 0}
+.sub{color:var(--muted);margin:0}
+nav.toc{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;border-bottom:1px solid var(--rule);font:14px/1.4 system-ui,sans-serif}
+nav.toc a{display:inline-block;margin:2px 10px 2px 0;color:var(--accent);text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+@media(max-width:700px){nav.toc{position:static}}
+.box{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:10px 14px;margin:12px 0}
+.read{border-left:5px solid var(--accent);background:var(--soft);padding:10px 14px;margin:12px 0;font-style:italic}
+.read::before{content:"READ ALOUD";display:block;font:700 11px system-ui,sans-serif;letter-spacing:.12em;color:var(--accent);font-style:normal;margin-bottom:4px}
+.rules{border-left:5px solid var(--accent2);background:var(--card);padding:8px 14px;margin:12px 0;border-radius:0 8px 8px 0}
+.rules::before{content:"RULES MOMENT";display:block;font:700 11px system-ui,sans-serif;letter-spacing:.12em;color:var(--accent2);margin-bottom:4px}
+.dial{border:1px dashed var(--rule);padding:8px 12px;margin:10px 0;border-radius:8px;font-size:.95rem}
+.dm{border-left:5px solid var(--warn);background:var(--card);padding:8px 14px;margin:12px 0;border-radius:0 8px 8px 0}
+.dm::before{content:"DM ONLY";display:block;font:700 11px system-ui,sans-serif;letter-spacing:.12em;color:var(--warn);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font:14.5px/1.45 system-ui,sans-serif}
+th,td{border:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--soft)}
+.scroll{overflow-x:auto}
+ul,ol{margin:.4em 0 .6em 1.2em;padding:0}
+li{margin:.2em 0}
+.tag{display:inline-block;font:700 11px system-ui,sans-serif;letter-spacing:.06em;padding:2px 7px;border-radius:99px;background:var(--soft);border:1px solid var(--rule);color:var(--muted);vertical-align:middle}
+.listing{margin-top:10px}
+.stat{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:12px 0;font:14.5px/1.45 system-ui,sans-serif;break-inside:avoid}
+.stat h4{margin:0 0 4px;font-size:1.05rem;color:var(--ink);text-transform:none;letter-spacing:0}
+.stat .meta{color:var(--muted);font-style:italic;margin-bottom:6px}
+.stat table{margin:6px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+/* handouts and cards */
+.page-break{break-before:page}
+.news{background:var(--paper);color:#2b2418;border:2px solid #7a6a45;padding:18px 22px;margin:14px 0;font-family:Georgia,serif}
+.news .mast{font:700 2.1rem/1 Georgia,serif;text-align:center;letter-spacing:.04em;border-bottom:3px double #2b2418;padding-bottom:6px}
+.news .dateline{text-align:center;font:italic .9rem Georgia,serif;margin:4px 0 12px}
+.news h3{margin:12px 0 2px;font-size:1.25rem;color:#2b2418}
+.news .cols{columns:2 280px;column-gap:24px}
+.news p{margin:.4em 0}
+.news .ask{border:1px solid #2b2418;padding:8px 12px;margin:12px 0;background:rgba(255,255,255,.35)}
+.news .ad{border:1px dashed #2b2418;padding:6px 10px;margin:8px 0;break-inside:avoid}
+.lead{background:var(--paper);color:#2b2418;border:2px solid #7a6a45;border-radius:6px;padding:12px 16px;margin:10px 0;break-inside:avoid}
+.lead h4{margin:0 0 4px;color:#2b2418;font-size:1.1rem;text-transform:none;letter-spacing:0}
+.sheet{background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:14px 18px;margin:14px 0;font:15px/1.45 system-ui,sans-serif;break-inside:avoid}
+.sheet h3{margin:0;font:700 1.5rem Georgia,serif;color:var(--accent)}
+.sheet .row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.sheet .stat6{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+.sheet .stat6 div{border:2px solid var(--ink);border-radius:8px;text-align:center;padding:4px 2px}
+.sheet .stat6 b{display:block;font-size:1.3rem}
+.sheet .stat6 span{font-size:.75rem;letter-spacing:.06em;color:var(--muted)}
+.pill{border:2px solid var(--ink);border-radius:99px;padding:3px 12px;font-weight:700}
+.big{font:700 1.05rem system-ui,sans-serif;background:var(--accent);color:#fff;border-radius:6px;padding:2px 8px;margin-right:6px}
+.big.heal{background:var(--accent2)}
+.big.sp{background:#5b4b8a}
+.checks{margin-top:8px}
+.fill{display:inline-block;min-width:140px;border-bottom:1.5px solid var(--ink);height:1.2em;vertical-align:bottom}
+@media print{
+  nav.toc,.noprint{display:none}
+  body{background:#fff;color:#000}
+  .wrap{max-width:none;padding:0}
+  h2{break-after:avoid}
+  .read,.rules,.dm,.stat,.sheet,.lead,.news{break-inside:avoid}
+  .news,.lead{background:#fff;color:#000}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<h1>Session 3: Gawkers and Gables</h1>
+<p class="sub">Companion for the DM. About 3 hours with a 15-minute break. Level 3. 2014 rules. Players: Katara (Judy), Gabrielle (Dormir), Levi (new, first time playing).</p>
+</header>
+<nav class="toc">
+<a href="#overview">Overview</a><a href="#timeline">Timeline</a><a href="#teach">Teaching map</a><a href="#clarion">Clarion</a><a href="#opening">Opening</a><a href="#bryan">Bryan</a>
+<a href="#l1">Lantern House</a><a href="#l2">Thimble Cottage</a><a href="#l3">Skyglass Tower</a><a href="#l4">Teahouse</a><a href="#l5">Upside-Down House</a>
+<a href="#closing">Closing</a><a href="#cards">Cards</a><a href="#stats">Stat blocks</a><a href="#after">After</a>
+</nav>
+
+<h2 id="overview">Overview</h2>
+<div class="box">
+<p><b>The session in one line.</b> The party's fame has wrecked the bookshop, Dormir needs a forge, and a cheerful agent named Bryan Statereal shows them five fantastical places that all come with a creature problem. They clear one, keep it, and then choose which Wonder to chase next.</p>
+</div>
+<h4>Where things stand (DM only)</h4>
+<ul>
+<li>Level 3. Judy (Katara), Dormir (Gabrielle), and Levi's new character. Lyric and Priscilla sit this one out.</li>
+<li>The Hawk holds the Horn and the Vial. Santa keeps the Star. Dormir has some Starsilver. Noelle is in Christmas jail.</li>
+<li>Santa gave the party a brief explanation of the six Wonders last session. This session adds rumors, hints and leads. The first hint that the Wonders were once one powerful artifact lives in the Clarion.</li>
+<li>Do not reveal the Breaking, Linden Lunaris, Elowen, or the Vial's meaning. Those are in <code>campaign/The Breaking.md</code> and stay GM only.</li>
+</ul>
+<h4>Previously (read aloud while the Clarion goes around)</h4>
+<div class="read">Last time you went to the North Pole, where the reindeer had gone feral and Santa had gone missing. You found him in a bunker, but you did not catch the moth-winged stranger behind it, a creature called The Hawk. Dormir came away with a piece of the Star's silver. And everyone in Waterdeep now knows your names.</div>
+<h4>Running notes for a table with a 9-year-old and a 13-year-old</h4>
+<ul>
+<li><b>Keep momentum.</b> Short read-aloud, then "what do you do?" Skip or shorten anything that drags.</li>
+<li><b>Offer more than one way through</b> every room: fight, talk, trick. Katara likes clues and sarcasm. Levi needs clear, simple options.</li>
+<li><b>Death saves are "unconscious saves"</b> for this session. Nobody dies.</li>
+<li><b>Gabrielle coaches</b> Levi quietly (rules questions, where to look on the card) without taking his turn. Ask her ahead of time.</li>
+<li><b>Hint ladder</b> for every puzzle: a clue in the room, then a nudge ("what do the carvings show?"), then the answer said plainly. Cleverness counts even if the answer is not the planned one.</li>
+<li><b>Content limit:</b> magical and fantastic is welcome. Nothing demonic or ghostly. Threats stay animals, fey, plants and enchanted things.</li>
+</ul>
+
+<h2 id="timeline">Timeline (3 hours)</h2>
+<div class="scroll"><table>
+<tr><th>Time</th><th>Beat</th><th>Notes</th></tr>
+<tr><td>0:00 to 0:20</td><td>Setup and the Clarion</td><td>Levi picks a sheet (see Cards). Katara picks Judy's subclass. Gabrielle sets Dormir's level-3 spells. Hand out the Clarion.</td></tr>
+<tr><td>0:20 to 0:40</td><td>The overrun bookshop</td><td>Comedy. Dormir needs a forge. Levi walks in.</td></tr>
+<tr><td>0:40 to 1:00</td><td>Bryan and the listings</td><td>Five classifieds. They choose one.</td></tr>
+<tr><td>1:00 to 1:15</td><td>The catch</td><td>The owner will hand it over free if the creatures go.</td></tr>
+<tr><td>1:15 to 1:45</td><td>Crawl: rooms 1 and 2</td><td>A puzzle or hazard, then a short fight or social scene.</td></tr>
+<tr><td>1:45 to 2:00</td><td><b>Break</b></td><td>15 minutes.</td></tr>
+<tr><td>2:00 to 2:30</td><td>Crawl: finale and claiming the base</td><td>Medium encounter with talk, trick and fight routes.</td></tr>
+<tr><td>2:30 to 2:40</td><td>Settling in</td><td>One small beat per PC. Base comfort: a d4 bless.</td></tr>
+<tr><td>2:40 to 3:00</td><td>Closing beat: the Wonder leads</td><td>A crate arrives. They choose what to chase next.</td></tr>
+</table></div>
+
+<h2 id="teach">Teaching map</h2>
+<p>Every beat has a rules moment so Levi (and Katara) meet each basic in context. Do not lecture. Do it, then name it in one sentence.</p>
+<div class="scroll"><table>
+<tr><th>Basic</th><th>Where</th><th>How to say it</th></tr>
+<tr><td>d20 + number vs a target</td><td>Bryan's pitch (Insight), the stuck gate</td><td>"Roll a d20, add the number on your sheet, beat my number."</td></tr>
+<tr><td>Proficiency</td><td>First skill check</td><td>"This is a thing you're good at, so you add a bonus."</td></tr>
+<tr><td>Advantage and disadvantage</td><td>Moss stair, mirror, ceiling beetles</td><td>"Roll two d20s and take the higher (or the lower)."</td></tr>
+<tr><td>Saving throws</td><td>Slippery step, wasp poison, spore shriek</td><td>"Something is happening to you. Roll to resist."</td></tr>
+<tr><td>Attack, AC, damage, initiative</td><td>First fight</td><td>"Roll to hit. Beat their AC. Then roll damage."</td></tr>
+<tr><td>Spells in action</td><td>Light, Guidance, Faerie Fire, Burning Hands</td><td>Let Gabrielle show it.</td></tr>
+<tr><td>Social encounter</td><td>Bryan, the dryad, the pseudodragon</td><td>"You can talk, trick, or fight. Which?"</td></tr>
+<tr><td>Creative problem solving</td><td>Nails for the rust monster, mirrors, sugar cubes</td><td>"How do you do that?" Reward with inspiration.</td></tr>
+<tr><td>Puzzles</td><td>Each listing's room 1</td><td>Hint ladder.</td></tr>
+<tr><td>Short rest</td><td>Between room 2 and the finale</td><td>"Take a breath: an hour of rest recovers abilities."</td></tr>
+</table></div>
+
+<h2 id="clarion">The Waterdeep Clarion (player handout)</h2>
+<p class="noprint">Print one copy and read it aloud at the start. The exaggerations are deliberate: the players correct them out loud, which is the recap. Everything on it is rumor, so it is safe to hand over.</p>
+<div class="news">
+<div class="mast">THE WATERDEEP CLARION</div>
+<div class="dateline">One copper. Accuracy not guaranteed. Weather: windy, as usual.</div>
+<div class="cols">
+<h3>UNICORN STAMPEDE AT BALDUR'S GATE MARKET</h3>
+<p>Eleven unicorns, possibly forty, tore through the Baldur's Gate market on market day, according to witnesses who agree on almost nothing else. Stalls were flattened. A fishmonger was reportedly lifted by a rainbow.</p>
+<p>Two unlikely heroes, a Christmas elf and a dwarf with a very good hammer, are said to have fought the stampede to a standstill. One instrument shop belonging to a halfling bard did not survive. A horse in a trench coat was seen leaving the scene and has declined to comment.</p>
+<p>Several witnesses add that the unicorns calmed down the moment the winged stranger flew off. Nobody has explained this.</p>
+
+<h3>SANTA FOUND, SAYS NORTH POLE</h3>
+<p>Mr. Claus was found safe in an emergency bunker after days missing, according to the Pole's press office, which is one elf with a megaphone. Witnesses disagree about whether the stables held eight reindeer or eighty. All agree the reindeer were not having a nice time.</p>
+<p>The same two heroes were present again, plus a bard. They are reported to have brought home a piece of silver from the Star itself. Mr. Claus has kept the Star and declined to say where.</p>
+
+<div class="ask"><b>ASK A SCHOLAR</b>
+<p><i>"What are the Six Wonders everyone keeps mentioning?"</i> A scholar of the Waterdeep Lyceum answers, and asks not to be named.</p>
+<p>Rumor holds there are six, each said to do something remarkable:</p>
+<ul>
+<li><b>The Horn.</b> Grants wishes. Some say three. (The Lyceum says: one at a time.)</li>
+<li><b>The Star.</b> Holds all the wonder in the world.</li>
+<li><b>The Vial.</b> Said to hold a single moment, and make time wait for it.</li>
+<li><b>The Seed.</b> Becomes whatever it is told to become.</li>
+<li><b>The Hammer.</b> What it strikes becomes real.</li>
+<li><b>The Song.</b> Nobody who hears it can say no.</li>
+</ul>
+<p>"Some of my colleagues think the six may once have been one powerful artifact," the scholar adds. "The Lyceum has not agreed. The Lyceum rarely agrees."</p></div>
+
+<h3>HEROES SPOTTED</h3>
+<p>A young adventurer was seen near the Dock Ward asking after the two heroes and where a person might sleep. The bookshop on Quill Lane is reported to be so crowded that its owners have asked the city for help.</p>
+
+<h3>CLASSIFIEDS: HOMES FOR THE ADVENTUROUS</h3>
+<div class="ad"><b>THE LANTERN HOUSE.</b> Lighthouse, cliffs. Generous lamp. Some birds. Ask for Bryan Statereal.</div>
+<div class="ad"><b>THIMBLE COTTAGE.</b> Small outside, large inside. Door sticks. Ask for Bryan Statereal.</div>
+<div class="ad"><b>THE SKYGLASS TOWER.</b> Natural light. Natural everything. Plants. Ask for Bryan Statereal.</div>
+<div class="ad"><b>THE CLOUD-MOORED TEAHOUSE.</b> Views! Floats! Ask for Bryan Statereal.</div>
+<div class="ad"><b>THE UPSIDE-DOWN HOUSE.</b> A unique perspective. Ask for Bryan Statereal.</div>
+</div>
+</div>
+
+<h2 id="opening">Opening: the overrun bookshop (about 40 minutes with setup)</h2>
+<h4>Setup (0:00 to 0:20)</h4>
+<ul>
+<li><b>Levi:</b> sits with the sheet he chose. Walk him through the one-page card. He answers three questions: what is your name, what do you look like, and what are you looking for in Waterdeep? Do not decide for him.</li>
+<li><b>Katara:</b> chooses Judy's subclass. Offer Champion (simple and strong), Battle Master (tricks and maneuvers), or Eldritch Knight (a little magic).</li>
+<li><b>Gabrielle:</b> sets Dormir's level-3 spells (second-level slots, plus Flaming Sphere and Scorching Ray as domain spells).</li>
+</ul>
+<h4>The scene (0:20 to 0:40)</h4>
+<div class="read">The bookshop on Quill Lane smells of paper and too many people. A line goes out the door and halfway down the street. Someone is selling "authentic unicorn glitter" off a tray, and a reporter has pinned a customer against a shelf. On the counter, Dormir's Starsilver hums, quietly, the way it does when it wants to be a thing.</div>
+<ul>
+<li><b>Ask Katara:</b> Who is behind the counter right now, and what are they saying to the crowd? (Her family runs the shop. She decides who is here.)</li>
+<li><b>Ask Gabrielle:</b> What does Dormir make of a bookshop with no forge and a lot of people who will not stop asking for a signature?</li>
+<li><b>NPCs:</b> <b>Marta Fenwick</b>, a reporter with a loud voice and a tiny pencil. <b>The glitter seller</b>, who swears the glitter is real. Crowd energy: friendly, curious, a little pushy.</li>
+<li><b>Stimulus, not script:</b> a child asks Judy for an autograph. A man asks Dormir if she is "the dwarf with the hammer." The Starsilver is warm.</li>
+<li><b>Rules moment:</b> a quick Persuasion or Intimidation check to move the crowd. Show the d20 + number. Success gets the door closed for a minute.</li>
+</ul>
+<div class="read">The little bell above the door clinks. A young stranger edges through the crowd, looking at the noise, then at the three of you, and says, a little too loudly, "Sorry. Is there anywhere in this city a person can sleep that isn't a barrel?"</div>
+<p><b>Levi's entrance (a stimulus, not a script).</b> He has been looking for a place and overhears that the heroes need one too. Ask him: What do you say? What do you want from Waterdeep? He may join in, or Bryan may notice him in the crowd.</p>
+<div class="dial"><b>Shorter:</b> skip the glitter and go straight to Bryan. <b>Sillier:</b> a rainbow of unicorn glitter gets in the crowd's hair. <b>Hotter:</b> a reporter will not leave without a quote.</div>
+
+<h2 id="bryan">Bryan Statereal (about 20 minutes)</h2>
+<div class="box">
+<p><b>Bryan Statereal</b> is a cheerful real estate agent who sells every ruin as "a vision."</p>
+<ul>
+<li><b>Voice tic:</b> calls everything "a real gem."</li>
+<li><b>Physical tic:</b> a hat that is too big, which he keeps adjusting.</li>
+<li><b>Want:</b> to sell something, anything, to the town's most famous heroes.</li>
+</ul>
+</div>
+<div class="read">A hand holding five slips of paper pushes through the crowd, followed by a hat, followed by a man. "Bryan Statereal! Statereal Properties! I heard you need a home. Everyone has heard you need a home. I have five real gems."</div>
+<p>Hand out the five classifieds from the Clarion, or read the pitches below. <b>Rules moment:</b> an Insight check (DC 10) to tell that Bryan is "selling hard." Insight DC 13 reveals he is hiding "a small complication." Or let them ask; Bryan answers every question with a smile and a new adjective.</p>
+<div class="scroll"><table>
+<tr><th>Listing</th><th>Bryan's pitch</th><th>The small complication</th></tr>
+<tr><td>Lantern House</td><td>"A lighthouse! Light! Heat! Very romantic."</td><td>A flock and some crabs have moved in. The harbor authority wants them gone.</td></tr>
+<tr><td>Thimble Cottage</td><td>"Cozy. Tiny. Roomy. Pick two."</td><td>The pantry is full of enchanted tea things, and something is eating the smithy.</td></tr>
+<tr><td>Skyglass Tower</td><td>"Natural light! Natural everything!"</td><td>Wasps in the honey room. A dryad has views on this.</td></tr>
+<tr><td>Cloud-Moored Teahouse</td><td>"Views! Floats! No neighbors!"</td><td>Playful blink dogs and one proud pseudodragon.</td></tr>
+<tr><td>Upside-Down House</td><td>"A unique perspective!"</td><td>The ceiling is the floor, and the beetles like it that way.</td></tr>
+</table></div>
+<p><b>The deal.</b> They can pay a fair price (about 250 gp, and they do not have it), or the owner will hand it over free if the creatures are cleared. Whatever they choose, the owner sends word through Bryan: "If you can clear it, it's yours."</p>
+
+<h2>The five listings</h2>
+<p>The party picks one. Each crawl is three rooms: a puzzle or hazard, a short fight or social scene, and a finale with talk, trick and fight routes. Each ends with the base as a reward, about 300 gp of shiny things, and a clue pointing at one Wonder lead. XP numbers use the 2014 DMG for three level-3 PCs (Easy 225, Medium 450, Hard 675 adjusted XP). Stat blocks are in the last section. Verify them against your books before print.</p>
+
+<h2 id="l1">1. The Lantern House <span class="tag">Hardest</span></h2>
+<div class="box"><b>Lead clue:</b> the Horn (follow the moths). <b>Finale:</b> Medium to Hard (about 600).</div>
+<div class="read">Forty rough steps cut into the cliff lead up to a rusted gate. A sign hangs from one hinge: "KEEPER WANTED. Apply within. Do not apply before breakfast." Salt wind, gull noise, and the smell of roses that should not be blooming this late.</div>
+<div class="dm"><b>The owner</b> (the harbor authority, through Bryan): "If you can clear out the squatters, the Lantern House is yours." Bryan stays at the gate: "I'll mind the horse." Nobody has a horse.</div>
+<h3>Room 1: The Mossy Stair (hazard, 20 minutes)</h3>
+<div class="read">Ninety steps spiral up the inside of the tower. The stone is slick with green moss and the air smells of old lamp oil. Halfway up, a rail has been chalked with six tiny dots. The wall hums softly.</div>
+<ul>
+<li><b>The challenge.</b> Each PC crosses the slippery steps. DC 10 Dexterity save (Acrobatics works too). On a fail, they slide down ten steps and lose a minute. No damage.</li>
+<li><b>Rules moment: advantage and disadvantage.</b> Running makes the save at disadvantage. Using chalk to mark safe steps, a rope, or Dormir's Light cantrip to see the dry stone gives advantage. Ask: "How do you do this?"</li>
+<li><b>Hint ladder.</b> The dry steps are a different color. Then: "What do you notice about the steps the chalk skips?" Then say it plainly.</li>
+</ul>
+<h3>Room 2: The Sea Cave (short fight, 20 minutes)</h3>
+<div class="read">The cellar floor opens into a cave that breathes with the tide. Blue light drifts under the water like slow stars. Four crabs the size of dogs look up from the dock, and every one of them flashes blue.</div>
+<ul>
+<li><b>Creatures:</b> 4 giant crabs, reskinned as "glow-crabs" that flash blue when startled. <b>Easy (200 XP adjusted).</b></li>
+<li><b>Rules moment: initiative, attack, AC, damage.</b> First fight of the night. Walk Levi through one turn: "Roll to hit. Beat their AC. Then roll damage."</li>
+<li><b>Other routes:</b> the crabs follow light. Dormir's Light cantrip on a coin lures them off the dock. Sneak past with Stealth DC 10. Talk: crabs do not talk, but the tide does what the moon does.</li>
+<li><b>Dial:</b> sillier: the crabs "applaud" (clack their claws) when someone does something clever.</li>
+</ul>
+<div class="rules"><b>Short rest.</b> Between room 2 and the finale: "Take an hour. Recover abilities that need a rest."</div>
+<h3>Finale: The Lamp Room (talk, trick, fight)</h3>
+<div class="read">The lamp room is white and gold. A great lens of nested glass rings sits in the middle, ringed by mirrors, and a flame that is not fire fills the room without a shadow. Two flocks of ravens argue in the rafters. A giant eagle sits on a nest by the window and stares at you. Dozens of moths wait in the air around the light, very still, in neat rows.</div>
+<ul>
+<li><b>Creatures:</b> 2 swarms of ravens, 1 giant eagle (a mother guarding eggs). <b>About 600 XP adjusted (Medium to Hard).</b> The eagle only fights if its nest is threatened. The ravens have been stealing shiny things (the loot).</li>
+<li><b>The mirror puzzle (calm route).</b> Three mirrors in the ring can be turned. Aim the beam at the brass sun on the far wall to flood the room with warm light, which makes the birds drowsy. DC 10 Investigation to notice the sun target. Hint ladder: the brass sun is shiny, the beam goes where the mirror points.</li>
+<li><b>Talk route.</b> The eagle understands Common. Persuasion DC 13 with an offer (fish, a safe corner, the shiny things back).</li>
+<li><b>Fight route.</b> Faerie Fire on the ravens, Burning Hands on the swarm. The eagle joins if the nest is hit.</li>
+<li><b>Clue D.</b> When the room is calm, the moths drift out through the gallery door and the birds settle at once. A quiet detail for Katara: the moment the moths leave, everything relaxes.</li>
+<li><b>The six marks.</b> Beneath the lens, someone has drawn a ring of six small marks in the dust. Do not explain them. Ask the table: "What do you think those are?"</li>
+</ul>
+<h3>Reward and the base</h3>
+<ul>
+<li>The Lantern House is theirs. About 300 gp of coins, spoons and one very good lens cap.</li>
+<li><b>Logbook:</b> the keeper's log, with pages torn out. The last entry: a date and "they came back."</li>
+<li><b>Lead:</b> the six marks and the moths point at the Hawk and the Horn.</li>
+</ul>
+<h3>Living quarters</h3>
+<div class="scroll"><table>
+<tr><th>Room</th><th>What it is</th></tr>
+<tr><td>Keeper's Hall</td><td>Round kitchen with a stove, a copper kettle that is always almost boiling, a long table with a century of carved initials, and a tin of biscuits that is somehow always full.</td></tr>
+<tr><td>Oil Cellar (forge)</td><td>Vaulted stone with a flue that runs up the wall. The empty barrels hum when the wind is right. Dormir's forge goes here.</td></tr>
+<tr><td>Sea Cave</td><td>A tidal cave with a stone dock and a patched boat. The water glows blue at night.</td></tr>
+<tr><td>Reading Room</td><td>Curved shelves following the stairwell, a window seat, a ladder that slides around the room.</td></tr>
+<tr><td>Three bedrooms</td><td>Wedge-shaped rooms with a bed in a sliding-door nook and a window of keeper's glass that always shows a calm night sky. What is on the wall is up to each player.</td></tr>
+<tr><td>Bath</td><td>A copper tub heated by pipes that carry warmth from the lamp.</td></tr>
+<tr><td>Chart Room</td><td>A round table of coastline charts that slowly redraw with the tide.</td></tr>
+<tr><td>Lamp Room</td><td>The great lens, the mirror ring, the Keeper's Light, and the gallery.</td></tr>
+</table></div>
+<p><b>The Keeper's Light.</b> A steady white-gold glow that is not oil and not fire. It keeps the tower warm and the drafts out, and looks brighter from outside when someone is home. At night it releases the warmth the lens gathered by day.</p>
+
+<h2 id="l2">2. Thimble Cottage <span class="tag">Cozy and odd</span></h2>
+<div class="box"><b>Lead clue:</b> the Vial (a stopped clock). <b>Finale:</b> Easy to Medium.</div>
+<div class="read">The cottage is the size of a garden shed, wedged between a cobbler and a chandler on a crooked lane. The door comes up to a halfling's shoulder. A brass bell-pull in the shape of a tiny key hangs next to a round window with a flower box.</div>
+<div class="dm"><b>The owner</b> is a retired seamstress who no longer lives in Waterdeep. Through Bryan: "She will give it away if you clear the pantry and the smithy." Bryan, who is too tall for the door, hands over the keys and stays in the lane.</div>
+<p>Anyone taller than a halfling has to duck. Cross the threshold and the cottage "breathes out": the hall lifts and widens, and the inside is a full-sized home.</p>
+<h3>Room 1: The Door of Animals (puzzle, 15 minutes)</h3>
+<div class="read">The inner door has four carved animals on it: a fox, an owl, a hare, and a heron. Under each is an empty brass slot. Around the hall, four small brass tiles are hidden, each stamped with an animal.</div>
+<ul>
+<li><b>The puzzle.</b> Find the four tiles (one under the rug, one on a shelf, one in a coat pocket, one in the umbrella stand) and put each in its matching slot. Prop: print four tiles and hide them in the room.</li>
+<li><b>Rules moment: ability checks.</b> Investigation DC 10 finds a tile quickly; let creative searching count.</li>
+<li><b>Hint ladder.</b> The animals on the door match the tiles. Then: "Which one goes where?" Then place one tile for them.</li>
+</ul>
+<h3>Room 2: The Long Kitchen (short scene, 20 minutes)</h3>
+<div class="read">The kitchen is warm and smells of bread and apples. A long table is laid for tea. Three silver spoons hover over it, and when you step in they all turn to look. One taps the table. Another pours.</div>
+<ul>
+<li><b>Creatures:</b> 3 flying swords, reskinned as enchanted spoons. <b>Easy (300 XP adjusted).</b> They want company. They poke the unwelcoming and clink the polite.</li>
+<li><b>Social route.</b> Sit and take tea. DC 10 Persuasion or Performance. Success: the spoons become friendly and answer questions ("the owner left because the smithy got too loud").</li>
+<li><b>Fight route.</b> Quick and silly. They fall to the floor with a clatter when defeated.</li>
+<li><b>Rules moment: social encounter.</b> You can talk, trick, or fight. Which?</li>
+</ul>
+<h3>Finale: The Smithy (creative problem solving)</h3>
+<div class="read">The smithy is off the back garden, with a forge already warm. Something large and rust-colored is chewing a bucket of horseshoes in the corner. When it sees you, it sniffs, sneezes, and begins to wiggle its feelers at your belt buckle.</div>
+<ul>
+<li><b>Creature:</b> 1 rust monster. <b>Easy (100 XP).</b> It is hungry, not cruel. It eats iron.</li>
+<li><b>The trick.</b> A bucket of iron nails is in the cellar. Lure it out of the smithy and into the garden. Investigation DC 10 finds the nails. Animal Handling DC 13 calms it.</li>
+<li><b>The danger (DM dial).</b> The rust monster's antennae can corrode metal armor and weapons. For this table, the antennae only affect the buckets and spoons unless a player chooses to risk their own gear.</li>
+<li><b>Fight route.</b> It has few attacks and is more annoyed than angry. Dormir's metalworking instincts help: Stonecunning and metal knowledge.</li>
+</ul>
+<h3>Reward and the base</h3>
+<ul>
+<li>The cottage is theirs. About 300 gp of old coin tucked in the kitchen drawers.</li>
+<li><b>The extra door.</b> A door that was not on the plan appears behind the pantry on cloudy days.</li>
+<li><b>Lead:</b> a clock on the mantel that stopped at exactly the same minute as another clock in the attic. Nobody knows why. This points at the Vial.</li>
+</ul>
+<h3>Living quarters</h3>
+<div class="scroll"><table>
+<tr><th>Room</th><th>What it is</th></tr>
+<tr><td>Hall of Coats</td><td>Hooks lengthen to meet your hand. The floor tiles glow softly under every step.</td></tr>
+<tr><td>Long Kitchen</td><td>A kettle that is always the right temperature and a pantry restocked each morning with plain, good food for three.</td></tr>
+<tr><td>Great Room</td><td>A round room with a hearth, three armchairs that shape themselves to the sitter, and a rug woven as a map of Waterdeep.</td></tr>
+<tr><td>Reading Loft</td><td>Ladders and rolling steps among tall shelves. A few books are blank, waiting for a pen.</td></tr>
+<tr><td>Smithy</td><td>A stone forge off the back garden. The chimney is too small, but it draws anyway.</td></tr>
+<tr><td>Shop Front</td><td>A bright room with a counter, a bell, and good echo.</td></tr>
+<tr><td>Three bedrooms</td><td>Blank nameplates. The room furnishes itself to whatever the sleeper describes.</td></tr>
+<tr><td>Conservatory</td><td>A glass room of living plants and tiny glowing fish. A brass magnifier on a chain looks onto the small worlds in the moss.</td></tr>
+<tr><td>Attic Observatory</td><td>A round roof window and a telescope that sometimes shows places other than the sky.</td></tr>
+</table></div>
+<p><b>A kind house.</b> Doors adjust to the height of whoever opens them, chairs shift to fit, and nothing traps anyone. The cottage never speaks.</p>
+
+<h2 id="l3">3. The Skyglass Tower <span class="tag">Green and glassy</span></h2>
+<div class="box"><b>Lead clue:</b> the Seed (a hand-drawn map). <b>Finale:</b> Medium (about 420).</div>
+<div class="read">A tower of green glass leans over the Dock Ward, wrapped in vines so thick the sun comes through in greens and golds. Bees drift in and out of a broken pane near the top. The door is a single wooden leaf, carved with leaves, and it smells like rain.</div>
+<div class="dm"><b>The owner</b> is a wizard who moved away years ago. Through Bryan: "The tower's yours if you can clear out the wasps in the honey room. The dryad is not a squatter. She is a tenant, and she has views."</div>
+<h3>Room 1: The Sun Lock (puzzle, 15 minutes)</h3>
+<div class="read">The ground floor is a ring of glass panes in brass frames, each with a little crank. In the center, a rose-shaped lock hangs in a patch of shadow. Above you, one bright beam of sun falls through the tower's roof.</div>
+<ul>
+<li><b>The puzzle.</b> Turn the three panes so the sunbeam lands on the rose lock. Prop: a flashlight and a small mirror on the table. A good player can aim it with the real thing.</li>
+<li><b>Rules moment: advantage.</b> A clear head and a steady hand: roll with advantage if a PC takes a turn to line it up. Investigation DC 10 spots that each pane bends the beam by a fixed angle.</li>
+<li><b>Hint ladder.</b> The rose is in shadow. Then: "Which pane does the light touch first?" Then show the order.</li>
+</ul>
+<h3>Room 2: The Dryad (social scene, 15 minutes)</h3>
+<div class="read">Higher up, the tower opens into a garden under glass. A woman with bark-brown skin and leaf-green hair looks up from a watering can. "Oh good, tenants. I was starting to think the wasps would win." She sounds relieved and slightly sarcastic.</div>
+<ul>
+<li><b>The dryad.</b> Friendly NPC. She wants the wasps out of the honey room without hurting the bees. Persuasion DC 13, or Nature DC 10 to show the party understands.</li>
+<li><b>Her gift.</b> Goodberries (2 each) if the party helps. Heal 1 HP and feed for a day.</li>
+<li><b>Awakened shrubs:</b> 2 shrubs follow her around, waving rakes with tiny grunts.</li>
+<li><b>Rules moment: social.</b> "You can talk, trick, or fight. Which?"</li>
+</ul>
+<h3>Finale: The Honey Room</h3>
+<div class="read">The honey room is amber and thick with the smell of sweetness. Something shrieks when you step through the door, a long, high wail from a bulb on a stalk. From the walls, two fat wasps the size of hounds turn toward the noise.</div>
+<ul>
+<li><b>Creatures:</b> 2 giant wasps, 1 shrieker (the "alarm plant"). <b>Medium (about 420 XP adjusted).</b></li>
+<li><b>Calm route.</b> Smoke the nest (Burning Hands from Dormir, or a lantern) and the wasps drift out. Lure them with a dish of honey (Nature DC 10). Hush the shrieker with a blanket (Stealth or Sleight of Hand DC 10).</li>
+<li><b>Fight route.</b> Quick. Poison: treat paralysis as "falls asleep" for this table.</li>
+<li><b>Dryad route.</b> She can charm the bees but not the wasps.</li>
+</ul>
+<h3>Reward and the base</h3>
+<ul>
+<li>The tower is theirs. About 300 gp of old coins and a jar of honey that does not run out.</li>
+<li><b>Lead:</b> a seed packet in the dryad's apron, marked with a hand-drawn map of a grove that "regrows overnight." This points at the Seed.</li>
+</ul>
+<h3>Living quarters</h3>
+<div class="scroll"><table>
+<tr><th>Room</th><th>What it is</th></tr>
+<tr><td>Sun Lock hall</td><td>A ring of panes that throws moving rainbows on the floor all day.</td></tr>
+<tr><td>Garden Under Glass</td><td>A green room with ponds and paths. The dryad has a hammock in a tree.</td></tr>
+<tr><td>Honey Room</td><td>Amber walls, a hive that supplies the kitchen, and a tap that pours honey.</td></tr>
+<tr><td>Three bedrooms</td><td>Glass-walled with leaf-curtains. The beds grow out of tree roots.</td></tr>
+<tr><td>Kitchen</td><td>Herbs on every sill. The stove is warmed by the sun.</td></tr>
+<tr><td>Greenhouse Workshop</td><td>A potting bench with plenty of room for a forge, with ventilation by design.</td></tr>
+</table></div>
+
+<h2 id="l4">4. The Cloud-Moored Teahouse <span class="tag">Up in the air</span></h2>
+<div class="box"><b>Lead clue:</b> the Song (a listening shell). <b>Finale:</b> Easy, mostly social.</div>
+<div class="read">A small teahouse floats above Waterdeep harbor, tied by silver ropes to a cloud that rests against the cliffs. A rope ladder hangs from the cloud's edge. Wind chimes make a thin, silvery sound, and somewhere inside, a kettle is whistling to itself.</div>
+<div class="dm"><b>The owner</b> is a tea merchant who got tired of the wind. Through Bryan: "It's yours if you can clear the kitchen and the lounge. Nobody has been up in a month."</div>
+<h3>Room 1: The Tilting Floor (puzzle, 15 minutes)</h3>
+<div class="read">The floor tilts toward the cloud's edge, and every chair slides. Along one side are six crates, some heavy, some empty. A balance beam sits near the middle with a brass pointer.</div>
+<ul>
+<li><b>The puzzle.</b> The beam is level when the right side weighs the same as the left, which holds a brass weight stamped 6. The six crates are stamped 1, 1, 2, 2, 3 and 3. Any mix that adds to 6 works (3+3, 1+2+3, 2+2+1+1). Prop: six numbered tokens and a beam drawn on paper.</li>
+<li><b>Rules moment: ability checks.</b> Athletics DC 10 to shift a heavy crate. Intelligence DC 10 to figure out the balance.</li>
+<li><b>Hint ladder.</b> "What happens if you put the biggest crates on the high side?" Then show the weights.</li>
+</ul>
+<h3>Room 2: The Lounge (short scene, 15 minutes)</h3>
+<div class="read">The lounge is full of low tables and cushions. Three small blue-grey dogs sit in a circle. As you watch, one vanishes with a soft pop and appears on top of a bookshelf. Another follows. They look delighted.</div>
+<ul>
+<li><b>Creatures:</b> 3 blink dogs. <b>Easy (300 XP adjusted).</b> They are playful fey and they love a game of tag.</li>
+<li><b>The game.</b> A "fight" is a game of chase. Animal Handling DC 10 to join in. A treat or a ball gets them to sit.</li>
+<li><b>Rules moment: initiative.</b> Use the game to show turn order: "Who goes first?"</li>
+</ul>
+<h3>Finale: The Kitchen Hoard</h3>
+<div class="read">The kitchen is warm and smells of sugar. A tiny blue dragon the size of a housecat sits on a pile of sugar cubes and teaspoons, wings half out, looking suspicious. In your head, a small voice says, quite clearly, "Mine."</div>
+<ul>
+<li><b>Creature:</b> 1 pseudodragon. <b>Easy (50 XP), mostly social.</b> It speaks telepathically and thinks the teahouse is its treasure.</li>
+<li><b>Social routes.</b> Insight DC 10 shows it is lonely. Persuasion DC 13 with a gift (a new teaspoon, a sugar cube). It can stay as the teahouse's guardian.</li>
+<li><b>Fight route.</b> Quick and silly. Poison: unconscious saves.</li>
+</ul>
+<h3>Reward and the base</h3>
+<ul>
+<li>The teahouse is theirs. About 300 gp of coins hidden in teapots.</li>
+<li><b>Lead:</b> a tide chart on the wall and a spiral shell on the windowsill that, held to the ear, plays a long, low song from the deep sea. This points at the Song.</li>
+</ul>
+<h3>Living quarters</h3>
+<div class="scroll"><table>
+<tr><th>Room</th><th>What it is</th></tr>
+<tr><td>Landing</td><td>A rope ladder to the cloud. A bell-pull rings a bell that sounds like rain.</td></tr>
+<tr><td>Lounge</td><td>Low tables and cushions. Open sides with a view of the whole harbor.</td></tr>
+<tr><td>Kitchen</td><td>A kettle that whistles when anyone is lonely, and a pantry of teas.</td></tr>
+<tr><td>Three bedrooms</td><td>Hammocks that rock with the wind. Windows open on the sky.</td></tr>
+<tr><td>Cloud Garden</td><td>A balcony of cloud with herbs that grow in the mist.</td></tr>
+</table></div>
+
+<h2 id="l5">5. The Upside-Down House <span class="tag">Puzzle house</span></h2>
+<div class="box"><b>Lead clue:</b> the Hammer (a maker's mark). <b>Finale:</b> Easy to Medium.</div>
+<div class="read">From the street it looks like an ordinary house, except the chimney points down and the front door is set in the roof. A little garden hangs from the eaves. The sign by the gate says, in neat letters, "THIS WAY UP," and an arrow points at the ground.</div>
+<div class="dm"><b>The owner</b> can't stand it. Through Bryan: "It's free if you can clear the ceiling beetles and the owls. I'd go in myself but I'm... allergic to perspective."</div>
+<h3>Room 1: The Gravity Cranks (puzzle, 15 minutes)</h3>
+<div class="read">You step through the door in the roof and drop onto the ceiling, which is now the floor. Three brass cranks stand at the end of the hall, each labeled with a word: UP, DOWN, SIDE. Painted on the wall in front of them are three footprints, one pointing up, one pointing down, and one pointing left.</div>
+<ul>
+<li><b>The puzzle.</b> Turn the cranks in the order the footprints show: <b>Down, Side, Up</b>. A wrong order wobbles the house (no damage).</li>
+<li><b>Rules moment: advantage and disadvantage.</b> A wobble gives disadvantage on the next roll. A steadying hand (help action) gives advantage.</li>
+<li><b>Hint ladder.</b> "Which direction is the first footprint pointing?" Then read them left to right.</li>
+</ul>
+<h3>Room 2: The Ceiling Beetles (short fight)</h3>
+<div class="read">The next room is lit by a dozen small glowing lights, stuck to what used to be the floor. As you walk in, a dozen fat beetles drop from the ceiling, wave their legs, and glow.</div>
+<ul>
+<li><b>Creatures:</b> 4 giant fire beetles. <b>Easy (about 80 XP).</b> They glow, they bite, they are not very good at it.</li>
+<li><b>Gravity flips.</b> At the start of each round, roll a d6. On a 1 or 2, gravity flips: everyone falls "up" to the other surface, no damage, and falls prone. 3 or 4: sideways. 5 or 6: normal.</li>
+<li><b>Rules moment: advantage and disadvantage.</b> A flip causes disadvantage on attacks that round.</li>
+</ul>
+<h3>Finale: The Owl Roost</h3>
+<div class="read">The last room is a tall, dark library with every shelf on the ceiling and one big window that looks onto the street, upside down. Two enormous owls sit on a rafter, one asleep, one staring at you with enormous disapproval.</div>
+<ul>
+<li><b>Creatures:</b> 2 giant owls. <b>Easy (about 150 XP adjusted).</b> They like it upside-down and they like quiet.</li>
+<li><b>Calm route.</b> Persuasion DC 13 with a promise of quiet and a good perch. Stealth DC 10 to avoid waking the sleeper. They understand Common.</li>
+<li><b>Fight route.</b> Gravity flips with each round.</li>
+</ul>
+<h3>Reward and the base</h3>
+<ul>
+<li>The house is theirs. About 300 gp.</li>
+<li><b>Lead:</b> on the foundation stone, upside down, is a dwarven maker's mark. Dormir recognizes it as an Amberspire mark. This points at the Hammer.</li>
+</ul>
+<h3>Living quarters</h3>
+<div class="scroll"><table>
+<tr><th>Room</th><th>What it is</th></tr>
+<tr><td>Roof Door</td><td>The way in. Drop onto the ceiling-floor, or walk the walls.</td></tr>
+<tr><td>Gravity Hall</td><td>Three cranks that turn the house up, down, or sideways. Flip it for a party trick.</td></tr>
+<tr><td>Library</td><td>Shelves on the ceiling, a reading chair on the floor. The books stay put.</td></tr>
+<tr><td>Three bedrooms</td><td>The beds are bolted to what is now the ceiling. Sleep is possible.</td></tr>
+<tr><td>Kitchen</td><td>The stove is upside-down. The soup stays in the pot, somehow.</td></tr>
+</table></div>
+
+<h2 id="settle">Settling in (2:30 to 2:40)</h2>
+<p>Pick the three upgrades the table wants. They have about 300 gp from the hoard.</p>
+<div class="scroll"><table>
+<tr><th>Upgrade</th><th>Cost</th><th>What it does</th></tr>
+<tr><td>A forge</td><td>100 gp</td><td>A real forge for Dormir to work. Good for crafting later.</td></tr>
+<tr><td>A reading room</td><td>75 gp</td><td>Research space. One free hour of study per session on a clue.</td></tr>
+<tr><td>A training yard</td><td>75 gp</td><td>Room to practice. Good for Levi's first sparring scenes.</td></tr>
+<tr><td>A shop counter</td><td>75 gp</td><td>Somewhere for Lyric to sell, and for the party to meet visitors.</td></tr>
+</table></div>
+<p><b>Base comfort (house rule).</b> A long rest at the base gives each PC a d4 bless: add 1d4 to one attack roll, ability check or saving throw before the next long rest. Once used, it is gone.</p>
+<h4>One small beat per PC (ask, never answer)</h4>
+<ul>
+<li><b>Judy (Katara):</b> What does she notice about this place that someone from the North Pole would? What does she do first?</li>
+<li><b>Dormir (Gabrielle):</b> The first night, she sets up the forge. What does she make with the Starsilver, and who is it for?</li>
+<li><b>Levi:</b> Where is his corner of the new home, and what is the first thing he puts in it?</li>
+</ul>
+
+<h2 id="closing">Closing beat: the Wonder leads (2:40 to 3:00)</h2>
+<div class="read">That evening, a crate arrives from Judy's family. It is full of old books, maps, and handwritten notes. A scrap of paper on top says, in a careful hand: "You have been in the paper. Here is what the Lyceum would say if the Lyceum could agree."</div>
+<p>Hand out the six lead cards. Ask: <b>Which of these do you want to follow next?</b> The table decides. Whatever they pick is Session 4. Note that you can only choose one, and the others stay out there.</p>
+<div class="lead"><h4>THE HORN</h4><p><b>Rumor:</b> It grants wishes. Some say three.<br><b>Where:</b> Last seen with a moth-winged stranger. If you want it, follow the moths.<br><b>Next step:</b> The ring of six marks and the moths.</p></div>
+<div class="lead"><h4>THE STAR</h4><p><b>Rumor:</b> It holds all the wonder in the world.<br><b>Where:</b> Mr. Claus keeps it. He will not say where.<br><b>Next step:</b> A visit to the North Pole, or a letter to Santa.</p></div>
+<div class="lead"><h4>THE VIAL</h4><p><b>Rumor:</b> A vial said to hold a single moment, and make time wait for it.<br><b>Where:</b> Last heard of in the Feywild. Nobody has seen it.<br><b>Next step:</b> Ask someone who knows the Feywild.</p></div>
+<div class="lead"><h4>THE SEED</h4><p><b>Rumor:</b> It becomes whatever it is told to become.<br><b>Where:</b> A grove in the Feywild that regrows overnight.<br><b>Next step:</b> Find a way into the grove.</p></div>
+<div class="lead"><h4>THE HAMMER</h4><p><b>Rumor:</b> What it strikes becomes real.<br><b>Where:</b> Dwarven stories place it deep under a mountain forge.<br><b>Next step:</b> Ask Dormir's family.</p></div>
+<div class="lead"><h4>THE SONG</h4><p><b>Rumor:</b> Nobody who hears it can say no.<br><b>Where:</b> Sailors say it comes from the deep sea.<br><b>Next step:</b> Find someone who has been underwater and come back.</p></div>
+<div class="dm"><b>The ones they can chase now:</b> the Horn (the moths and the six marks lead to The Hawk), the Seed (the grove), the Hammer (the mountains, Dormir's family), and the Song (the deep sea). If they pick a base-specific clue (the stopped clock from the cottage, the Amberspire mark from the Upside-Down House, the map from the Skyglass Tower, the shell from the teahouse), that lead is already warm. Do not reveal the Breaking. Do not reveal who The Hawk was.</div>
+<div class="dm"><b>Clue D</b> was planted in the Clarion (the unicorns calmed once the stranger left) and in the Lantern House finale (the birds settle once the moths leave). If the table connects it, say yes. If they pick a different base, the Clarion carries it on its own.</div>
+
+<h2 id="cards">Cards and sheets</h2>
+<p class="noprint">All numbers use the 2014 rules and are my best calculation. Check them against your books before printing. The Ranger's Beast of the Sky companion and the Artificer's Armorer are from <i>Tasha's Cauldron of Everything</i>.</p>
+
+<div class="sheet page-break">
+<h3>How to Play (Levi's one-page card)</h3>
+<p><b>On your turn you can move and do ONE thing.</b></p>
+<ul>
+<li><span class="big">ATTACK</span> Roll a d20. Add the number next to your weapon. If it is as high as the monster's AC, you hit. Then roll your damage dice.</li>
+<li><span class="big sp">SPELL OR SPECIAL</span> Use a thing from your sheet (it says what to roll).</li>
+<li><span class="big heal">HELP OR HIDE</span> Help a friend, or hide. Ask the DM what you can try.</li>
+<li><b>MOVE</b> Up to your speed (usually 30 feet).</li>
+</ul>
+<p><b>To do anything tricky:</b> the DM says "Roll a skill check." Roll a d20, add the number from your sheet, and try to beat the DM's number.</p>
+<p><b>Advantage:</b> roll two d20 and use the <b>higher</b> one. <b>Disadvantage:</b> roll two and use the <b>lower</b>.</p>
+<p><b>Hit points (HP):</b> how much you can take. At 0, you fall asleep (nobody dies this session). A friend can wake you.</p>
+<p><b>Your helpers:</b> Katara and Gabrielle can answer questions. Raise your hand and ask the DM. It is always fine to say "I don't know what I can do."</p>
+<p><b>Always ask yourself:</b> Can I talk to it? Can I trick it? Can I fight it?</p>
+</div>
+
+<div class="sheet">
+<h3>Barbarian (Totem Warrior, Eagle spirit)</h3>
+<div class="row"><span class="pill">HP 32</span><span class="pill">AC 14</span><span class="pill">Speed 30</span><span class="pill">Prof +2</span></div>
+<div class="stat6"><div><b>16</b><span>STR +3</span></div><div><b>14</b><span>DEX +2</span></div><div><b>15</b><span>CON +2</span></div><div><b>9</b><span>INT -1</span></div><div><b>13</b><span>WIS +1</span></div><div><b>11</b><span>CHA +0</span></div></div>
+<p><span class="big">ATTACK</span> Greataxe: +5 to hit, 1d12+3. Handaxe (throw, 20/60 feet): +5, 1d6+3.</p>
+<p><span class="big sp">RAGE</span> (3 times a day, bonus action): you take half damage from weapons and add +2 to damage. <b>Eagle spirit:</b> while you rage, you can Dash as a bonus action (run twice as far), and enemies have disadvantage when they swing at you as you run away.</p>
+<p><span class="big sp">RECKLESS ATTACK</span> Attack with advantage, but enemies have advantage on you until your next turn.</p>
+<p><span class="big sp">DANGER SENSE</span> Advantage on Dexterity saves against things you can see.</p>
+<p class="checks"><b>Skills:</b> Athletics +5, Perception +3. <b>Saves:</b> STR +5, CON +4. <b>Gear:</b> greataxe, 2 handaxes, explorer's pack. <b>Race:</b> Human (swap if you like).</p>
+<p>Name: <span class="fill"></span> &nbsp; Looks like: <span class="fill"></span></p>
+</div>
+
+<div class="sheet">
+<h3>Fighter (Champion)</h3>
+<div class="row"><span class="pill">HP 28</span><span class="pill">AC 19</span><span class="pill">Speed 30</span><span class="pill">Prof +2</span></div>
+<div class="stat6"><div><b>16</b><span>STR +3</span></div><div><b>14</b><span>DEX +2</span></div><div><b>15</b><span>CON +2</span></div><div><b>9</b><span>INT -1</span></div><div><b>13</b><span>WIS +1</span></div><div><b>11</b><span>CHA +0</span></div></div>
+<p><span class="big">ATTACK</span> Longsword: +5 to hit, 1d8+3 (1d10+3 with two hands). Light crossbow: +4, 1d8+2, range 80/320.</p>
+<p><span class="big heal">SECOND WIND</span> (once per rest, bonus action): heal 1d10+3.</p>
+<p><span class="big sp">ACTION SURGE</span> (once per rest): take one extra action this turn.</p>
+<p><span class="big sp">IMPROVED CRITICAL</span> Your attacks crit on a 19 or 20, not just a 20.</p>
+<p class="checks"><b>Skills:</b> Athletics +5, Perception +3. <b>Saves:</b> STR +5, CON +4. <b>Gear:</b> chain mail, shield, longsword, light crossbow, 20 bolts. <b>Fighting Style:</b> Defense (+1 AC).</p>
+<p>Name: <span class="fill"></span> &nbsp; Looks like: <span class="fill"></span></p>
+</div>
+
+<div class="sheet">
+<h3>Fighter (Battle Master)</h3>
+<div class="row"><span class="pill">HP 28</span><span class="pill">AC 19</span><span class="pill">Speed 30</span><span class="pill">Prof +2</span></div>
+<div class="stat6"><div><b>16</b><span>STR +3</span></div><div><b>14</b><span>DEX +2</span></div><div><b>15</b><span>CON +2</span></div><div><b>9</b><span>INT -1</span></div><div><b>13</b><span>WIS +1</span></div><div><b>11</b><span>CHA +0</span></div></div>
+<p><span class="big">ATTACK</span> Longsword: +5 to hit, 1d8+3 (1d10+3 with two hands). Light crossbow: +4, 1d8+2, range 80/320.</p>
+<p><span class="big heal">SECOND WIND</span> (once per rest, bonus action): heal 1d10+3. <span class="big sp">ACTION SURGE</span> (once per rest): take one extra action.</p>
+<p><span class="big sp">MANEUVERS</span> You have 4 special dice (d8), refilled on a rest. Spend one on a hit:</p>
+<ul>
+<li><b>Trip Attack:</b> add the die to damage. The target makes a Strength save (DC 13) or falls prone.</li>
+<li><b>Precision Attack:</b> add the die to an attack roll (even after you see the result).</li>
+<li><b>Riposte:</b> when an enemy misses you in melee, use your reaction to hit back and add the die to the damage.</li>
+</ul>
+<p class="checks"><b>Skills:</b> Athletics +5, Perception +3. <b>Saves:</b> STR +5, CON +4. <b>Gear:</b> chain mail, shield, longsword, light crossbow, 20 bolts. <b>Fighting Style:</b> Defense (+1 AC). <b>Student of War:</b> smith's tools.</p>
+<p>Name: <span class="fill"></span> &nbsp; Looks like: <span class="fill"></span></p>
+</div>
+
+<div class="sheet">
+<h3>Rogue (Thief)</h3>
+<div class="row"><span class="pill">HP 24</span><span class="pill">AC 14</span><span class="pill">Speed 30</span><span class="pill">Prof +2</span></div>
+<div class="stat6"><div><b>9</b><span>STR -1</span></div><div><b>16</b><span>DEX +3</span></div><div><b>15</b><span>CON +2</span></div><div><b>13</b><span>INT +1</span></div><div><b>11</b><span>WIS +0</span></div><div><b>14</b><span>CHA +2</span></div></div>
+<p><span class="big">ATTACK</span> Rapier: +5 to hit, 1d8+3. Shortbow: +5, 1d6+3, range 80/320. Dagger (throw 20/60): +5, 1d4+3.</p>
+<p><span class="big sp">SNEAK ATTACK</span> Once per turn, add <b>2d6</b> damage if you have advantage or an ally is next to your target.</p>
+<p><span class="big sp">CUNNING ACTION</span> (bonus action): Dash, Disengage, or Hide.</p>
+<p><span class="big sp">THIEF</span> Fast Hands: use an object or pick a lock as a bonus action. Second-Story Work: climb as fast as you walk.</p>
+<p class="checks"><b>Skills:</b> Stealth +7, Acrobatics +5, Investigation +3, Perception +2. <b>Thieves' tools:</b> +7. <b>Saves:</b> DEX +5, INT +3. <b>Gear:</b> leather armor, rapier, shortbow, 20 arrows, 2 daggers, thieves' tools.</p>
+<p>Name: <span class="fill"></span> &nbsp; Looks like: <span class="fill"></span></p>
+</div>
+
+<div class="sheet">
+<h3>Ranger (Beast Master, bird companion)</h3>
+<div class="row"><span class="pill">HP 28</span><span class="pill">AC 15</span><span class="pill">Speed 30</span><span class="pill">Prof +2</span></div>
+<div class="stat6"><div><b>13</b><span>STR +1</span></div><div><b>16</b><span>DEX +3</span></div><div><b>14</b><span>CON +2</span></div><div><b>9</b><span>INT -1</span></div><div><b>15</b><span>WIS +2</span></div><div><b>11</b><span>CHA +0</span></div></div>
+<p><span class="big">ATTACK</span> Longbow: +5 to hit, 1d8+3, range 150/600. Shortsword: +5, 1d6+3.</p>
+<p><span class="big sp">YOUR BIRD</span> A friendly hawk-sized bird (Beast of the Sky). It has <b>20 HP, AC 15</b>, and flies 60 feet. On your turn you tell it where to move (free). Use your <b>action</b> to command it to attack (<b>+4 to hit, 1d4+4</b>), help, dodge, or dash.</p>
+<p><span class="big sp">SPELLS</span> You have 3 spell slots. Spell save DC 12, spell attack +4. <b>Hunter's Mark:</b> mark a target and deal +1d6 on every hit. <b>Cure Wounds:</b> heal a friend you touch (1d8+2). <b>Speak with Animals:</b> talk to animals for 10 minutes (good for eagles).</p>
+<p class="checks"><b>Skills:</b> Perception +4, Stealth +5, Survival +4. <b>Saves:</b> STR +3, DEX +5. <b>Gear:</b> studded leather, longbow, 20 arrows, shortsword.</p>
+<p>Name: <span class="fill"></span> &nbsp; Bird's name: <span class="fill"></span></p>
+</div>
+
+<div class="sheet">
+<h3>Artificer (Armorer)</h3>
+<div class="row"><span class="pill">HP 24</span><span class="pill">AC 16</span><span class="pill">Speed 30</span><span class="pill">Prof +2</span></div>
+<div class="stat6"><div><b>9</b><span>STR -1</span></div><div><b>14</b><span>DEX +2</span></div><div><b>15</b><span>CON +2</span></div><div><b>16</b><span>INT +3</span></div><div><b>13</b><span>WIS +1</span></div><div><b>11</b><span>CHA +0</span></div></div>
+<p><span class="big">ATTACK</span> Thunder gauntlets: +5 to hit, 1d8+3 thunder. Fire Bolt (cantrip): +5, 1d10 fire, range 120 feet.</p>
+<p><span class="big sp">DEFENSIVE FIELD</span> (twice a day, bonus action): your armor gives you 3 extra HP.</p>
+<p><span class="big sp">SPELLS</span> 3 spell slots. Spell save DC 13, spell attack +5. <b>Mending</b> (cantrip): fix a broken thing. <b>Cure Wounds:</b> heal a friend (1d8+3). <b>Faerie Fire:</b> light up enemies so they are easier to hit. <b>Magic Missile:</b> three darts that never miss. <b>Thunderwave:</b> a blast that pushes things away.</p>
+<p><span class="big sp">ENHANCED DEFENSE</span> One suit of armor you touch gives +1 AC (AC 17 for the day).</p>
+<p class="checks"><b>Skills:</b> Arcana +5, Investigation +5, Perception +3. <b>Tinker's tools:</b> +5. <b>Saves:</b> CON +4, INT +5. <b>Gear:</b> scale mail, gauntlets, tinker's tools.</p>
+<p>Name: <span class="fill"></span> &nbsp; Looks like: <span class="fill"></span></p>
+</div>
+
+<div class="sheet page-break">
+<h3>Judy (Katara): to be filled in</h3>
+<p><b>Elven Fighter, Christmas elf, level 3.</b> Subclass: <b>pick one at the table</b>.</p>
+<ul>
+<li><b>Champion:</b> crits on 19 or 20. Simple and strong.</li>
+<li><b>Battle Master:</b> 4 special d8 dice and maneuvers (Trip Attack, Precision Attack, Riposte).</li>
+<li><b>Eldritch Knight:</b> a little magic (cantrips and spells like Shield and Magic Missile).</li>
+</ul>
+<p>Judy's full sheet is not on file. Ask Katara for it, or build from the Fighter chassis above. Fill in: HP <span class="fill"></span> AC <span class="fill"></span> Attack <span class="fill"></span></p>
+</div>
+
+<div class="sheet">
+<h3>Dormir Amberforge (Gabrielle)</h3>
+<p><b>Mountain Dwarf Cleric, Light domain, level 3.</b> From her level-2 sheet (confirm against her current sheet).</p>
+<ul>
+<li><b>AC 18</b> (breastplate and shield), <b>speed 25</b>, <b>spell save DC 13</b>, <b>spell attack +5</b>.</li>
+<li><b>Cantrips:</b> Light, Guidance, Sacred Flame, Word of Radiance.</li>
+<li><b>Domain spells (always prepared):</b> Burning Hands, Faerie Fire, and at level 3: Flaming Sphere, Scorching Ray.</li>
+<li><b>Prepared:</b> Cure Wounds, Guiding Bolt, Inflict Wounds, plus new ones for level 3 (second-level slots: 2).</li>
+<li><b>Features:</b> Channel Divinity: Radiance of the Dawn; Warding Flare; Dwarven Resilience; Stonecunning; darkvision.</li>
+</ul>
+</div>
+
+<h2 id="stats">Stat blocks (2014 SRD, verify before print)</h2>
+<p>XP in brackets is the monster's own value. Group multipliers and thresholds are in the encounter notes above.</p>
+<div class="grid2">
+
+<div class="stat"><h4>Giant Crab (glow-crab) [25 XP]</h4><div class="meta">Medium beast, CR 1/8</div>
+<p><b>AC</b> 15 natural armor. <b>HP</b> 13 (3d8). <b>Speed</b> 30 ft, swim 30 ft. <b>Senses</b> blindsight 30 ft, passive Perception 9. Amphibious.</p>
+<table><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>13 (+1)</td><td>15 (+2)</td><td>11 (+0)</td><td>1 (-5)</td><td>9 (-1)</td><td>3 (-4)</td></tr></table>
+<p><b>Claw.</b> +3 to hit, reach 5 ft, 4 (1d6+1) bludgeoning. The target is grappled (escape DC 11). It has two claws, each can grapple one target.</p></div>
+
+<div class="stat"><h4>Swarm of Ravens [50 XP]</h4><div class="meta">Medium swarm of Tiny beasts, CR 1/4</div>
+<p><b>AC</b> 12. <b>HP</b> 24 (7d8 - 7). <b>Speed</b> 10 ft, fly 50 ft. Passive Perception 15. <b>Resist</b> bludgeoning, piercing, slashing. <b>Immune</b> charmed, frightened, grappled, paralyzed, petrified, prone, restrained, stunned.</p>
+<table><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>6 (-2)</td><td>14 (+2)</td><td>8 (-1)</td><td>3 (-4)</td><td>12 (+1)</td><td>6 (-2)</td></tr></table>
+<p><b>Beaks.</b> +4 to hit, reach 0 ft, one creature in the swarm's space, 7 (2d6) piercing, or 3 (1d6) if the swarm has half HP or fewer.</p></div>
+
+<div class="stat"><h4>Giant Eagle [200 XP]</h4><div class="meta">Large beast, CR 1</div>
+<p><b>AC</b> 13. <b>HP</b> 26 (4d10 + 4). <b>Speed</b> 10 ft, fly 80 ft. Passive Perception 14. <b>Keen Sight:</b> advantage on sight Perception. Understands Common and Auran but cannot speak.</p>
+<table><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>16 (+3)</td><td>17 (+3)</td><td>13 (+1)</td><td>8 (-1)</td><td>14 (+2)</td><td>10 (+0)</td></tr></table>
+<p><b>Multiattack.</b> Beak and Talons. <b>Beak:</b> +5, 6 (1d6+3) piercing. <b>Talons:</b> +5, 10 (2d6+3) slashing.</p></div>
+
+<div class="stat"><h4>Flying Sword (enchanted spoon) [50 XP]</h4><div class="meta">Small construct, CR 1/4</div>
+<p><b>AC</b> 17 natural armor. <b>HP</b> 17 (5d6). <b>Speed</b> 0, fly 50 ft (hover). Blindsight 60 ft. Passive Perception 7. Immune poison, psychic, and several conditions. <b>False Appearance:</b> still, it looks like an ordinary spoon.</p>
+<table><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>12 (+1)</td><td>15 (+2)</td><td>11 (+0)</td><td>1 (-5)</td><td>5 (-3)</td><td>1 (-5)</td></tr></table>
+<p><b>Longsword (reskinned as spoon).</b> +3 to hit, reach 5 ft, 5 (1d8+1) slashing. Describe it as "poking."</p></div>
+
+<div class="stat"><h4>Rust Monster [100 XP]</h4><div class="meta">Medium monstrosity, CR 1/2</div>
+<p><b>AC</b> 14 natural armor. <b>HP</b> 27 (5d8 + 5). <b>Speed</b> 40 ft. Darkvision 60 ft. Passive Perception 11. <b>Iron Scent:</b> senses ferrous metal within 30 ft.</p>
+<table><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>13 (+1)</td><td>12 (+1)</td><td>13 (+1)</td><td>2 (-4)</td><td>13 (+1)</td><td>6 (-2)</td></tr></table>
+<p><b>Bite.</b> +3, reach 5 ft, 5 (1d8+1) piercing. <b>Antennae.</b> Corrodes nonmagical ferrous metal within 5 ft (a worn item allows a DC 11 Dexterity save; metal armor takes a permanent -1 AC). <b>Rust Metal:</b> a metal weapon that hits it takes a permanent -1 to damage. <b>For this table, aim the antennae at the nails, buckets and spoons.</b></p></div>
+
+<div class="stat"><h4>Giant Wasp [100 XP]</h4><div class="meta">Medium beast, CR 1/2</div>
+<p><b>AC</b> 12. <b>HP</b> 13 (3d8). <b>Speed</b> 10 ft, fly 50 ft. Passive Perception 10.</p>
+<table><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>10 (+0)</td><td>14 (+2)</td><td>10 (+0)</td><td>1 (-5)</td><td>10 (+0)</td><td>3 (-4)</td></tr></table>
+<p><b>Sting.</b> +4, reach 5 ft, 5 (1d6+2) piercing. DC 11 Constitution save, or 10 (3d6) poison damage (half on a save). If this drops the target to 0 HP, it is stable but poisoned for an hour. <b>For this table, treat that as "falls asleep" and wakes when hurt or shaken.</b></p></div>
+
+<div class="stat"><h4>Shrieker [10 XP]</h4><div class="meta">Medium plant, CR 0</div>
+<p><b>AC</b> 5. <b>HP</b> 13 (3d8). <b>Speed</b> 0. Blindsight 30 ft. <b>False Appearance:</b> looks like a mushroom or bulb.</p>
+<p><b>Shriek (reaction).</b> When bright light or a creature is within 30 ft, it shrieks. The sound can be heard 300 ft away, and it keeps shrieking until the disturbance leaves (calls the wasps).</p></div>
+
+<div class="stat"><h4>Dryad (NPC) [200 XP]</h4><div class="meta">Medium fey, CR 1</div>
+<p><b>AC</b> 11 (16 with barkskin). <b>HP</b> 22 (5d8). <b>Speed</b> 30 ft. Darkvision 60 ft. Magic Resistance. <b>Speaks</b> Elvish and Sylvan, and can speak with beasts and plants.</p>
+<p><b>Innate spells (DC 14):</b> at will druidcraft; 3 per day each entangle and goodberry; 1 per day each barkskin, pass without trace, shillelagh.</p>
+<p><b>Club.</b> +2 (or +6 with shillelagh), 1d4 bludgeoning. She is an NPC and a friend. Do not fight her.</p></div>
+
+<div class="stat"><h4>Awakened Shrub [10 XP]</h4><div class="meta">Small plant, CR 0</div>
+<p><b>AC</b> 9. <b>HP</b> 10 (3d6). <b>Speed</b> 20 ft. Vulnerable to fire. Resists piercing. Passive Perception 10.</p>
+<p><b>Rake.</b> +1, reach 5 ft, 1 (1d4 - 1) slashing. Used for comedy: shrubs wave rakes and grunt.</p></div>
+
+<div class="stat"><h4>Blink Dog [50 XP]</h4><div class="meta">Medium fey, CR 1/4</div>
+<p><b>AC</b> 13. <b>HP</b> 22 (4d8 + 4). <b>Speed</b> 40 ft. Passive Perception 13. Understands Sylvan, speaks Blink Dog. <b>Keen Hearing and Smell.</b></p>
+<table><tr><th>STR</th><th>DEX</th><th>CON</th><th>INT</th><th>WIS</th><th>CHA</th></tr><tr><td>12 (+1)</td><td>17 (+3)</td><td>12 (+1)</td><td>10 (+0)</td><td>13 (+1)</td><td>11 (+0)</td></tr></table>
+<p><b>Bite.</b> +3, reach 5 ft, 4 (1d4+2) piercing. <b>Teleport (Recharge 4-6):</b> teleport up to 40 ft to an unoccupied space it can see.</p></div>
+
+<div class="stat"><h4>Pseudodragon [50 XP]</h4><div class="meta">Tiny dragon, CR 1/4</div>
+<p><b>AC</b> 13. <b>HP</b> 7 (2d4 + 2). <b>Speed</b> 15 ft, fly 60 ft. Darkvision 60 ft, blindsight 10 ft. Passive Perception 13. <b>Magic Resistance.</b> <b>Limited Telepathy:</b> sends simple messages within 100 ft.</p>
+<p><b>Bite.</b> +4, reach 5 ft, 1d4+2 piercing. <b>Sting.</b> +4, reach 5 ft, 1d4+2 piercing and a DC 11 Constitution save or poisoned for an hour (unconscious if it fails by 5 or more). For this table, treat unconscious as "falls asleep."</p></div>
+
+<div class="stat"><h4>Giant Fire Beetle [10 XP]</h4><div class="meta">Small beast, CR 0</div>
+<p><b>AC</b> 13. <b>HP</b> 4 (1d6 + 1). <b>Speed</b> 30 ft. Darkvision 30 ft. Passive Perception 8. <b>Illumination:</b> sheds bright light for 10 ft and dim light for another 10.</p>
+<p><b>Bite.</b> +1, reach 5 ft, 2 (1d6 - 1) slashing.</p></div>
+
+<div class="stat"><h4>Giant Owl [50 XP]</h4><div class="meta">Large beast, CR 1/4</div>
+<p><b>AC</b> 12. <b>HP</b> 19 (3d10 + 3). <b>Speed</b> 5 ft, fly 60 ft. Darkvision 120 ft. Passive Perception 15. <b>Keen Hearing and Sight. Flyby.</b> Understands Common, Elvish and Sylvan but cannot speak.</p>
+<p><b>Talons.</b> +3, reach 5 ft, 8 (2d6+1) slashing.</p></div>
+
+</div>
+
+<h2 id="after">After the session</h2>
+<p>Fill these in so the next prep has a clean starting point.</p>
+<ul>
+<li>Which base did they choose?</li>
+<li>What did the table guess about the moths, the six marks, or the clock?</li>
+<li>Which Wonder lead did they pick?</li>
+<li>Did anyone connect that the unstable creatures calmed when the Hawk left (Clue D)?</li>
+<li>What did Levi choose, and what did he name his character?</li>
+<li>Judy's subclass:</li>
+<li>Anything the players invented that is now canon:</li>
+</ul>
+<h4>Previously (for Session 4, fill in)</h4>
+<div class="read">&nbsp;</div>
+</div>
+</body>
+</html>
