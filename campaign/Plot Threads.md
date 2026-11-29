@@ -3,8 +3,8 @@
 The sessions so far were built as one-offs. Only The Hawk and the Wonders carry forward, so this file tracks only those. Anything that does not move that plot stays out.
 
 ## The Hawk's backstory
-Open. Initial direction: he lost a loved one to death and wants to rewrite reality to undo it. Specifics are left open until clues land.
-- **Next:** pick clues to plant in Session 3 and let the table's guesses shape the answer.
+Decided, GM only: see `The Breaking.md`. The six Wonders are pieces of one broken great Wonder. He lost his wife in the Breaking and wants to make it whole.
+- **Next:** plant clues (the ring of six marks, the moths) and let the table's guesses shape how it is revealed.
 
 ## The six Wonders
 Six, each granting one spell (see `Six Wonders.md`). Known: Horn, Star, Vial. Decided, not yet at the table: Seed, Hammer, Song.
