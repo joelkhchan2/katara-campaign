@@ -11,7 +11,7 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 - Clue D: the unstable creatures recover when the Hawk leaves (planted in the Gate & Ledger and in the Lantern House finale).
 - The Wonders hint: the Gate & Ledger lists the six as rumor and says a scholar thinks they "may once have been one powerful artifact." The Breaking stays GM only.
 - Closing beat: six lead cards. The table chooses what to chase next.
-- Levi's sheets: Champion Fighter, Battle Master Fighter, Barbarian (Eagle), Rogue (Thief), Ranger (bird companion), Artificer (Armorer).
+- Levi's sheets: Champion Fighter, Battle Master Fighter, Barbarian (Eagle), Rogue (Thief), Ranger (bird companion), Artificer (Armorer). Printable as 2-page Starter Set style sheets with blank personality, ideals, bonds and flaws (`props/session-3/Starter-Character-Sheets.pdf`), and as the earlier one-page action-first sheets (`Levi-Character-Sheets.pdf`).
 
 - Newspaper: *The Gate & Ledger* (the same paper that printed Session 2's "Midwinter Mayhem" hydra story), with a correction callback. Delivered by Squawk, a gossiping pigeon who gives the highlights as a recap for Levi. Reporter: Nosey Nora Notebook.
 - Names: the bookshop is **Wrapped and Read** on **Wobble Lane**. The glow-crabs are **Sir Pinchley and his Four Cousins** (5 crabs). The enchanted spoons are the **Teaspoon Brigade**. Listing names stay as they are.

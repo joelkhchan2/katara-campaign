@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Starter Set style character sheets (2 pages each) for Levi's six level-3 class options.
+Output: props/session-3/starter-sheets.html -> render with node props/generators/render_html_pdf.js.
+Personality, ideals, bonds and flaws are deliberately BLANK. Background is blank too.
+Numbers: level 3 Human, standard array +1 each, proficiency +2, 2014 rules."""
+import html
+E=html.escape
+PB=2
+SKILLS=[('Acrobatics','DEX'),('Animal Handling','WIS'),('Arcana','INT'),('Athletics','STR'),('Deception','CHA'),('History','INT'),('Insight','WIS'),('Intimidation','CHA'),('Investigation','INT'),('Medicine','WIS'),('Nature','INT'),('Perception','WIS'),('Performance','CHA'),('Persuasion','CHA'),('Religion','INT'),('Sleight of Hand','DEX'),('Stealth','DEX'),('Survival','WIS')]
+NAMES={'STR':'STRENGTH','DEX':'DEXTERITY','CON':'CONSTITUTION','INT':'INTELLIGENCE','WIS':'WISDOM','CHA':'CHARISMA'}
+HINT={'STR':'push, lift, hit','DEX':'quick, sneaky, aim','CON':'tough, stamina','INT':'smart, clues, magic','WIS':'notice, sense, nature','CHA':'charm, bold, perform'}
+def mod(s): return (s-10)//2
+def sg(n): return f'+{n}' if n>=0 else f'{n}'
+
+ICON={
+'axe':'<path d="M18 56 L44 8" /><path d="M36 12 C52 8 58 18 56 30 C48 28 40 26 34 22 Z" />',
+'sword':'<path d="M32 4 L38 12 V40 H26 V12 Z" /><path d="M16 40 H48" /><path d="M32 40 V52" /><circle cx="32" cy="57" r="3" />',
+'dagger':'<path d="M32 6 L38 14 V38 H26 V14 Z" /><path d="M20 38 H44" /><path d="M32 38 V54" />',
+'bow':'<path d="M18 6 C50 20 50 44 18 58" /><path d="M18 6 V58" /><path d="M10 32 H52 M46 26 L52 32 L46 38" />',
+'gear':'<circle cx="32" cy="32" r="11" /><circle cx="32" cy="32" r="4" /><path d="M32 6 V14 M32 50 V58 M6 32 H14 M50 32 H58 M14 14 L20 20 M44 44 L50 50 M50 14 L44 20 M20 44 L14 50" />'}
+def icon(k,size=64): return f'<svg viewBox="0 0 64 64" width="{size}" height="{size}" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg>'
+SHIELD='<svg viewBox="0 0 64 64" width="58" height="58" fill="none" stroke="#000" stroke-width="3.5"><path d="M32 4 L56 12 V32 C56 46 46 56 32 60 C18 56 8 46 8 32 V12 Z"/></svg>'
+HEART='<svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="#000" stroke-width="3.5"><path d="M32 56 C8 38 6 22 16 14 C24 8 32 14 32 20 C32 14 40 8 48 14 C58 22 56 38 32 56 Z"/></svg>'
+
+def classes():
+    A_FIGHT=dict(STR=16,DEX=14,CON=15,INT=9,WIS=13,CHA=11)
+    fighter_prof=dict(armor='All armor and shields',weapons='Simple and martial weapons',tools='(none from class)')
+    fighter_skills={'Athletics':1,'Perception':1}
+    fighter_feat_common=[("Fighting Style: Defense","+1 AC while wearing armor.",0),("Second Wind","Bonus action: heal 1d10+3.",1),("Action Surge","Take one extra action on your turn.",1)]
+    fighter_gear=['Chain mail, shield','Longsword','Light crossbow, 20 bolts',"Explorer's pack"]
+    fighter_atk=[('Longsword','+5','1d8+3 slashing','1d10+3 with two hands'),('Light crossbow','+4','1d8+2 piercing','80/320 ft, loading')]
+    return [
+     dict(key='barb',name='BARBARIAN',sub='Totem Warrior (Eagle)',icon='axe',hd='3d12',hp=32,ac=14,ab=dict(STR=16,DEX=14,CON=15,INT=9,WIS=13,CHA=11),saves=['STR','CON'],skills={'Athletics':1,'Perception':1},
+       prof=dict(armor='Light and medium armor, shields',weapons='Simple and martial weapons',tools='(none from class)'),
+       atk=[('Greataxe','+5','1d12+3 slashing','heavy, two hands'),('Handaxe','+5','1d6+3 slashing','light, throw 20/60 ft')],
+       feat=[("Rage","Bonus action: half damage from weapons, +2 to your hits. Eagle: Dash as a bonus action while raging.",3),("Reckless Attack","Attack with advantage; enemies get advantage on you till your next turn.",0),("Danger Sense","Advantage on Dex saves against things you can see.",0),("Unarmored Defense","AC = 10 + Dex + Con (no armor).",0)],
+       gear=['Greataxe','2 handaxes',"Explorer's pack"],casting=None,extra=None),
+     dict(key='champ',name='FIGHTER',sub='Champion',icon='sword',hd='3d10',hp=28,ac=19,ab=A_FIGHT,saves=['STR','CON'],skills=fighter_skills,prof=fighter_prof,atk=fighter_atk,
+       feat=fighter_feat_common+[("Improved Critical","Your attacks crit on a natural 19 or 20.",0)],gear=fighter_gear,casting=None,extra=None),
+     dict(key='bm',name='FIGHTER',sub='Battle Master',icon='sword',hd='3d10',hp=28,ac=19,ab=A_FIGHT,saves=['STR','CON'],skills=fighter_skills,prof=dict(armor='All armor and shields',weapons='Simple and martial weapons',tools="Smith's tools (Student of War)"),atk=fighter_atk,
+       feat=fighter_feat_common+[("Combat Superiority","4 special d8 dice, refill on a rest. Save DC 13.",4)],gear=fighter_gear,casting=None,
+       extra=('MANEUVERS (spend one die on a hit)',[("Trip Attack","Add the die to damage. Large or smaller targets make a Strength save or fall down."),("Precision Attack","Add the die to an attack roll."),("Riposte","Reaction when an enemy misses you in melee: hit back, add the die to damage.")])),
+     dict(key='rogue',name='ROGUE',sub='Thief',icon='dagger',hd='3d8',hp=24,ac=14,ab=dict(STR=9,DEX=16,CON=15,INT=13,WIS=11,CHA=14),saves=['DEX','INT'],skills={'Acrobatics':1,'Investigation':1,'Perception':1,'Stealth':2},
+       prof=dict(armor='Light armor',weapons='Simple weapons, hand crossbow, longsword, rapier, shortsword',tools="Thieves' tools (expertise: +7)"),
+       atk=[('Rapier','+5','1d8+3 piercing','finesse'),('Shortbow','+5','1d6+3 piercing','80/320 ft'),('Dagger','+5','1d4+3 piercing','finesse, throw 20/60 ft'),('Sneak Attack','','+2d6','once per turn, with advantage or an ally next to the target')],
+       feat=[("Expertise","Double your bonus for Stealth and thieves' tools.",0),("Cunning Action","Bonus action: Dash, Disengage or Hide.",0),("Fast Hands","Bonus action: use an object or pick a lock.",0),("Second-Story Work","Climb at full speed.",0),("Thieves' Cant","A secret rogue language.",0)],
+       gear=['Leather armor','Rapier','Shortbow, 20 arrows','2 daggers',"Thieves' tools","Burglar's pack"],casting=None,extra=None),
+     dict(key='ranger',name='RANGER',sub='Beast Master (bird)',icon='bow',hd='3d10',hp=28,ac=15,ab=dict(STR=13,DEX=16,CON=14,INT=9,WIS=15,CHA=11),saves=['STR','DEX'],skills={'Perception':1,'Stealth':1,'Survival':1},
+       prof=dict(armor='Light and medium armor, shields',weapons='Simple and martial weapons',tools='(none from class)'),
+       atk=[('Longbow','+7','1d8+3 piercing','150/600 ft (Archery +2)'),('Shortsword','+5','1d6+3 piercing','finesse, light'),('Bird: Shred','+4','1d4+5 slashing','bonus action to command')],
+       feat=[("Fighting Style: Archery","+2 to attack rolls with ranged weapons.",0),("Favored Enemy","______________ (pick a kind of creature): advantage to track it.",0),("Natural Explorer","______________ (pick a terrain): travel bonuses.",0),("Primeval Awareness","Spend a spell slot to sense creature types nearby.",0)],
+       gear=['Studded leather','Longbow, 20 arrows','Shortsword',"Explorer's pack"],
+       casting=dict(dc=12,atk='+4',slots=3,cantrips=[],spells=[("Hunter's Mark","1st","Bonus action: mark a target; your weapon hits do +1d6 to it."),("Cure Wounds","1st","Touch: heal 1d8+2."),("Speak with Animals","1st","Talk to animals for 10 minutes.")]),
+       extra=('YOUR BIRD (Beast of the Sky)',[("Stats","AC 15, 16 HP, flies 60 ft, Shred +4 to hit, 1d4+5."),("Commands","It moves and acts on your turn but only dodges unless you order it. Bonus action: Attack, Help or Dash. Or give up one of your own attacks."),("Name","____________________")])),
+     dict(key='art',name='ARTIFICER',sub='Armorer',icon='gear',hd='3d8',hp=24,ac='16',ab=dict(STR=9,DEX=14,CON=15,INT=16,WIS=13,CHA=11),saves=['CON','INT'],skills={'Arcana':1,'Investigation':1,'Perception':1},
+       prof=dict(armor='Light, medium and heavy armor, shields',weapons='Simple weapons',tools="Thieves' tools, tinker's tools (+5), smith's tools"),
+       atk=[('Thunder gauntlets','+5','1d8+3 thunder','enemy hit has disadvantage vs others'),('Fire Bolt','+5','1d10 fire','cantrip, 120 ft')],
+       feat=[("Arcane Armor","Your armor becomes magic armor (smith's tools in hand).",0),("Defensive Field","Bonus action: gain 3 temporary HP.",2),("Magical Tinkering","Touch a tiny object: a light, a sound or a message.",3),("Infuse Item","2 items at once. Known: Enhanced Defense (+1 armor), Enhanced Weapon, ________, ________.",0)],
+       gear=['Scale mail (Arcane Armor)',"Smith's tools","Tinker's tools","Thieves' tools","Dungeoneer's pack"],
+       casting=dict(dc=13,atk='+5',slots=3,cantrips=[("Fire Bolt","Ranged attack, 1d10 fire."),("Mending","Fix a break or tear.")],spells=[("Magic Missile","1st","Always ready: 3 darts, 1d4+1 each, never miss."),("Thunderwave","1st","Always ready: 15-ft blast, Con save DC 13 or 2d8 and pushed 10 ft."),("Cure Wounds","1st","Touch: heal 1d8+3."),("Faerie Fire","1st","20-ft cube, Dex save DC 13 or glowing (advantage to hit)."),("Detect Magic","1st","Sense magic within 30 ft."),("Longstrider","1st","Friend's speed +10 for an hour.")]),extra=None),
+    ]
+
+CSS='''@page{size:Letter;margin:0.3in}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#000}
+body{font:9.4pt/1.22 system-ui,Arial,sans-serif}
+.page{height:10.4in;width:7.9in;page-break-after:always;break-after:page;display:flex;flex-direction:column;gap:5px}
+.page:last-child{page-break-after:auto;break-after:auto}
+h1,h2,h3{margin:0}
+.band{display:flex;align-items:center;gap:10px;border:3px solid #000;border-radius:10px;padding:5px 9px}
+.band .t h1{font:800 24pt/1 Georgia,serif;letter-spacing:.02em}
+.band .t .s{font:600 10pt system-ui}
+.band .f{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:9pt}
+.band .f span{border-bottom:1.3px solid #000;min-height:17px;display:block}
+.portrait{width:1.3in;height:1.05in;border:2.5px dashed #000;border-radius:8px;font:600 8pt system-ui;text-align:center;padding-top:36px;color:#444}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.num{border:2.8px solid #000;border-radius:9px;text-align:center;padding:2px 2px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.num b{font:800 20pt/1 Georgia,serif}
+.num small{font:700 7.5pt system-ui;letter-spacing:.08em}
+.num .sv{position:relative;display:inline-block;line-height:0}
+.num .sv b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-size:15pt;text-align:center}
+.hpbox{grid-column:span 2;display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;text-align:left}
+.hpbox .big{font:800 24pt/1 Georgia,serif}
+.cols{display:grid;grid-template-columns:4.78in 1fr;gap:6px;flex:1;min-height:0}
+.ab2{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.abwrap{display:flex;flex-direction:column;gap:6px}
+.fill{flex:1;min-height:30px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 19px,#000 19px,#000 20px)}
+.rem{font-size:8.6pt}
+.rem div{margin:2px 0}
+.col{display:flex;flex-direction:column;gap:5px}
+.ab{border:2.8px solid #000;border-radius:9px;padding:3px 7px 4px}
+.ab .h{display:flex;align-items:center;gap:7px;border-bottom:1.5px solid #000;padding-bottom:2px;margin-bottom:2px}
+.ab .sc{font:800 18pt/1 Georgia,serif;border:2.5px solid #000;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center}
+.ab .nm{flex:1;font:800 8.5pt system-ui;letter-spacing:.07em}
+.ab .nm small{display:block;font:500 7pt system-ui;letter-spacing:0;color:#333}
+.ab .md{font:800 15pt Georgia,serif;text-align:center;min-width:30px}
+.ab .md i{display:block;font:600 6.5pt system-ui;font-style:normal;letter-spacing:.08em}
+.row{display:flex;align-items:center;gap:5px;font-size:9pt;padding:1px 0}
+.dot{display:inline-block;width:10px;height:10px;border:2px solid #000;border-radius:50%}
+.dot.f{background:#000}
+.dot.e{background:#000;box-shadow:0 0 0 2px #fff,0 0 0 4px #000}
+.row .b{margin-left:auto;font-weight:800;min-width:22px;text-align:right}
+.row.sv{border-bottom:1px dotted #000;padding-bottom:2px;margin-bottom:1px;font-weight:700}
+.box{border:2.8px solid #000;border-radius:9px;padding:4px 8px 5px}
+.box h2{font:800 9pt system-ui;letter-spacing:.1em;text-transform:uppercase;border-bottom:1.5px solid #000;margin-bottom:3px;padding-bottom:1px}
+table.at{width:100%;border-collapse:collapse;font-size:8.8pt}
+table.at th{font:700 7pt system-ui;letter-spacing:.08em;text-align:left;border-bottom:1.5px solid #000;padding:1px 4px 1px 2px}
+table.at td{padding:2px 4px 2px 2px;border-bottom:1px dotted #777;vertical-align:top}
+.ck{display:inline-block;width:12px;height:12px;border:2px solid #000;border-radius:3px;margin-right:2px;vertical-align:-2px}
+.feat{margin:3px 0;font-size:8.8pt}
+.feat b{font-size:9.2pt}
+.lines div{border-bottom:1.2px solid #000;height:17px}
+.lines.tall div{height:20px}
+.pbox{flex:1;display:flex;flex-direction:column}
+.pbox .lines{flex:1}
+.pbox .lines div{height:19px}
+.tiny{font:500 7.5pt system-ui;color:#444;margin:1px 0 2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-height:0;grid-template-rows:auto auto 1fr}
+.foot{font:italic 8.5pt system-ui;text-align:center;border-top:1.5px solid #000;padding-top:2px;margin-top:auto}
+.sp .sr{display:flex;gap:6px;align-items:flex-start;margin:2px 0;font-size:8.8pt;border-bottom:1px dotted #777;padding-bottom:2px}
+.sp .sr b{min-width:96px}
+.ref td,.ref th{font-size:10pt}
+.ref .box{margin:4px 0}
+.refp{display:flex;flex-direction:column;gap:7px;font-size:11pt}
+.refp h1{font:800 26pt Georgia,serif;border-bottom:4px solid #000}
+'''
+
+def ab_card(c,k):
+    s=c['ab'][k]; m=mod(s); prof=k in c['saves']
+    rows=f'<div class="row sv"><span class="dot {"f" if prof else ""}"></span> Saving throw <span class="b">{sg(m+(PB if prof else 0))}</span></div>'
+    for n,a in SKILLS:
+        if a!=k: continue
+        p=c['skills'].get(n,0)
+        dot='e' if p==2 else ('f' if p==1 else '')
+        rows+=f'<div class="row"><span class="dot {dot}"></span> {n} <span class="b">{sg(m+PB*p)}</span></div>'
+    return f'<div class="ab"><div class="h"><div class="sc">{s}</div><div class="nm">{NAMES[k]}<small>{HINT[k]}</small></div><div class="md">{sg(m)}<i>MODIFIER</i></div></div>{rows}</div>'
+
+def page1(c):
+    ab=c['ab']; dex=mod(ab['DEX']); per=mod(ab['WIS'])+PB*c['skills'].get('Perception',0)
+    top=f'''<div class="band">{icon(c['icon'],62)}<div class="t"><h1>{c['name']}</h1><div class="s">Level 3 &middot; {E(c['sub'])} &middot; Human</div></div>
+<div class="f"><div>Hero name <span></span></div><div>Player <span></span></div><div>Background <span></span></div><div>Languages: Common + <span style="display:inline-block;width:70px"></span></div></div><div class="portrait">Draw your hero</div></div>'''
+    nums=f'''<div class="nums">
+<div class="num"><span class="sv">{SHIELD}<b style="font-size:15pt">{c['ac']}</b></span><small>ARMOR CLASS</small></div>
+<div class="num"><b>{sg(dex)}</b><small>GO FIRST</small><small style="font-weight:500">(initiative)</small></div>
+<div class="num"><b>30</b><small>SPEED (ft)</small></div>
+<div class="num"><b>{sg(PB)}</b><small>PROFICIENCY</small></div>
+<div class="num"><b>{10+per}</b><small>NOTICE</small><small style="font-weight:500">(passive Perception)</small></div>
+<div class="num"><b>{c['hd']}</b><small>HIT DICE</small><small style="font-weight:500">(rest to heal)</small></div>
+</div>
+<div class="nums" style="grid-template-columns:2fr 1fr 1fr">
+<div class="num hpbox" style="grid-column:auto"><span class="sv">{HEART}<b style="font-size:13pt;top:46%">{c['hp']}</b></span><div><small>HIT POINTS (max)</small><br>Now: <span style="display:inline-block;width:60px;border-bottom:1.5px solid #000"></span> &nbsp;Temp: <span style="display:inline-block;width:40px;border-bottom:1.5px solid #000"></span></div></div>
+<div class="num" style="align-items:flex-start;padding:4px 8px"><small>ASLEEP SAVES (at 0 HP)</small><div>Wake <span class="ck"></span><span class="ck"></span><span class="ck"></span></div><div>Fail <span class="ck"></span><span class="ck"></span><span class="ck"></span></div></div>
+<div class="num" style="align-items:flex-start;padding:4px 8px"><small>INSPIRATION</small><div style="margin-top:2px"><span class="ck" style="width:20px;height:20px"></span> clever idea? </div></div>
+</div>'''
+    colA=ab_card(c,'STR')+ab_card(c,'DEX')+ab_card(c,'INT')
+    colB=ab_card(c,'CON')+ab_card(c,'WIS')+ab_card(c,'CHA')
+    atk=''.join(f'<tr><td><b>{E(n)}</b></td><td><b>{b_}</b></td><td>{E(d)}</td><td>{E(nt)}</td></tr>' for n,b_,d,nt in c['atk'])
+    feats=''
+    for n,t_,u in c['feat']:
+        boxes=''.join('<span class="ck"></span>' for _ in range(u)) if u else ''
+        feats+=f'<div class="feat"><b>{E(n)}</b> {boxes}<br>{E(t_)}</div>'
+    colC=f'''<div class="box"><h2>Attacks</h2><table class="at"><tr><th>NAME</th><th>HIT</th><th>DAMAGE</th><th>NOTES</th></tr>{atk}</table></div>
+<div class="box"><h2>Class powers</h2>{feats}<div class="tiny">Boxes = uses. Tick one when you use it, clear on a rest.</div></div>
+<div class="box" style="flex:1;display:flex;flex-direction:column"><h2>Notes and loot</h2><div class="fill"></div></div>'''
+    rem='''<div class="box rem"><h2>Quick reminders</h2>
+<div><b>To hit:</b> d20 + the number next to the weapon. Reach the monster's armor class or more. Then roll damage.</div>
+<div><b>Try something:</b> say "I want to try to..." then d20 + the bonus next to the skill.</div>
+<div><b>Advantage:</b> roll two d20, keep the higher. <b>Disadvantage:</b> keep the lower.</div>
+<div><b>Dots:</b> filled = you are good at it (+2 already added). Ringed = expert (+4). New skill from your background? Fill its dot and add +2.</div></div>'''
+    cool='<div class="box" style="flex:1;display:flex;flex-direction:column"><h2>My cool moments</h2><div class="tiny">Write down the clever, brave or funny things my hero did.</div><div class="fill"></div></div>'
+    left=f'<div class="abwrap"><div class="ab2"><div class="col">{colA}</div><div class="col">{colB}</div></div>{rem}{cool}</div>'
+    return f'<div class="page">{top}{nums}<div class="cols">{left}<div class="col">{colC}</div></div></div>'
+
+def blanklines(n): return '<div class="lines">'+''.join('<div></div>' for _ in range(n))+'</div>'
+def page2(c):
+    gear=''.join(f'<div class="feat"><span class="ck"></span>{E(g)}</div>' for g in c['gear'])+''.join('<div class="feat"><span class="ck"></span><span style="display:inline-block;width:80%;border-bottom:1px solid #000"></span></div>' for _ in range(3))
+    prof=c['prof']
+    profbox=f'''<div class="box"><h2>Proficiencies</h2><div class="feat"><b>Armor:</b> {E(prof['armor'])}</div><div class="feat"><b>Weapons:</b> {E(prof['weapons'])}</div><div class="feat"><b>Tools:</b> {E(prof['tools'])}</div><div class="feat"><b>Saving throws:</b> {', '.join(c['saves'])}</div><div class="feat"><b>Languages:</b> Common, ____________</div><div class="feat"><b>Background skills:</b> ____________ and ____________ (+2 each)</div></div>'''
+    left=f'''<div class="box"><h2>Gear</h2>{gear}<div class="feat">Gold: ________ &nbsp; Silver: ______ &nbsp; Copper: ______</div></div>{profbox}'''
+    # right: spells or tricks
+    right=''
+    cs=c['casting']
+    if cs:
+        slots=''.join('<span class="ck"></span>' for _ in range(cs['slots']))
+        rows=''
+        for n,d in cs['cantrips']: rows+=f'<div class="sr"><b>{E(n)}</b><span>Cantrip (free). {E(d)}</span></div>'
+        for n,l,d in cs['spells']: rows+=f'<div class="sr"><b>{E(n)}</b><span>{E(d)}</span></div>'
+        right+=f'<div class="box sp"><h2>Spells</h2><div class="feat">Spell save DC <b>{cs["dc"]}</b> &nbsp; Spell attack <b>{cs["atk"]}</b> &nbsp; 1st-level slots {slots}</div>{rows}</div>'
+    if c.get('extra'):
+        t,items=c['extra']
+        right+=f'<div class="box sp"><h2>{E(t)}</h2>'+''.join(f'<div class="sr"><b>{E(n)}</b><span>{E(d)}</span></div>' for n,d in items)+'</div>'
+    right+='<div class="box" style="flex:1;display:flex;flex-direction:column;min-height:70px"><h2>Clever ideas to try</h2><div class="tiny">Tricks, plans and "what if I..." ideas for my hero.</div><div class="fill"></div></div>'
+    pers=lambda title,hint,n: f'<div class="box pbox"><h2>{title}</h2><div class="tiny">{hint}</div>{blanklines(n)}</div>'
+    personality=f'''<div class="grid2" style="grid-column:1/3">
+{pers('Personality traits','How does my hero act and talk?',3)}
+{pers('Ideals','What does my hero believe in?',3)}
+{pers('Bonds','Who or what does my hero care about?',3)}
+{pers('Flaws','What gets my hero into trouble?',3)}
+</div>'''
+    story=f'''<div class="grid2" style="grid-column:1/3"><div class="box pbox"><h2>My hero's story</h2><div class="tiny">Where from? What do they want?</div>{blanklines(6)}</div>
+<div class="box pbox"><h2>Friends, enemies and notes</h2><div class="tiny">People met, places seen, loot found, things to try next.</div>{blanklines(6)}</div></div>'''
+    return f'''<div class="page"><div class="band" style="padding:3px 9px">{icon(c['icon'],40)}<div class="t"><h1 style="font-size:16pt">{c['name']} &middot; {E(c['sub'])}</h1></div><div class="f" style="grid-template-columns:1fr"><div>Hero name <span></span></div></div></div>
+<div class="pg2"><div class="col">{left}</div><div class="col">{right}</div>{personality}{story}</div>
+<div class="foot">Stuck? Say: "I want to try to..." and tell the DM what you imagine. Your DM keeps your full rules.</div></div>'''
+
+def refpages():
+    how='''<div class="page refp"><h1>HOW TO PLAY</h1>
+<div class="box"><h2>On your turn</h2>Move up to your speed. Then do <b>ONE thing</b>: attack, cast a spell, use a power, help a friend, hide, or try something clever. A few powers use a <b>bonus action</b>: you can do one of those too.</div>
+<div class="grid2"><div class="box"><h2>To hit</h2>Roll a <b>d20</b>. Add the number next to your weapon. Reach the monster's <b>armor class</b> or higher and you hit. Then roll damage.</div>
+<div class="box"><h2>To try something tricky</h2>Say <b>"I want to try to..."</b>. The DM sets a number. Roll a <b>d20</b> and add your skill bonus.</div>
+<div class="box"><h2>Advantage / disadvantage</h2>Advantage: roll two d20, use the <b>higher</b>. Disadvantage: roll two, use the <b>lower</b>.</div>
+<div class="box"><h2>Saving throws</h2>When something is happening <i>to</i> you (a spell, a trap), roll a d20 and add your saving throw number. Beat the number to resist.</div></div>
+<div class="box"><h2>Hit points and resting</h2>HP is how much you can take. At 0 you fall asleep (nobody dies in this game): roll an Asleep save each turn. A friend can wake you. A short rest (an hour) and a long rest (a night) bring back HP and powers.</div>
+<div class="box"><h2>Reading your sheet</h2>Big shapes up top are the numbers you use most. Each ability card shows its <b>modifier</b> and the skills that use it. A filled dot means you are good at that skill, so the bonus already includes +2.</div>
+<div class="box"><h2>Three questions to ask yourself</h2><span style="font-size:14pt"><b>Can I talk to it? Can I trick it? Can I fight it?</b></span></div>
+<div class="box"><h2>Your helpers</h2>Katara and Gabrielle can answer questions. Ask the DM anything. It is always fine to say "I don't know what I can do."</div></div>'''
+    PLAIN={'Acrobatics':'I flip, balance and dodge.','Animal Handling':'I calm and understand animals.','Arcana':'I know how magic works.','Athletics':'I climb, jump, swim, push and lift.','Deception':'I fib, bluff and disguise the truth.','History':'I remember what happened long ago.','Insight':'I can tell how people feel and when they are lying.','Intimidation':'I scare people into doing things.','Investigation':'I find clues and work out how things fit.','Medicine':'I help hurt or sick friends.','Nature':'I know plants, animals and weather.','Perception':'I notice sounds, smells and small details.','Performance':'I sing, act, play and entertain.','Persuasion':'I talk people into things politely.','Religion':'I know legends, holy places and customs.','Sleight of Hand':'I pick pockets and do quick, tricky things with my hands.','Stealth':'I sneak and hide.','Survival':'I follow tracks and find my way.'}
+    rows=''
+    for k in ['STR','DEX','CON','INT','WIS','CHA']:
+        sk=[n for n,a in SKILLS if a==k]
+        body=''.join(f'<tr><td><b>{n}</b></td><td>{PLAIN[n]}</td></tr>' for n in sk) or f'<tr><td colspan="2"><i>No skills, but it makes you tougher (hit points) and helps you shrug things off.</i></td></tr>'
+        rows+=f'<div class="box"><h2>{NAMES[k]} ({k})</h2><table class="at ref">{body}</table></div>'
+    skills=f'<div class="page refp"><h1>SKILLS IN PLAIN WORDS</h1><div class="grid2" style="align-items:start">{rows}</div><div class="tiny" style="font-size:9pt">Armor, weapons and tool skills work the same way: if your sheet says you are good at it, add +2.</div></div>'
+    return how+skills
+
+def main():
+    body=refpages()+''.join(page1(c)+page2(c) for c in classes())
+    open('props/session-3/starter-sheets.html','w').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Starter Character Sheets</title><style>'+CSS+'</style></head><body>'+body+'</body></html>')
+main()
