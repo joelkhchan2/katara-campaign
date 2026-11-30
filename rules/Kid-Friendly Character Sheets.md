@@ -1,6 +1,6 @@
 # Kid-friendly character sheets: research notes
 
-Why: Levi (9) is playing for the first time. These notes drive `props/session-3/Levi-Character-Sheets.pdf` and `props/generators/make_levi_sheets.py`.
+Why: Levi (9) is playing for the first time. These notes drive `props/session-3/Starter-Character-Sheets.pdf` and `props/generators/make_starter_sheets.py`.
 
 ## What the research says
 - **Pregens beat building from scratch for new players.** Character creation is daunting and slow. The Starter Set pregens come with abilities filled in and a backstory with ideals, bonds and flaws, and they walk the player through features and level-ups. One drawback noted: two of the five are fighters, which overlaps. (GamingTrend review of the Starter Set; D&D Beyond forum threads.)
@@ -44,4 +44,4 @@ The sheets now group everything by what it costs on your turn, because a first-t
 - Action Surge is listed under FREE because it needs no action of its own to use.
 
 ## House rules built into the sheets
-Object interactions are free, potions are a bonus action (roll) or a whole action (take the highest number), and critical hits max the damage dice and then add a roll. These are in `rules/House Rules.md`, on the How to Play card, in each sheet's turn guide, and in the Session 3 companion. The earlier one-page `Levi-Character-Sheets.pdf` predates these rules and still says "use an object" is an action.
+Object interactions are free, potions are a bonus action (roll) or a whole action (take the highest number), and critical hits max the damage dice and then add a roll. These are in `rules/House Rules.md`, on the How to Play card, in each sheet's turn guide, and in the Session 3 companion. The earlier one-page `Levi-Character-Sheets.pdf` was deleted because it predated these rules.
