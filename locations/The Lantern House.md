@@ -1,7 +1,7 @@
 # The Lantern House
 
 **Status:** Proposed base (Session 3 option A). Not yet played. Everything below is a proposal until the table sees it.
-**Where:** On the cliffs north of Waterdeep harbor, past the last of the fish stalls. Ninety steps to the top, forty more to climb from the road.
+**Where:** On the cliffs north of Baldur's Gate harbor, past the last of the fish stalls. Ninety steps to the top, forty more to climb from the road.
 **One line:** An old lighthouse whose lamp has never quite gone out, with enough rooms inside its round walls to be a home and a workshop.
 
 ## From outside

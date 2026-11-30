@@ -5,7 +5,7 @@ Check here before reusing a name. **Played** means it happened at the table. Any
 ## Player characters
 | Name | Who |
 |---|---|
-| Judy | Elven fighter, Christmas elf. Her family runs a bookshop in Waterdeep. (Katara) |
+| Judy | Elven fighter, Christmas elf. Her family runs a bookshop in Baldur's Gate. (Katara) |
 | Dormir Amberforge | Mountain dwarf Light cleric from the Amberspire Mountains. (Gabrielle) |
 | Lyric Nightingale | Halfling bard. Her instrument shop was wrecked in Session 1. (Priscilla) |
 
@@ -25,7 +25,7 @@ Check here before reusing a name. **Played** means it happened at the table. Any
 | Name | Who |
 |---|---|
 | Bryan Listington | A cheerful real estate agent who shows the party five listings. |
-| Nosey Nora Notebook | The Gate & Ledger's Waterdeep correspondent, with a loud voice and a tiny pencil. |
+| Nosey Nora Notebook | The Gate & Ledger's correspondent on the Wobble Lane beat, with a loud voice and a tiny pencil. |
 | Squawk | A fat pigeon who delivers the Gate & Ledger and gives gossipy highlights. |
 
 ## Villains
@@ -35,9 +35,9 @@ Check here before reusing a name. **Played** means it happened at the table. Any
 | Noelle | Spelled "Noel" in Gabrielle's notes. Fought the party, not redeemed. In Christmas jail. |
 
 ## Places
-**Wrapped and Read** is Judy's family bookshop on Wobble Lane in Waterdeep, run by a family of ex-Christmas elves who wrap every book in ribbon.
+**Wrapped and Read** is Judy's family bookshop on Wobble Lane in Baldur's Gate, run by a family of ex-Christmas elves who wrap every book in ribbon.
 
-Waterdeep (Judy's bookshop), Baldur's Gate (the Session 1 marketplace), the Stable (Feywild demiplane), the North Pole (Santa's office, the stables, the emergency bunker), Christmas jail, the Amberspire Mountains.
+Baldur's Gate (Judy's bookshop on Wobble Lane, the Session 1 marketplace), the Stable (Feywild demiplane), the North Pole (Santa's office, the stables, the emergency bunker), Christmas jail, the Amberspire Mountains.
 
 ## Bases (Session 3, one will be chosen)
 The Lantern House, Thimble Cottage, the Skyglass Tower, the Cloud-Moored Teahouse and the Upside-Down House. Wobble Lane is where Judy's family bookshop stands. See `locations/`.

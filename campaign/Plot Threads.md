@@ -34,4 +34,4 @@ Worked for The Hawk. She may know how he recruits and what he wants.
 - **Lyric:** finding her song. She joined in Session 2, so she has the most room. The shop, her music and the Song Wonder are hers to define. Bard college is still open.
 
 ## Wonder and creature ideas (bank, none canon)
-Immortal jellyfish that resets (a creature or a Vial effect), moth metamorphosis as a motif, a bioluminescent deep-sea Wonder, tardigrade-style creatures that shut down and revive, a megalodon in Waterdeep harbor, a cryptid hunter NPC with a field journal.
+Immortal jellyfish that resets (a creature or a Vial effect), moth metamorphosis as a motif, a bioluminescent deep-sea Wonder, tardigrade-style creatures that shut down and revive, a megalodon in Baldur's Gate harbor, a cryptid hunter NPC with a field journal.

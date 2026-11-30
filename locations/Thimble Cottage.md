@@ -1,7 +1,7 @@
 # Thimble Cottage
 
 **Status:** Proposed base (Session 3 option D, the cottage that is bigger inside). Working name only; the players can rename it. Not yet played.
-**Where:** Wedged between a cobbler's and a chandler's on a crooked lane in Waterdeep's Dock Ward.
+**Where:** Wedged between a cobbler's and a chandler's on a crooked lane in Baldur's Gate's Lower City.
 **One line:** A cottage the size of a garden shed from outside and a whole home inside.
 
 ## From outside
@@ -24,7 +24,7 @@ A big wooden room with a black stove, a kettle that is always the right temperat
 - **Accommodations:** stove, pump, pantry restocked each morning with plain food.
 
 ### The Great Room
-A round room with a hearth, three armchairs that shape themselves to whoever sits, and a rug woven as a map of Waterdeep. The fire is always the right size. A mantel is lined with small objects from previous owners.
+A round room with a hearth, three armchairs that shape themselves to whoever sits, and a rug woven as a map of Baldur's Gate. The fire is always the right size. A mantel is lined with small objects from previous owners.
 - *Read-aloud:* "The chair rearranges itself under you and decides it likes you. The fire pops once, politely."
 
 ### The Reading Loft
@@ -65,7 +65,7 @@ Cool, dry stone, with barrels and a root store. The back door opens onto a small
 ## The secret, the danger, the opportunity
 - **Secret:** a door that is not on the plan appears behind the pantry on cloudy days. Where it leads is open.
 - **Danger:** a door left open in a storm lets the cottage "inhale" a gust. Chaos, not harm.
-- **Opportunity:** a hidden, comfortable base in the middle of Waterdeep.
+- **Opportunity:** a hidden, comfortable base in the middle of Baldur's Gate.
 
 ## Accommodations at a glance
 | Need | Where |

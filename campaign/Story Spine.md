@@ -12,7 +12,7 @@ See `Six Wonders.md`. The Horn (Wish), Star (Dream), Vial (Time Stop), Seed (Tru
 | Chapter | Levels | Sessions | What happens |
 |---|---|---|---|
 | 1. Loose Ends | 3 to 5 | 3 to 8 | One-off mysteries, each with a Hawk clue. The personal arcs begin. |
-| 2. The Wonder Hunt | 5 to 7 | 9 to 14 | A race for the Hammer and the Song. The world widens beyond Waterdeep and the North Pole. |
+| 2. The Wonder Hunt | 5 to 7 | 9 to 14 | A race for the Hammer and the Song. The world widens beyond Baldur's Gate and the North Pole. |
 | 3. The Hawk Unmasked | 8 to 10 | 15 to 19 | Who he was and what he lost. A Wonder falls. The personal arcs peak. |
 | 4. The Last Wonder | 10 to 12 | 20 to 24 | The Seed, and the choice. |
 

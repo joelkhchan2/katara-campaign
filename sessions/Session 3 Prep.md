@@ -13,7 +13,7 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 - Closing beat: six lead cards. The table chooses what to chase next.
 - Levi's sheets: Champion Fighter, Battle Master Fighter, Barbarian (Eagle), Rogue (Thief), Ranger (bird companion), Artificer (Armorer).
 
-- Newspaper: *The Gate & Ledger* (the same paper that printed Session 2's "Midwinter Mayhem" hydra story), Waterdeep edition, with a correction callback. Delivered by Squawk, a gossiping pigeon who gives the highlights as a recap for Levi. Reporter: Nosey Nora Notebook.
+- Newspaper: *The Gate & Ledger* (the same paper that printed Session 2's "Midwinter Mayhem" hydra story), with a correction callback. Delivered by Squawk, a gossiping pigeon who gives the highlights as a recap for Levi. Reporter: Nosey Nora Notebook.
 - Names: the bookshop is **Wrapped and Read** on **Wobble Lane**. The glow-crabs are **Sir Pinchley and his Four Cousins** (5 crabs). The enchanted spoons are the **Teaspoon Brigade**. Listing names stay as they are.
 
 ## Shape

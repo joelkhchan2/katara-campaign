@@ -1,3 +1,0 @@
-# Waterdeep and Judy's Bookshop
-Judy's family runs **Wrapped and Read**, a bookshop on Wobble Lane in Waterdeep. A family of ex-Christmas elves, they wrap every book in ribbon whether asked or not. It is the party's base between adventures. Session 2 opened there: press came to interview the "two unlikely heroes," and Clarence arrived with his mission.
-- **Proposed (not played):** Secret: the shelves hold a few books from the North Pole that no Waterdeep dealer should have. Danger: a customer who asks too many questions about the Star. Opportunity: a shop full of strange facts for a curious player.
