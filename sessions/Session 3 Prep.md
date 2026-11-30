@@ -39,7 +39,8 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 ## Review notes (session-review pass run)
 **Fixed in the pass:** eight read-aloud blocks trimmed to four sentences or fewer; Levi's entrance no longer scripts his character's words; "you suspect" removed from the sea cave read-aloud; the Skyglass Tower and Lantern House finale difficulty labels corrected to match the 2014 thresholds; the timeline re-budgeted (rooms 1 and 2 now 35 minutes) with time-savers; the Horn lead card no longer leaks the Lantern House clue; Artificer prepared spells completed; spotlight cues added for each of Levi's classes.
 **Checked:** no em-dashes, no demonic or ghostly content, every creature has a stat block, every puzzle has a hint ladder, all anchors resolve, the Gate & Ledger handout has no GM-only information, new threads are banked in "After the session".
-**Verified against online SRD sources:** rust monster, giant wasp (core stats), blink dog (core stats), swarm of ravens (2014 version).
-**Still to confirm against your books:** the sting damage text for the giant wasp, the pseudodragon, giant owl, giant eagle, flying sword, giant crab, dryad and other minor blocks, Levi's sheet numbers, Dormir's level-3 sheet, and the Baldur's Gate district name "Lower City."
+**Verified:** all 13 creatures field by field against the 2014 SRD data; class features for Barbarian, Fighter, Rogue and Ranger against SRD level data; Totem Warrior, Battle Master, Beast Master, Primal Companion, Artificer and Light domain against the PHB and TCE text. See `rules/Kid-Friendly Character Sheets.md`.
+**Corrections from the research pass:** blink dog bite (1d6+1), fire beetle senses (blindsight), raven swarm reach (5 ft), Ranger bird (16 HP, 1d4+5, bonus action command), Ranger longbow +7 (Archery), Artificer gauntlet rider.
+**Still to confirm:** Dormir's level-3 sheet, Judy's sheet, and the Baldur's Gate district name "Lower City."
 - Judy's sheet is blank.
 - The edition is 2014. The 2024 versions of the swarm, wasp and rust monster differ.
