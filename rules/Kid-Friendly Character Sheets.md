@@ -42,3 +42,6 @@ The sheets now group everything by what it costs on your turn, because a first-t
 - The How to Play card has the same terms in a table plus a worked example turn with real numbers.
 - Everyone has the opportunity attack listed under REACTION. Only the Battle Master has a class reaction at level 3 (Riposte).
 - Action Surge is listed under FREE because it needs no action of its own to use.
+
+## House rules built into the sheets
+Object interactions are free, potions are a bonus action (roll) or a whole action (take the highest number), and critical hits max the damage dice and then add a roll. These are in `rules/House Rules.md`, on the How to Play card, in each sheet's turn guide, and in the Session 3 companion. The earlier one-page `Levi-Character-Sheets.pdf` predates these rules and still says "use an object" is an action.

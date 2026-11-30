@@ -88,14 +88,14 @@ h1,h2,h3{margin:0}
 .rem{font-size:8.6pt}
 .rem div{margin:2px 0}
 .col{display:flex;flex-direction:column;gap:5px}
-.ab{border:2.8px solid #000;border-radius:9px;padding:3px 7px 4px}
+.ab{border:2.8px solid #000;border-radius:9px;padding:2px 7px 3px}
 .ab .h{display:flex;align-items:center;gap:7px;border-bottom:1.5px solid #000;padding-bottom:2px;margin-bottom:2px}
-.ab .sc{font:800 18pt/1 Georgia,serif;border:2.5px solid #000;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center}
+.ab .sc{font:800 17pt/1 Georgia,serif;border:2.5px solid #000;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
 .ab .nm{flex:1;font:800 8.5pt system-ui;letter-spacing:.07em}
 .ab .nm small{display:block;font:500 7pt system-ui;letter-spacing:0;color:#333}
 .ab .md{font:800 15pt Georgia,serif;text-align:center;min-width:30px}
 .ab .md i{display:block;font:600 6.5pt system-ui;font-style:normal;letter-spacing:.08em}
-.row{display:flex;align-items:center;gap:5px;font-size:9pt;padding:1px 0}
+.row{display:flex;align-items:center;gap:5px;font-size:8.8pt;padding:0}
 .dot{display:inline-block;width:10px;height:10px;border:2px solid #000;border-radius:50%}
 .dot.f{background:#000}
 .dot.e{background:#000;box-shadow:0 0 0 2px #fff,0 0 0 4px #000}
@@ -126,17 +126,19 @@ table.at td{padding:2px 4px 2px 2px;border-bottom:1px dotted #777;vertical-align
 .it{font-size:8.5pt;margin:2px 0;line-height:1.2}
 .it b{font-size:8.8pt}
 .it.none{color:#555;font-style:italic}
-.expl{font-size:8.1pt}
+.expl{font-size:7.9pt}
 .expl table{width:100%;border-collapse:collapse}
 .expl td{padding:1px 4px;border-bottom:1px dotted #777;vertical-align:top}
-.expl td:first-child{width:92px;font:800 8pt system-ui;letter-spacing:.05em}
+.expl td:first-child{width:84px;font:800 8pt system-ui;letter-spacing:.05em}
 .foot{font:italic 8.5pt system-ui;text-align:center;border-top:1.5px solid #000;padding-top:2px;margin-top:auto}
 .sp .sr{display:flex;gap:6px;align-items:flex-start;margin:2px 0;font-size:8.8pt;border-bottom:1px dotted #777;padding-bottom:2px}
 .sp .sr b{min-width:96px}
 .ref td,.ref th{font-size:10pt}
 .ref .box{margin:4px 0}
-.refp{display:flex;flex-direction:column;gap:7px;font-size:11pt}
-.refp h1{font:800 26pt Georgia,serif;border-bottom:4px solid #000}
+.refp{display:flex;flex-direction:column;gap:4px;font-size:9.6pt}
+.refp .box{padding:3px 8px 4px;margin:0}
+.refp .ref td,.refp .ref th{font-size:9.6pt}
+.refp h1{font:800 24pt Georgia,serif;border-bottom:4px solid #000}
 '''
 
 
@@ -146,12 +148,12 @@ TURN={
    bonus=[("Rage","Half damage from weapons and +2 to your hits. Eagle spirit: while raging, Dash as a bonus action.",3)],react=[],free=[],
    always=[("Danger Sense","Advantage on Dex saves against things you can see.",0),("Unarmored Defense","AC = 10 + Dex + Con if you wear no armor.",0),("Eagle spirit","While raging, enemies have disadvantage on opportunity attacks against you.",0)]),
  'champ':dict(act=[],bonus=[("Second Wind","Heal 1d10+3.",1)],react=[],free=[("Action Surge","Take one extra action this turn.",1)],
-   always=[("Defense","+1 AC while wearing armor.",0),("Improved Critical","Your attacks crit on a 19 or 20 (roll damage dice twice).",0)]),
+   always=[("Defense","+1 AC while wearing armor.",0),("Improved Critical","Your attacks are critical hits on a 19 or 20.",0)]),
  'bm':dict(act=[("Special dice (d8)","Spend one on a hit to use a maneuver. Refill on a rest.",4),("Trip Attack","(on a hit) Add the die to damage. A Large or smaller target makes a Strength save (DC 13) or falls down.",0),("Precision Attack","Add the die to an attack roll.",0)],
    bonus=[("Second Wind","Heal 1d10+3.",1)],react=[("Riposte","When an enemy misses you in melee, hit back and add a die to damage.",0)],free=[("Action Surge","Take one extra action this turn.",1)],
    always=[("Defense","+1 AC while wearing armor.",0),("Student of War","Good with smith's tools.",0)]),
- 'rogue':dict(act=[("Sneak Attack","(add to a hit, once per turn) +2d6 damage if you have advantage or an ally is next to the target.",0)],
-   bonus=[("Cunning Action","Dash, Disengage (walk away safely) or Hide.",0),("Fast Hands","Use an object or pick a lock.",0)],react=[],free=[],
+ 'rogue':dict(act=[("Sneak Attack","(add to a hit, once per turn) +2d6 damage if you have advantage or an ally is next to the target. On a critical hit, the 2d6 counts too.",0)],
+   bonus=[("Cunning Action","Dash, Disengage (walk away safely) or Hide.",0),("Fast Hands","A Sleight of Hand check, or use thieves' tools to pick a lock or disarm a trap.",0)],react=[],free=[],
    always=[("Expertise","Stealth and thieves' tools count double.",0),("Second-Story Work","Climb at full speed.",0),("Thieves' Cant","A secret rogue language.",0)]),
  'ranger':dict(act=[("Spell slots","Each spell below uses one.",3),("Cure Wounds","Touch a friend: heal 1d8+2.",0),("Speak with Animals","Talk to animals for 10 minutes.",0),("Primeval Awareness","Sense creature types nearby.",0)],
    bonus=[("Hunter's Mark","(uses a slot) Mark a target. Your weapon hits do +1d6 to it.",0),("Command your bird","It attacks (+4, 1d4+5), helps or dashes. Otherwise it dodges.",0)],react=[],free=[],
@@ -178,16 +180,17 @@ def turn_html(c):
         out+=f'<div class="grp {k}"><div class="gh"><b>{title}</b><span>{sub}</span></div><div class="bd">{body}</div></div>'
     return out
 EXPL='''<div class="box expl"><h2>What can I do on my turn?</h2><table>
-<tr><td>MOVE</td><td>Up to your speed (30 ft). Move before, after or between things you do.</td></tr>
-<tr><td>ACTION</td><td>Do <b>one</b>: attack, cast a spell, use a power, Dash (move again), Dodge (you are harder to hit), Help a friend (they roll with advantage), Hide, or use an object.</td></tr>
-<tr><td>BONUS ACTION</td><td>One extra thing, but only if a power says "bonus action." Do it before or after your action.</td></tr>
-<tr><td>REACTION</td><td>Happens on <i>someone else's</i> turn when something triggers it. You get one per round.</td></tr>
-<tr><td>FREE</td><td>Talk, drop something, open a door, grab one thing.</td></tr>
-<tr><td>ATTACK ROLL</td><td>d20 + the HIT number. Reach the enemy's armor class (AC) to hit. Then roll damage.</td></tr>
+<tr><td>MOVE</td><td>Up to your speed (30 ft), before, after or between things you do.</td></tr>
+<tr><td>ACTION</td><td>Do <b>one</b>: attack, cast a spell, use a power, Dash (move again), Dodge (you are harder to hit), Help a friend (they roll with advantage), or Hide.</td></tr>
+<tr><td>BONUS ACTION</td><td>One extra thing, only if a power says "bonus action."</td></tr>
+<tr><td>REACTION</td><td>On <i>someone else's</i> turn, when something triggers it. One per round.</td></tr>
+<tr><td>FREE</td><td>Talk, and use or grab an object (draw a weapon, open a door).</td></tr>
+<tr><td>ATTACK ROLL</td><td>d20 + HIT. Reach the enemy's armor class (AC) to hit. Then roll damage.</td></tr>
+<tr><td>CRITICAL HIT</td><td>A natural 20 (some heroes: 19 or 20). Every damage die counts as its highest number. Then roll the dice again and add them. Bonus once.</td></tr>
 <tr><td>SKILL CHECK</td><td>Say "I want to try to..." Roll d20 + the skill bonus. Beat the DM's number.</td></tr>
 <tr><td>SAVING THROW</td><td>Something happens <i>to</i> you (a spell, a trap). Roll d20 + your saving throw bonus. Reach the DM's number to resist.</td></tr>
-<tr><td>ADVANTAGE</td><td>Roll two d20, keep the higher. Disadvantage: keep the lower.</td></tr></table>
-<div class="tiny">Dots: filled = good at it (+2 already added). Ringed = expert (+4). New skill from your background? Fill its dot and add +2.</div></div>'''
+<tr><td>ADVANTAGE</td><td>Roll two d20, keep the higher. Disadvantage: keep the lower.</td></tr>
+<tr><td>HEALING POTION</td><td>Bonus action: roll the dice. Whole action: take the highest number.</td></tr></table></div>'''
 
 def ab_card(c,k):
     s=c['ab'][k]; m=mod(s); prof=k in c['saves']
@@ -258,11 +261,12 @@ def refpages():
     how='''<div class="page refp"><h1>HOW TO PLAY</h1>
 <div class="box"><h2>On your turn</h2><table class="at ref">
 <tr><td><b>MOVE</b></td><td>Up to your speed (usually 30 feet). Move before, after or between things you do.</td></tr>
-<tr><td><b>ACTION</b></td><td>Do <b>one</b> thing: attack, cast a spell, use a power, Dash (move again), Dodge (you are harder to hit), Help a friend (they roll with advantage), Hide, or use an object.</td></tr>
+<tr><td><b>ACTION</b></td><td>Do <b>one</b> thing: attack, cast a spell, use a power, Dash (move again), Dodge (you are harder to hit), Help a friend (they roll with advantage), or Hide.</td></tr>
 <tr><td><b>BONUS ACTION</b></td><td>One extra thing, but only if a power says "bonus action." Do it before or after your action.</td></tr>
 <tr><td><b>REACTION</b></td><td>Happens on <i>someone else's</i> turn, when something triggers it. You get one per round. Everyone can make an <b>opportunity attack</b>: when an enemy walks out of your reach, hit them once.</td></tr>
-<tr><td><b>FREE</b></td><td>Talk, drop something, open a door, grab one thing.</td></tr></table></div>
+<tr><td><b>FREE</b></td><td>Talk, and use or grab an object: draw a weapon, open a door, pick something up. If it would take a long time, the DM will tell you.</td></tr></table></div>
 <div class="box"><h2>Example turn</h2><ol style="margin:2px 0 2px 18px;padding:0"><li><b>Move:</b> walk 15 feet toward a crab.</li><li><b>Action:</b> attack with a longsword. Roll a d20 and add +5. You roll 11, so that is 16. The crab's armor class is 15, so you hit.</li><li><b>Damage:</b> roll 1d8 and add 3. You roll 6, so the crab takes 9 damage.</li><li><b>Bonus action:</b> if your hero has one, like Second Wind, use it now.</li><li><b>Reaction:</b> later, on the crab's turn, it scuttles away. You can use your reaction for an opportunity attack.</li></ol></div>
+<div class="box"><h2>Our house rules</h2><ol style="margin:2px 0 2px 18px;padding:0"><li><b>Objects are free.</b> Drawing a weapon, opening a door or grabbing something does not use your action.</li><li><b>Critical hit</b> (a natural 20): every damage die counts as its highest number, then you roll the dice again and add them, plus your bonus once. Example: a longsword hits for 1d8+3. The first d8 counts as 8. You roll another d8 and get 5. Then add 3. Total: 8 + 5 + 3 = 16.</li><li><b>Healing potion.</b> Drink it as a <b>bonus action</b> and roll the healing dice. Or use your <b>whole action</b> and take the highest number. Example: a potion heals 2d4+2. Bonus action: roll 2d4 and add 2. Whole action: 4 + 4 + 2 = 10.</li></ol></div>
 <div class="grid2"><div class="box"><h2>To hit</h2>Roll a <b>d20</b>. Add the number next to your weapon. Reach the monster's <b>armor class</b> or higher and you hit. Then roll damage.</div>
 <div class="box"><h2>To try something tricky</h2>Say <b>"I want to try to..."</b>. The DM sets a number. Roll a <b>d20</b> and add your skill bonus.</div>
 <div class="box"><h2>Advantage / disadvantage</h2>Advantage: roll two d20, use the <b>higher</b>. Disadvantage: roll two, use the <b>lower</b>.</div>
