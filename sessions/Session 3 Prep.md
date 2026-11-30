@@ -36,7 +36,10 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 - Cloud-Moored Teahouse: a listening shell with deep-sea song (the Song).
 - Upside-Down House: an Amberspire maker's mark (the Hammer).
 
-## Review notes
-- Numbers on Levi's sheets, the encounter XP, and the stat blocks are calculated from the 2014 rules and need checking against the books before print.
-- Judy's sheet is blank. Dormir's card uses her level-2 sheet.
-- The rust monster and giant wasp have effects softened for this table (see the stat blocks).
+## Review notes (session-review pass run)
+**Fixed in the pass:** eight read-aloud blocks trimmed to four sentences or fewer; Levi's entrance no longer scripts his character's words; "you suspect" removed from the sea cave read-aloud; the Skyglass Tower and Lantern House finale difficulty labels corrected to match the 2014 thresholds; the timeline re-budgeted (rooms 1 and 2 now 35 minutes) with time-savers; the Horn lead card no longer leaks the Lantern House clue; Artificer prepared spells completed; spotlight cues added for each of Levi's classes.
+**Checked:** no em-dashes, no demonic or ghostly content, every creature has a stat block, every puzzle has a hint ladder, all anchors resolve, the Gate & Ledger handout has no GM-only information, new threads are banked in "After the session".
+**Verified against online SRD sources:** rust monster, giant wasp (core stats), blink dog (core stats), swarm of ravens (2014 version).
+**Still to confirm against your books:** the sting damage text for the giant wasp, the pseudodragon, giant owl, giant eagle, flying sword, giant crab, dryad and other minor blocks, Levi's sheet numbers, Dormir's level-3 sheet, and the Baldur's Gate district name "Lower City."
+- Judy's sheet is blank.
+- The edition is 2014. The 2024 versions of the swarm, wasp and rust monster differ.
