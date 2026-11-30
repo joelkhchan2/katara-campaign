@@ -181,7 +181,7 @@ def turn_html(c):
     return out
 EXPL='''<div class="box expl"><h2>What can I do on my turn?</h2><table>
 <tr><td>MOVE</td><td>Up to your speed (30 ft), before, after or between things you do.</td></tr>
-<tr><td>ACTION</td><td>Do <b>one</b>: attack, cast a spell, use a power, Dash (move again), Dodge (you are harder to hit), Help a friend (they roll with advantage), or Hide.</td></tr>
+<tr><td>ACTION</td><td>Do <b>one</b>: attack, cast a spell, use a power, Dash (move again), Dodge (you are harder to hit), Help a friend (they roll with advantage), Hide, or Shove or Grab (instead of an attack).</td></tr>
 <tr><td>BONUS ACTION</td><td>One extra thing, only if a power says "bonus action."</td></tr>
 <tr><td>REACTION</td><td>On <i>someone else's</i> turn, when something triggers it. One per round.</td></tr>
 <tr><td>FREE</td><td>Talk, and use or grab an object (draw a weapon, open a door).</td></tr>
@@ -257,11 +257,31 @@ def page2(c):
 <div class="pg2"><div class="col">{left}</div><div class="col">{right}</div>{personality}{story}</div>
 <div class="foot">Stuck? Say: "I want to try to..." and tell the DM what you imagine. Your DM keeps your full rules.</div></div>'''
 
+
+def creativepage():
+    box=lambda h,b: f'<div class="box"><h2>{h}</h2>{b}</div>'
+    return f'''<div class="page refp"><h1>CREATIVE MOVES</h1>
+<div class="box"><b>Your sheet lists what your hero is good at. You can try other things too.</b> Say what you want to do. The DM will say yes, or give you a number to beat.</div>
+<div class="grid2" style="align-items:start">
+{box('Shove','Instead of one attack, try to push a creature or knock it down. Roll <b>Strength (Athletics)</b>. The creature rolls Strength (Athletics) or Dexterity (Acrobatics), whichever it likes. The higher roll wins. If you win, it falls down or slides 5 feet away from you. It cannot be more than one size bigger than you. A tie means nothing happens.')}
+{box('Grab','Instead of one attack, grab a creature with a free hand. Roll the same contest. If you win, it is grabbed and cannot run away. You can let go any time. If you move, you can drag it with you.')}
+{box('Help','Give a friend a better chance. They roll two d20 and keep the higher on their next try. Or help a friend attack something that is next to you.')}
+{box('Ready','Make a plan for later. Say: "If this happens, I will do that." When it happens, use your reaction.')}
+{box('Hide, then strike','Hide, then attack from hiding. If they cannot see you, you attack with advantage.')}
+{box('Use the room','Look around. Mirrors, ropes, crates, honey, a loose floorboard. Tell the DM what you see and what you want to try.')}
+{box('Talk, scare, trick','Not every fight needs a fight. Some creatures will talk. Some can be scared, fooled or bribed with a snack.')}
+{box('Team up','Two heroes, one plan. One distracts. One acts.')}
+</div>
+{box('How the DM decides','Easy ideas just work. Harder ideas get a number to beat. A really good plan gets advantage. If you fail, something funny or annoying happens. You are never in trouble for trying.')}
+{box('A clever idea earns inspiration','Tick the inspiration box on your sheet. Later, roll one d20 with advantage whenever you like.')}
+{box('Ideas to try','Shove a crab off a dock. Fix a creature\'s broken claw. Turn a crank to flip gravity. Offer a snack. Shine a mirror. Hide and wait for the right moment.')}
+</div>'''
+
 def refpages():
     how='''<div class="page refp"><h1>HOW TO PLAY</h1>
 <div class="box"><h2>On your turn</h2><table class="at ref">
 <tr><td><b>MOVE</b></td><td>Up to your speed (usually 30 feet). Move before, after or between things you do.</td></tr>
-<tr><td><b>ACTION</b></td><td>Do <b>one</b> thing: attack, cast a spell, use a power, Dash (move again), Dodge (you are harder to hit), Help a friend (they roll with advantage), or Hide.</td></tr>
+<tr><td><b>ACTION</b></td><td>Do <b>one</b> thing: attack, cast a spell, use a power, Dash (move again), Dodge (you are harder to hit), Help a friend (they roll with advantage), Hide, or Shove or Grab (see Creative Moves).</td></tr>
 <tr><td><b>BONUS ACTION</b></td><td>One extra thing, but only if a power says "bonus action." Do it before or after your action.</td></tr>
 <tr><td><b>REACTION</b></td><td>Happens on <i>someone else's</i> turn, when something triggers it. You get one per round. Everyone can make an <b>opportunity attack</b>: when an enemy walks out of your reach, hit them once.</td></tr>
 <tr><td><b>FREE</b></td><td>Talk, and use or grab an object: draw a weapon, open a door, pick something up. If it would take a long time, the DM will tell you.</td></tr></table></div>
@@ -283,7 +303,7 @@ def refpages():
         body=''.join(f'<tr><td><b>{n}</b></td><td>{PLAIN[n]}</td></tr>' for n in sk) or f'<tr><td colspan="2"><i>No skills. It gives you more hit points and helps you resist poison and tiredness.</i></td></tr>'
         rows+=f'<div class="box"><h2>{NAMES[k]} ({k})</h2><table class="at ref">{body}</table></div>'
     skills=f'<div class="page refp"><h1>SKILLS IN PLAIN WORDS</h1><div class="grid2" style="align-items:start">{rows}</div><div class="tiny" style="font-size:9pt">Armor, weapon and tool skills work the same way. If your sheet says you are good at it, add +2.</div></div>'
-    return how+skills
+    return how+creativepage()+skills
 
 def main():
     body=refpages()+''.join(page1(c)+page2(c) for c in classes())

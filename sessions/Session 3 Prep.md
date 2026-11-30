@@ -16,6 +16,8 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 - Newspaper: *The Gate & Ledger* (the same paper that printed Session 2's "Midwinter Mayhem" hydra story), with a correction callback. Delivered by Squawk, a gossiping pigeon who gives the highlights as a recap for Levi. Reporter: Nosey Nora Notebook.
 - Names: the bookshop is **Wrapped and Read** on **Wobble Lane**. The glow-crabs are **Sir Pinchley and his Four Cousins** (5 crabs). The enchanted spoons are the **Teaspoon Brigade**. Listing names stay as they are.
 
+- Creative fight options: each fight has a creative lever (Sir Pinchley's claw, the nail bucket and cellar hatch, the Sun Lock mirrors, the gravity crank as a weapon, the owls' dark room). Shove and Grapple are rules as written. A kid-facing Creative Moves card is in the Starter sheets and a DM card is in the companion.
+
 ## Shape
 | Time | Beat |
 |---|---|
