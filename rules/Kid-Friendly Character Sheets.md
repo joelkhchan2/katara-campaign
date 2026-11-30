@@ -34,3 +34,11 @@ Built after the first one-page version. `props/session-3/Starter-Character-Sheet
 - **Two reference cards:** How to Play and Skills in Plain Words.
 - **Left blank on purpose:** Ranger's Favored Enemy and Natural Explorer, the Artificer's two extra infusions, the Ranger's bird name, background and background skills.
 - **Check yourself:** pages were checked for overflow in a browser and viewed as images. Numbers use a level-3 Human on the 2014 rules.
+
+## Turn guide added to page 1
+The sheets now group everything by what it costs on your turn, because a first-time player needs to know when to use a power, not just what it does.
+- **ACTION** (weapon attacks and spells go here), **BONUS ACTION**, **REACTION**, **FREE** and **ALWAYS ON**, each with a one-line rule in its header.
+- A "What can I do on my turn?" box on every sheet: move, action, bonus action, reaction, free, attack roll, skill check, saving throw, advantage.
+- The How to Play card has the same terms in a table plus a worked example turn with real numbers.
+- Everyone has the opportunity attack listed under REACTION. Only the Battle Master has a class reaction at level 3 (Riposte).
+- Action Surge is listed under FREE because it needs no action of its own to use.
