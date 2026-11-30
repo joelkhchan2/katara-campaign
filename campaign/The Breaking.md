@@ -39,7 +39,7 @@ The Horn is a piece of the thing that was broken. A Wish can mend a wound, but i
 - Harm stays non-lethal. The loss stays implied.
 
 ## The cost and the dilemma
-If the Breaking is undone, so is everything built on it: the Stable's court as it is now, Clarence and Dicentra, the North Pole as it is, and the party's own friendships. The question for the table is not "stop the villain" but "what do we owe the past?"
+If the Breaking is undone, so is everything built on it: the Stable's court as it is now, Clarence and Dicentra, the North Pole as it is, and the party's own friendships. The real question for the table is "what do we owe the past?" Stopping the villain is the easy part.
 
 ## Ways the table might resolve it (open)
 - Open the Vial and give his grief back, so he feels again and chooses. (The empathy answer, in the spirit of Ender's Game and Project Hail Mary.)

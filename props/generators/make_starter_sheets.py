@@ -134,7 +134,7 @@ def ab_card(c,k):
         p=c['skills'].get(n,0)
         dot='e' if p==2 else ('f' if p==1 else '')
         rows+=f'<div class="row"><span class="dot {dot}"></span> {n} <span class="b">{sg(m+PB*p)}</span></div>'
-    return f'<div class="ab"><div class="h"><div class="sc">{s}</div><div class="nm">{NAMES[k]}<small>{HINT[k]}</small></div><div class="md">{sg(m)}<i>MODIFIER</i></div></div>{rows}</div>'
+    return f'<div class="ab"><div class="h"><div class="sc">{s}</div><div class="nm">{NAMES[k]}<small>{HINT[k]}</small></div><div class="md">{sg(m)}<i>BONUS</i></div></div>{rows}</div>'
 
 def page1(c):
     ab=c['ab']; dex=mod(ab['DEX']); per=mod(ab['WIS'])+PB*c['skills'].get('Perception',0)
@@ -144,7 +144,7 @@ def page1(c):
 <div class="num"><span class="sv">{SHIELD}<b style="font-size:15pt">{c['ac']}</b></span><small>ARMOR CLASS</small></div>
 <div class="num"><b>{sg(dex)}</b><small>GO FIRST</small><small style="font-weight:500">(initiative)</small></div>
 <div class="num"><b>30</b><small>SPEED (ft)</small></div>
-<div class="num"><b>{sg(PB)}</b><small>PROFICIENCY</small></div>
+<div class="num"><b>{sg(PB)}</b><small>GOOD-AT BONUS</small><small style="font-weight:500">(proficiency)</small></div>
 <div class="num"><b>{10+per}</b><small>NOTICE</small><small style="font-weight:500">(passive Perception)</small></div>
 <div class="num"><b>{c['hd']}</b><small>HIT DICE</small><small style="font-weight:500">(rest to heal)</small></div>
 </div>
@@ -206,22 +206,23 @@ def page2(c):
 
 def refpages():
     how='''<div class="page refp"><h1>HOW TO PLAY</h1>
-<div class="box"><h2>On your turn</h2>Move up to your speed. Then do <b>ONE thing</b>: attack, cast a spell, use a power, help a friend, hide, or try something clever. A few powers use a <b>bonus action</b>: you can do one of those too.</div>
+<div class="box"><h2>On your turn</h2>Move up to your speed. Then do <b>ONE thing</b> from this list: attack, cast a spell, use a power, help a friend, hide, or try something clever. Some powers are a <b>bonus action</b>. You can do one bonus action too.</div>
 <div class="grid2"><div class="box"><h2>To hit</h2>Roll a <b>d20</b>. Add the number next to your weapon. Reach the monster's <b>armor class</b> or higher and you hit. Then roll damage.</div>
 <div class="box"><h2>To try something tricky</h2>Say <b>"I want to try to..."</b>. The DM sets a number. Roll a <b>d20</b> and add your skill bonus.</div>
 <div class="box"><h2>Advantage / disadvantage</h2>Advantage: roll two d20, use the <b>higher</b>. Disadvantage: roll two, use the <b>lower</b>.</div>
-<div class="box"><h2>Saving throws</h2>When something is happening <i>to</i> you (a spell, a trap), roll a d20 and add your saving throw number. Beat the number to resist.</div></div>
-<div class="box"><h2>Hit points and resting</h2>HP is how much you can take. At 0 you fall asleep (nobody dies in this game): roll an Asleep save each turn. A friend can wake you. A short rest (an hour) and a long rest (a night) bring back HP and powers.</div>
-<div class="box"><h2>Reading your sheet</h2>Big shapes up top are the numbers you use most. Each ability card shows its <b>modifier</b> and the skills that use it. A filled dot means you are good at that skill, so the bonus already includes +2.</div>
+<div class="box"><h2>Saving throws</h2>Sometimes a spell or trap happens <i>to</i> you. Roll a d20 and add your saving throw number. Beat the DM's number to resist.</div></div>
+<div class="box"><h2>Hit points and resting</h2>HP is how much you can take. At 0 HP you fall asleep, and nobody dies in this game. Roll an Asleep save each turn. A friend can wake you. A short rest (an hour) and a long rest (a night) bring back HP and powers.</div>
+<div class="box"><h2>Reading your sheet</h2>Big shapes up top are the numbers you use most. Each ability card shows its <b>bonus</b> and the skills that use it. A filled dot means you are good at that skill, so the bonus already includes +2.</div>
+<div class="box"><h2>Real game words</h2>Your DM and other players will use these. <b>Armor class (AC)</b> = how hard you are to hit. <b>Initiative</b> = who goes first. <b>Proficiency</b> = your good-at bonus. <b>Modifier</b> = a bonus from an ability. <b>Saving throw</b> = a roll to resist something.</div>
 <div class="box"><h2>Three questions to ask yourself</h2><span style="font-size:14pt"><b>Can I talk to it? Can I trick it? Can I fight it?</b></span></div>
 <div class="box"><h2>Your helpers</h2>Katara and Gabrielle can answer questions. Ask the DM anything. It is always fine to say "I don't know what I can do."</div></div>'''
     PLAIN={'Acrobatics':'I flip, balance and dodge.','Animal Handling':'I calm and understand animals.','Arcana':'I know how magic works.','Athletics':'I climb, jump, swim, push and lift.','Deception':'I fib, bluff and disguise the truth.','History':'I remember what happened long ago.','Insight':'I can tell how people feel and when they are lying.','Intimidation':'I scare people into doing things.','Investigation':'I find clues and work out how things fit.','Medicine':'I help hurt or sick friends.','Nature':'I know plants, animals and weather.','Perception':'I notice sounds, smells and small details.','Performance':'I sing, act, play and entertain.','Persuasion':'I talk people into things politely.','Religion':'I know legends, holy places and customs.','Sleight of Hand':'I pick pockets and do quick, tricky things with my hands.','Stealth':'I sneak and hide.','Survival':'I follow tracks and find my way.'}
     rows=''
     for k in ['STR','DEX','CON','INT','WIS','CHA']:
         sk=[n for n,a in SKILLS if a==k]
-        body=''.join(f'<tr><td><b>{n}</b></td><td>{PLAIN[n]}</td></tr>' for n in sk) or f'<tr><td colspan="2"><i>No skills, but it makes you tougher (hit points) and helps you shrug things off.</i></td></tr>'
+        body=''.join(f'<tr><td><b>{n}</b></td><td>{PLAIN[n]}</td></tr>' for n in sk) or f'<tr><td colspan="2"><i>No skills. It gives you more hit points and helps you resist poison and tiredness.</i></td></tr>'
         rows+=f'<div class="box"><h2>{NAMES[k]} ({k})</h2><table class="at ref">{body}</table></div>'
-    skills=f'<div class="page refp"><h1>SKILLS IN PLAIN WORDS</h1><div class="grid2" style="align-items:start">{rows}</div><div class="tiny" style="font-size:9pt">Armor, weapons and tool skills work the same way: if your sheet says you are good at it, add +2.</div></div>'
+    skills=f'<div class="page refp"><h1>SKILLS IN PLAIN WORDS</h1><div class="grid2" style="align-items:start">{rows}</div><div class="tiny" style="font-size:9pt">Armor, weapon and tool skills work the same way. If your sheet says you are good at it, add +2.</div></div>'
     return how+skills
 
 def main():
