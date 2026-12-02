@@ -17,7 +17,7 @@ ICON={
 'sword':'<path d="M32 4 L38 12 V40 H26 V12 Z" /><path d="M16 40 H48" /><path d="M32 40 V52" /><circle cx="32" cy="57" r="3" />',
 'dagger':'<path d="M32 6 L38 14 V38 H26 V14 Z" /><path d="M20 38 H44" /><path d="M32 38 V54" />',
 'bow':'<path d="M18 6 C50 20 50 44 18 58" /><path d="M18 6 V58" /><path d="M10 32 H52 M46 26 L52 32 L46 38" />',
-'gear':'<circle cx="32" cy="32" r="11" /><circle cx="32" cy="32" r="4" /><path d="M32 6 V14 M32 50 V58 M6 32 H14 M50 32 H58 M14 14 L20 20 M44 44 L50 50 M50 14 L44 20 M20 44 L14 50" />'}
+'sun':'<circle cx="32" cy="32" r="11" /><path d="M32 6 V16 M32 48 V58 M6 32 H16 M48 32 H58 M14 14 L21 21 M43 43 L50 50 M50 14 L43 21 M21 43 L14 50" />','gear':'<circle cx="32" cy="32" r="11" /><circle cx="32" cy="32" r="4" /><path d="M32 6 V14 M32 50 V58 M6 32 H14 M50 32 H58 M14 14 L20 20 M44 44 L50 50 M50 14 L44 20 M20 44 L14 50" />'}
 def icon(k,size=64): return f'<svg viewBox="0 0 64 64" width="{size}" height="{size}" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">{ICON[k]}</svg>'
 SHIELD='<svg viewBox="0 0 64 64" width="58" height="58" fill="none" stroke="#000" stroke-width="3.5"><path d="M32 4 L56 12 V32 C56 46 46 56 32 60 C18 56 8 46 8 32 V12 Z"/></svg>'
 HEART='<svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="#000" stroke-width="3.5"><path d="M32 56 C8 38 6 22 16 14 C24 8 32 14 32 20 C32 14 40 8 48 14 C58 22 56 38 32 56 Z"/></svg>'
@@ -110,6 +110,7 @@ table.at td{padding:2px 4px 2px 2px;border-bottom:1px dotted #777;vertical-align
 .feat{margin:3px 0;font-size:8.8pt}
 .feat b{font-size:9.2pt}
 .lines div{border-bottom:1.2px solid #000;height:17px}
+.filled{font:500 9.3pt/1.3 system-ui;padding:2px 0 3px;border-bottom:1.2px solid #000}
 .lines.tall div{height:20px}
 .pbox{flex:1;display:flex;flex-direction:column}
 .pbox .lines{flex:1}
@@ -162,6 +163,11 @@ TURN={
    bonus=[("Defensive Field","Gain 3 temporary HP.",2)],react=[],free=[],
    always=[("Enhanced Defense","+1 armor (infused item).",0),("Infuse Item","2 items at once. Known: Enhanced Defense, Enhanced Weapon, ______, ______.",0)]),
 }
+TURN['judy']=dict(act=[],bonus=[("Second Wind","Heal 1d10+2.",1)],react=[],free=[("Action Surge","Take one extra action this turn.",1)],
+   always=[("Dueling","+2 damage with a one-handed melee weapon and no other weapon (a shield is fine).",0),("Darkvision","See in the dark up to 60 ft.",0),("Keen Senses","You are good at Perception.",0),("Fey Ancestry","Advantage on saves against being charmed. Magic cannot put you to sleep.",0),("Trance","Rest 4 hours instead of sleeping 8.",0)])
+TURN['dormir']=dict(act=[("Spell slots (1st level)","Each spell below uses one.",3),("Cantrips (free)","Light, Guidance, Sacred Flame (DC 12, 1d8), Word of Radiance (DC 12, 1d6, 5 ft).",0),("Guiding Bolt","Attack +4, 4d6 radiant. Next attack on it has advantage.",0),("Cure Wounds","Touch: heal 1d8+2.",0),("Burning Hands","15-ft cone, Dex DC 12, 3d6 fire (half on save).",0),("Faerie Fire","20-ft cube, Dex DC 12 or glow: attacks on them have advantage.",0),("Inflict Wounds","Melee attack +4, 3d10 necrotic.",0),("Radiance of the Dawn","30-ft burst, Con DC 12, 2d10+2 radiant (half on save).",1)],
+   bonus=[],react=[("Warding Flare","When an enemy within 30 ft attacks you, it has disadvantage on that attack.",2)],free=[],
+   always=[("Darkvision","See in the dark up to 60 ft.",0),("Dwarven Resilience","Advantage on poison saves. Resist poison damage.",0),("Stonecunning","Double History bonus on stonework.",0)])
 GRP=[('action','ACTION','1 per turn. Weapon attacks and spells go here.'),('bonus','BONUS ACTION','1 per turn, only if a power says so.'),('react','REACTION','1 per round, on someone else\'s turn.'),('free','FREE','No action needed.'),('always','ALWAYS ON','No action. It just works.')]
 def turn_html(c):
     d=TURN[c['key']]; out=''
@@ -173,6 +179,7 @@ def turn_html(c):
             body+=f'<table class="at"><tr><th>WEAPON ATTACK</th><th>HIT</th><th>DAMAGE</th><th>NOTES</th></tr>{atk}</table>'
         for n,tx,u in items:
             body+=f'<div class="it"><b>{E(n)}</b> {U(u)} {E(tx)}</div>'
+        if k=='bonus' and not items: body+='<div class="it none">None yet.</div>'
         if k in('react','free') and not items:
             body+='<div class="it none">None yet.</div>' if k=='free' else '<div class="it none">Opportunity attack (everyone): when an enemy walks out of your reach, make one melee attack.</div>'
         elif k=='react':
@@ -204,18 +211,18 @@ def ab_card(c,k):
 
 def page1(c):
     ab=c['ab']; dex=mod(ab['DEX']); per=mod(ab['WIS'])+PB*c['skills'].get('Perception',0)
-    top=f'''<div class="band">{icon(c['icon'],62)}<div class="t"><h1>{c['name']}</h1><div class="s">Level 3 &middot; {E(c['sub'])} &middot; Human</div></div>
-<div class="f"><div>Hero name <span></span></div><div>Player <span></span></div><div>Background <span></span></div><div>Languages: Common + <span style="display:inline-block;width:70px"></span></div></div><div class="portrait">Draw your hero</div></div>'''
+    top=f'''<div class="band">{icon(c['icon'],62)}<div class="t"><h1>{c['name']}</h1><div class="s">Level {c.get('level',3)} &middot; {E(c['sub'])} &middot; {E(c.get('race','Human'))}</div></div>
+<div class="f"><div>Hero name <span>{E(c.get('hero',''))}</span></div><div>Player <span>{E(c.get('player',''))}</span></div><div>Background <span>{E(c.get('bg',''))}</span></div><div>Languages: {c.get('langs','Common + <span style="display:inline-block;width:70px"></span>')}</div></div><div class="portrait">Draw your hero</div></div>'''
     nums=f'''<div class="nums">
 <div class="num"><span class="sv">{SHIELD}<b style="font-size:15pt">{c['ac']}</b></span><small>ARMOR CLASS</small></div>
 <div class="num"><b>{sg(dex)}</b><small>GO FIRST</small><small style="font-weight:500">(initiative)</small></div>
-<div class="num"><b>30</b><small>SPEED (ft)</small></div>
+<div class="num"><b>{c.get('speed',30)}</b><small>SPEED (ft)</small></div>
 <div class="num"><b>{sg(PB)}</b><small>GOOD-AT BONUS</small><small style="font-weight:500">(proficiency)</small></div>
 <div class="num"><b>{10+per}</b><small>NOTICE</small><small style="font-weight:500">(passive Perception)</small></div>
 <div class="num"><b>{c['hd']}</b><small>HIT DICE</small><small style="font-weight:500">(rest to heal)</small></div>
 </div>
 <div class="nums" style="grid-template-columns:2fr 1fr 1fr">
-<div class="num hpbox" style="grid-column:auto"><span class="sv">{HEART}<b style="font-size:13pt;top:46%">{c['hp']}</b></span><div><small>HIT POINTS (max)</small><br>Now: <span style="display:inline-block;width:60px;border-bottom:1.5px solid #000"></span> &nbsp;Temp: <span style="display:inline-block;width:40px;border-bottom:1.5px solid #000"></span></div></div>
+<div class="num hpbox" style="grid-column:auto"><span class="sv">{HEART}<b style="font-size:13pt;top:46%">{c['hp'] if c['hp'] else '__'}</b></span><div><small>HIT POINTS (max)</small><br>Now: <span style="display:inline-block;width:60px;border-bottom:1.5px solid #000"></span> &nbsp;Temp: <span style="display:inline-block;width:40px;border-bottom:1.5px solid #000"></span></div></div>
 <div class="num" style="align-items:flex-start;padding:4px 8px"><small>ASLEEP SAVES (at 0 HP)</small><div>Wake <span class="ck"></span><span class="ck"></span><span class="ck"></span></div><div>Fail <span class="ck"></span><span class="ck"></span><span class="ck"></span></div></div>
 <div class="num" style="align-items:flex-start;padding:4px 8px"><small>INSPIRATION</small><div style="margin-top:2px"><span class="ck" style="width:20px;height:20px"></span> clever idea? </div></div>
 </div>'''
@@ -229,8 +236,8 @@ def blanklines(n): return '<div class="lines">'+''.join('<div></div>' for _ in r
 def page2(c):
     gear=''.join(f'<div class="feat"><span class="ck"></span>{E(g)}</div>' for g in c['gear'])+''.join('<div class="feat"><span class="ck"></span><span style="display:inline-block;width:80%;border-bottom:1px solid #000"></span></div>' for _ in range(3))
     prof=c['prof']
-    profbox=f'''<div class="box"><h2>Proficiencies</h2><div class="feat"><b>Armor:</b> {E(prof['armor'])}</div><div class="feat"><b>Weapons:</b> {E(prof['weapons'])}</div><div class="feat"><b>Tools:</b> {E(prof['tools'])}</div><div class="feat"><b>Saving throws:</b> {', '.join(c['saves'])}</div><div class="feat"><b>Languages:</b> Common, ____________</div><div class="feat"><b>Background skills:</b> ____________ and ____________ (+2 each)</div></div>'''
-    left=f'''<div class="box"><h2>Gear</h2>{gear}<div class="feat">Gold: ________ &nbsp; Silver: ______ &nbsp; Copper: ______</div></div>{profbox}'''
+    profbox=f'''<div class="box"><h2>Proficiencies</h2><div class="feat"><b>Armor:</b> {E(prof['armor'])}</div><div class="feat"><b>Weapons:</b> {E(prof['weapons'])}</div><div class="feat"><b>Tools:</b> {E(prof['tools'])}</div><div class="feat"><b>Saving throws:</b> {', '.join(c['saves'])}</div>{c.get('prof_tail','<div class="feat"><b>Languages:</b> Common, ____________</div><div class="feat"><b>Background skills:</b> ____________ and ____________ (+2 each)</div>')}</div>'''
+    left=f'''<div class="box"><h2>Gear</h2>{gear}<div class="feat">{c.get('coins','Gold: ________ &nbsp; Silver: ______ &nbsp; Copper: ______')}</div></div>{profbox}'''
     # right: spells or tricks
     right=''
     cs=c['casting']
@@ -244,14 +251,17 @@ def page2(c):
         t,items=c['extra']
         right+=f'<div class="box sp"><h2>{E(t)}</h2>'+''.join(f'<div class="sr"><b>{E(n)}</b><span>{E(d)}</span></div>' for n,d in items)+'</div>'
     right+='<div class="box" style="flex:1;display:flex;flex-direction:column;min-height:70px"><h2>Clever ideas to try</h2><div class="tiny">Tricks, plans and "what if I..." ideas for my hero.</div><div class="fill"></div></div>'
-    pers=lambda title,hint,n: f'<div class="box pbox"><h2>{title}</h2><div class="tiny">{hint}</div>{blanklines(n)}</div>'
+    def pers(title,hint,n):
+        txt=c.get('pers',{}).get(title)
+        body=(f'<div class="filled">{E(txt)}</div>'+blanklines(max(1,n-2))) if txt else blanklines(n)
+        return f'<div class="box pbox"><h2>{title}</h2><div class="tiny">{hint}</div>{body}</div>'
     personality=f'''<div class="grid2" style="grid-column:1/3">
 {pers('Personality traits','How does my hero act and talk?',3)}
 {pers('Ideals','What does my hero believe in?',3)}
 {pers('Bonds','Who or what does my hero care about?',3)}
 {pers('Flaws','What gets my hero into trouble?',3)}
 </div>'''
-    story=f'''<div class="grid2" style="grid-column:1/3"><div class="box pbox"><h2>My hero's story</h2><div class="tiny">Where from? What do they want?</div>{blanklines(6)}</div>
+    story=f'''<div class="grid2" style="grid-column:1/3"><div class="box pbox"><h2>My hero's story</h2><div class="tiny">Where from? What do they want?</div>{('<div class="filled">'+E(c['story'])+'</div>'+blanklines(4)) if c.get('story') else blanklines(6)}</div>
 <div class="box pbox"><h2>Notes, loot and cool moments</h2><div class="tiny">People met, loot found, clever things my hero did, ideas to try next.</div>{blanklines(6)}</div></div>'''
     return f'''<div class="page"><div class="band" style="padding:3px 9px">{icon(c['icon'],40)}<div class="t"><h1 style="font-size:16pt">{c['name']} &middot; {E(c['sub'])}</h1></div><div class="f" style="grid-template-columns:1fr"><div>Hero name <span></span></div></div></div>
 <div class="pg2"><div class="col">{left}</div><div class="col">{right}</div>{personality}{story}</div>
@@ -305,7 +315,49 @@ def refpages():
     skills=f'<div class="page refp"><h1>SKILLS IN PLAIN WORDS</h1><div class="grid2" style="align-items:start">{rows}</div><div class="tiny" style="font-size:9pt">Armor, weapon and tool skills work the same way. If your sheet says you are good at it, add +2.</div></div>'
     return how+creativepage()+skills
 
+
+def lvlpage(title,body):
+    return f'<div class="page refp"><h1>{title}</h1>{body}</div>'
+JUDY_L3=lvlpage('LEVEL 3 CARD: JUDY',"""<div class="box"><h2>Level up in 4 steps</h2><ol style="margin:2px 0 2px 18px;padding:0"><li><b>Max HP:</b> roll 1d10 or take 6, then add 2. Write it here: ____ + 2 = new max HP ____.</li><li><b>Hit dice:</b> you now have 3d10.</li><li><b>Good-at bonus:</b> it stays +2.</li><li><b>Pick your path</b> below. It is the big choice at level 3. Ask the DM any question first.</li></ol></div>
+<div class="grid2" style="grid-template-columns:1fr 1fr 1fr;align-items:start">
+<div class="box"><h2>Champion</h2><div class="tiny">Simple and strong. Easiest.</div>Your attacks are critical hits on a 19 or 20, not just a 20. That is all you have to remember. (House rule: a crit means the damage dice count as their highest number, then you roll them again and add.)<div class="feat" style="margin-top:6px"><span class="ck"></span> This is my path</div></div>
+<div class="box"><h2>Battle Master</h2><div class="tiny">Tricks and moves. Medium.</div>You get <b>4 special d8 dice</b> that refill on a rest. Spend one on a hit to do a trick: <b>Trip Attack</b> (knock a target down), <b>Precision Attack</b> (add the die to a miss), <b>Riposte</b> (hit back when someone misses you). Trick save DC 13.<div class="feat" style="margin-top:6px"><span class="ck"></span> This is my path</div></div>
+<div class="box"><h2>Eldritch Knight</h2><div class="tiny">A little magic. Hardest.</div>You learn some wizard spells and cast them with Intelligence (+1): spell save DC 11, spell attack +3. You know 2 cantrips and 3 spells, with 2 first-level slots. A good first spell is <b>Shield</b> (reaction: +5 armor until your next turn). Your sword also cannot be taken from you.<div class="feat" style="margin-top:6px"><span class="ck"></span> This is my path</div></div>
+</div>
+<div class="box"><h2>What does not change</h2>Second Wind, Action Surge, Dueling, your longsword and longbow, your armor class (18), and your speed (30).</div>
+<div class="box"><h2>My choice and my new numbers</h2><div class="feat">Path: ________________________ &nbsp; New max HP: ________ &nbsp; New things I can do: _________________________________</div><div class="lines tall"><div></div><div></div><div></div></div></div>""")
+DORMIR_L3=lvlpage('LEVEL 3 CARD: DORMIR',"""<div class="box"><h2>Level up in 4 steps</h2><ol style="margin:2px 0 2px 18px;padding:0"><li><b>Max HP:</b> roll 1d8 or take 5, then add 2. Write it here: ____ + 2 = new max HP ____.</li><li><b>Hit dice:</b> you now have 3d8.</li><li><b>Spell slots:</b> you now have <b>4 first-level</b> and <b>2 second-level</b> slots.</li><li><b>Prepare your spells.</b> You can prepare your Wisdom bonus plus your level: 2 + 3 = 5 spells. Domain spells are extra and always ready.</li></ol></div>
+<div class="grid2" style="align-items:start">
+<div class="box"><h2>New domain spells (free, always ready)</h2><b>Flaming Sphere:</b> a rolling ball of fire. Move it with a bonus action. Enemies next to it make a Dex save (DC 12) or take 2d6 fire.<br><b>Scorching Ray:</b> three rays of fire. Each is a spell attack (+4) for 2d6 fire.</div>
+<div class="box"><h2>Pick new second-level spells to prepare</h2><b>Spiritual Weapon:</b> a floating weapon that attacks for you (bonus action).<br><b>Lesser Restoration:</b> end poison, blindness, deafness or paralysis on a friend.<br><b>Aid:</b> three friends get +5 maximum HP for 8 hours.<br><b>Prayer of Healing:</b> a 10-minute rest-time heal for up to six friends.</div>
+</div>
+<div class="box"><h2>What does not change</h2>Radiance of the Dawn (once per rest), Warding Flare (2 uses), Darkvision, Dwarven Resilience, Stonecunning, your armor class (18), and your speed (25).</div>
+<div class="box"><h2>My spells and new numbers</h2><div class="feat">New max HP: ________ &nbsp; Second-level spells I prepared: ________________ &nbsp; ________________</div><div class="lines tall"><div></div><div></div><div></div></div></div>""")
+
+def players():
+    judy=dict(key='judy',name='JUDY',sub='Fighter',icon='sword',hd='2d10',hp='',ac=18,level=2,race='Elf',hero='Judy the Christmas Elf',player='Katara',bg='Raised in the North Pole',langs='Common + 1 (______)',
+      ab=dict(STR=16,DEX=15,CON=14,INT=13,WIS=10,CHA=10),saves=['STR','CON'],skills={'Athletics':1,'Perception':1},
+      prof=dict(armor='All armor and shields',weapons='Simple and martial weapons',tools='None'),
+      prof_tail='<div class="feat"><b>Languages:</b> Common + 1 more (______)</div><div class="feat"><b>Skills:</b> Athletics, and Perception from being an elf (Keen Senses).</div><div class="feat"><b>Fighting style:</b> Dueling</div>',
+      atk=[('Longsword','+5','1d8+5 slashing','Dueling +2. Two hands: 1d10+3'),('Longbow','+4','1d8+2 piercing','150/600 ft')],
+      gear=['Breastplate','Shield','Longsword','Longbow, ______ arrows','Book: "Art of the ____ Book"','Health potion x2','Rope of climbing','Cocoa thermos','Nog Wild'],coins='Gold: 135 &nbsp; Silver: ______ &nbsp; Copper: ______',casting=None,extra=None,pers={},story='')
+    dorm=dict(key='dormir',name='DORMIR',sub='Light Cleric',icon='sun',hd='2d8',hp=18,ac=18,level=2,race='Mountain Dwarf',hero='Dormir Amberforge',player='Gabrielle',bg='',langs='Common, Dwarvish',speed=25,
+      ab=dict(STR=16,DEX=14,CON=14,INT=10,WIS=15,CHA=10),saves=['WIS','CHA'],skills={'History':1,'Insight':1,'Medicine':1,'Persuasion':1,'Religion':1},
+      prof=dict(armor='Light and medium armor, shields',weapons='Simple weapons, battleaxe, handaxe, light hammer, warhammer',tools="One set of artisan's tools: ______ (smith's tools, brewer's supplies or mason's tools)"),
+      prof_tail='<div class="feat"><b>Languages:</b> Common, Dwarvish</div><div class="feat"><b>Skills:</b> History, Insight, Medicine, Persuasion, Religion.</div><div class="feat"><b>Channel Divinity:</b> once per rest (Radiance of the Dawn).</div>',
+      atk=[('Battleaxe','+5','1d8+3 slashing','Two hands: 1d10+3'),('Light crossbow','+4','1d8+2 piercing','80/320 ft, loading')],
+      gear=['Breastplate','Shield','Battleaxe','Light crossbow, ______ bolts','Starsilver (a piece of the Star)'],casting=dict(dc=12,atk='+4',slots=3,
+        cantrips=[("Light","Make an object glow."),("Guidance","A friend adds 1d4 to one skill check."),("Sacred Flame","Dex save DC 12 or take 1d8 radiant."),("Word of Radiance","Enemies within 5 ft: Con save DC 12 or take 1d6 radiant.")],
+        spells=[("Guiding Bolt","1st","Ranged attack +4, 4d6 radiant. The next attack on it has advantage."),("Cure Wounds","1st","Touch: heal 1d8+2."),("Burning Hands","1st","(Domain, always ready) 15-ft cone, Dex save DC 12, 3d6 fire."),("Faerie Fire","1st","(Domain, always ready) 20-ft cube, Dex save DC 12 or glowing."),("Inflict Wounds","1st","Melee attack +4, 3d10 necrotic.")]),extra=None,
+      pers={'Personality traits':'Can be a little rough but tries to be well intentioned.','Ideals':'Protect at any cost.','Bonds':'Amberspire Mountain folk.','Flaws':"Sometimes I can't see the gray area. I expect others to be as clear and honest as I am."},
+      story="I'm part of a mountain dwarf family from the Amberspire Mountains, where we were brought up to forge the brightest of metals. I'm looking for adventure to find the purest of metals to bring back home to forge.")
+    return judy,dorm
+HEAD='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{t}</title><style>'+CSS+'</style></head><body>{b}</body></html>'
 def main():
     body=refpages()+''.join(page1(c)+page2(c) for c in classes())
-    open('props/session-3/starter-sheets.html','w').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Starter Character Sheets</title><style>'+CSS+'</style></head><body>'+body+'</body></html>')
-main()
+    open('props/session-3/starter-sheets.html','w').write(HEAD.replace('{t}','Starter Character Sheets').replace('{b}',body))
+    judy,dorm=players()
+    pb=page1(judy)+page2(judy)+JUDY_L3+page1(dorm)+page2(dorm)+DORMIR_L3
+    open('props/session-3/player-sheets.html','w').write(HEAD.replace('{t}','Judy and Dormir Sheets').replace('{b}',pb))
+if __name__=='__main__':
+    main()
