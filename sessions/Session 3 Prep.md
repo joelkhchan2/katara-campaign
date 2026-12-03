@@ -46,3 +46,13 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 **Still to confirm:** Judy's max HP, book title and elf subrace; Dormir's Wisdom (15 or 16), artisan's tool and Warding Flare uses. "Lower City" was removed (unverified): the docks are named without a district.
 - Judy's and Dormir's level-2 sheets and Level 3 cards are built (`props/session-3/Judy-and-Dormir-Sheets.pdf`). Katara also has a blank pencil sheet (`Blank-Character-Sheet.pdf`).
 - The edition is 2014. The 2024 versions of the swarm, wasp and rust monster differ.
+
+## Restructure (decided with Joel)
+- **Spine:** the Hawk's moths hid or lost pieces of a search map at five places in Baldur's Gate. The creatures at each listing are unstable magic left by his visit. The Gate & Ledger carries a sightings box (moth-winged stranger near five addresses that echo the classifieds).
+- **Bryan is the Hawk's paid spy** (greedy, flippable). He needs the heroes to clear the guarded inner rooms. Confrontation after the finale, built as unmask, chase and fight.
+- **Each crawl has three rooms:** room 1 puzzle, room 2 encounter, finale. Piece A of the map is the room 1 reward and piece B is the finale reward. Only the chosen listing's pieces are found. The other four listings keep their pieces for later sessions, and Bryan's receipt book lists them.
+- **Puzzle formats reused:** Word Lock (5-letter fantasy words: FLAME, RUNES, GLADE), Hidden Objects (each with an in-world reason), Who's Fibbing (social), Torn Pieces (the map).
+- **Treasure:** about 150 gp and one common or uncommon item per listing, plus Bryan's wagon (about 300 gp and a Bag of Holding). Pending: total, wagon location, scroll spell, horse name.
+- **Dropped:** balance beam, Sun Lock with a real flashlight, gravity cranks, Mossy Stair hazard, Pattern Memory.
+- **Revised timeline:** setup 0:00 to 0:15, bookshop and huddle to 0:40, Bryan and listings to 0:55, rooms 1 and 2 to 1:35, break, finale 1:50 to 2:20, Bryan 2:20 to 2:40, settling and the parents' crate to 3:00.
+- **Still to rebuild:** the companion text, the Gate & Ledger sightings box, the puzzle deck, item cards, and the DM card.

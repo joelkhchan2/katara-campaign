@@ -49,3 +49,5 @@ The Horn, the Star, the Vial, Starsilver. See `Six Wonders.md`.
 
 ## Names to avoid
 "Wren" (not a PC), "Zone of Sleuth", "Queen Aurora Hooves" (use Dicentra), and "Katara" as an in-game name (she is the player).
+
+**Bryan Listington** is the real estate agent in Session 3 and secretly the Hawk's paid spy (GM only, see `npcs/Bryan Listington.md`).

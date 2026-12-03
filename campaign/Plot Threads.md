@@ -39,3 +39,11 @@ Worked for The Hawk. She may know how he recruits and what he wants.
 
 ## Wonder and creature ideas (bank, none canon)
 Immortal jellyfish that resets (a creature or a Vial effect), moth metamorphosis as a motif, a bioluminescent deep-sea Wonder, tardigrade-style creatures that shut down and revive, a megalodon in Baldur's Gate harbor, a cryptid hunter NPC with a field journal.
+
+## The Wonder map (Session 3 on)
+One map of the western lands is cut into ten pieces. Each of the five listings holds two (piece A from room 1, piece B from the finale). A pair joins along a seam through one dot. The dot shows where a Wonder is, or was before the Hawk took it. Meanings stay open (see `props/session-3/Wonder-Map.pdf`, DM key on page 2).
+- **Session 3:** the party clears one listing and gets its two pieces. The other four listings keep their creatures, their pieces and their free base. Bryan's receipt book lists all five.
+- **Next:** each later visit to a listing yields another pair. Decide what each dot means once the table has guessed. The Hawk may send others to the listings the party skips.
+
+## Bryan Listington, the Hawk's spy
+GM only. See `npcs/Bryan Listington.md`. He is paid by the Hawk, steered the party to the sighting sites, and reports on investigators.
