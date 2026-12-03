@@ -52,3 +52,6 @@ If the Breaking is undone, so is everything built on it: the Stable's court as i
 - Starsilver surfacing at certain times of year.
 - Unstable creatures that recover when the Hawk leaves.
 - Dicentra's memory of him.
+
+## Map clue (added)
+The Wonder Map (Session 3) places the six pieces in a ring around the Hawk's home. Joining opposite dots with three lines crosses at one spot. That spot is where the first Wonder broke, and where he built his home. Not yet said at the table.

@@ -56,3 +56,10 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 - **Dropped:** balance beam, Sun Lock with a real flashlight, gravity cranks, Mossy Stair hazard, Pattern Memory.
 - **Revised timeline:** setup 0:00 to 0:15, bookshop and huddle to 0:40, Bryan and listings to 0:55, rooms 1 and 2 to 1:35, break, finale 1:50 to 2:20, Bryan 2:20 to 2:40, settling and the parents' crate to 3:00.
 - **Still to rebuild:** the companion text, the Gate & Ledger sightings box, the puzzle deck, item cards, and the DM card.
+
+## Wonder Map ring (decided with Joel)
+- The map shows where each Wonder is or was. The five listings are all in Baldur's Gate and are not plotted (a small marker shows Baldur's Gate).
+- Six dots: the five listing dots plus the Star at the northernmost edge (North Pole), pre-inked on every copy. The dots sit in a ring around one point, the Hawk's home. Each dot has a partner opposite it, and the three partner lines cross at that point.
+- Partners: Star and Skyglass Tower (Seed), Thimble Cottage (Vial) and Upside-Down House (Hammer), Lantern House (Horn) and Cloud-Moored Teahouse (Song). A line needs both dots, so only Skyglass Tower gives a line right away.
+- The Hawk's home is unmarked ordinary land on the map. GM only: it sits where the first Wonder broke. The Lantern House ring of six marks is the same ring with the middle empty.
+- Dot places are placeholders and stay open. Generator: `props/generators/make_wonder_map.py`.
