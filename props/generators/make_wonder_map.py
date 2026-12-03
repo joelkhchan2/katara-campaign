@@ -3,17 +3,18 @@ Each pair of pieces is joined along a jagged seam that runs through one dot.
 Run from the repo root: python3 -I props/generators/make_wonder_map.py
 Outputs: props/session-3/wonder-map-print.html (print, 2 pages) and props/session-3/wonder-map-viewer.html (artifact page).
 The geography is an original sketch. Dot meanings are placeholders and stay open at the table."""
-import math, random, html
+import math, random, html, base64
 
-W, H = 1000, 700
-COLS = [0, 200, 400, 600, 800, 1000]
+W, H = 640, 480
+COLS = [0, 128, 256, 384, 512, 640]
+BASE = 'props/session-3/assets/faerun-base-2x.jpg'
 # listing, wonder, code, dot (x, y), glyph key, placeholder region note
 SITES = [
-    dict(n=1, listing='Thimble Cottage', wonder='The Vial', dot=(95, 430), glyph='diamond', region='Western sea island (Evermeet area), a place near the Feywild'),
-    dict(n=2, listing='Cloud-Moored Teahouse', wonder='The Song', dot=(255, 290), glyph='wave', region='Open water west of the Sword Coast'),
-    dict(n=3, listing='Skyglass Tower', wonder='The Seed', dot=(500, 250), glyph='triangle', region='A forest (High Forest area)'),
-    dict(n=4, listing='Lantern House', wonder='The Horn', dot=(720, 205), glyph='spiral', region='The desert to the east (where the Hawk goes)'),
-    dict(n=5, listing='Upside-Down House', wonder='The Hammer', dot=(885, 335), glyph='cross', region='Unmarked eastern mountains'),
+    dict(n=1, listing='Thimble Cottage', wonder='The Vial', dot=(70, 205), glyph='diamond', region='The Moonshae Isles, a place near the Feywild'),
+    dict(n=2, listing='Cloud-Moored Teahouse', wonder='The Song', dot=(190, 368), glyph='wave', region='Open water in the Shining Sea'),
+    dict(n=3, listing='Lantern House', wonder='The Horn', dot=(280, 95), glyph='spiral', region='The dark ring in the Anauroch desert (where the Hawk goes)'),
+    dict(n=4, listing='Skyglass Tower', wonder='The Seed', dot=(440, 115), glyph='triangle', region='A great forest in the northeast'),
+    dict(n=5, listing='Upside-Down House', wonder='The Hammer', dot=(525, 268), glyph='cross', region='Mountains in the eastern lands'),
 ]
 GLYPHS = {
     'circle': '<circle r="5"/><circle r="1.4" fill="#2a1d14"/>',
@@ -49,94 +50,19 @@ def jag(x0, y0, x1, y1, seed, amp=6.0, step=24.0, pin=None):
 def poly(pts):
     return 'M ' + ' L '.join('%.1f %.1f' % p for p in pts)
 
-# ---------- geography (original sketch)
-COAST = [(300, -10), (1010, -10), (1010, 585), (900, 578), (800, 592), (700, 572), (620, 556), (540, 548), (482, 520), (432, 482),
-         (394, 442), (358, 402), (334, 360), (340, 320), (320, 282), (306, 244), (312, 206), (296, 172), (322, 138), (298, 100), (312, 60), (296, 24)]
-ISLES = [
-    [(105, 215), (135, 200), (165, 215), (172, 245), (145, 268), (112, 255)],
-    [(60, 285), (88, 275), (104, 295), (86, 316), (62, 310)],
-    [(62, 410), (96, 398), (128, 412), (126, 440), (98, 456), (66, 442)],
-]
-
-def trees(cx, cy, rx, ry, n, seed):
-    rnd = random.Random(seed); out = ''
-    for _ in range(n):
-        a = rnd.uniform(0, 6.283); r = math.sqrt(rnd.random())
-        x, y = cx + rx * r * math.cos(a), cy + ry * r * math.sin(a)
-        out += '<path d="M%.1f %.1f l-4 8 h8 z M%.1f %.1f v3"/>' % (x, y - 7, x, y + 1)
-    return out
-
-def peaks(pts, size=11):
-    out = ''
-    for x, y in pts:
-        out += '<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z"/><path d="M%.1f %.1f L%.1f %.1f" fill="none"/>' % (x - size, y + size * 0.8, x, y - size, x + size, y + size * 0.8, x, y - size, x + size * 0.45, y + size * 0.8)
-    return out
-
-def land_layers():
-    g = '<rect width="%d" height="%d" fill="#9cb7c0"/>' % (W, H)
-    # sea texture
-    rnd = random.Random(3)
-    for _ in range(70):
-        x, y = rnd.uniform(0, 300), rnd.uniform(0, H)
-        g += '<path d="M%.0f %.0f q6 -4 12 0 q6 4 12 0" fill="none" stroke="#7f9faa" stroke-width="1"/>' % (x, y)
-    for _ in range(50):
-        x, y = rnd.uniform(0, W), rnd.uniform(600, H)
-        g += '<path d="M%.0f %.0f q6 -4 12 0 q6 4 12 0" fill="none" stroke="#7f9faa" stroke-width="1"/>' % (x, y)
-    g += '<path d="%s" fill="#e6d7a8" stroke="#4a3a28" stroke-width="2.6" stroke-linejoin="round"/>' % smooth_closed(COAST)
-    for isle in ISLES:
-        g += '<path d="%s" fill="#e6d7a8" stroke="#4a3a28" stroke-width="2.2"/>' % smooth_closed(isle)
-    # desert
-    g += '<path d="%s" fill="#ecd9a0" stroke="#b79a52" stroke-width="1.4" stroke-dasharray="2 5"/>' % smooth_closed([(610, 130), (700, 112), (800, 128), (856, 190), (840, 270), (740, 296), (650, 270), (604, 200)])
-    rnd = random.Random(8)
-    for _ in range(120):
-        x, y = rnd.uniform(620, 840), rnd.uniform(130, 285)
-        g += '<circle cx="%.0f" cy="%.0f" r="1" fill="#b79a52"/>' % (x, y)
-    # river (Baldur's Gate to the east)
-    g += '<path d="M 336 356 C 400 336 450 352 520 334 S 600 356 640 340" fill="none" stroke="#6f95a3" stroke-width="3" stroke-linecap="round"/>'
-    # forests
-    g += '<g fill="none" stroke="#3b5a32" stroke-width="1.3" stroke-linecap="round">' + trees(490, 252, 74, 46, 34, 1) + trees(690, 392, 58, 30, 20, 2) + trees(590, 480, 40, 24, 10, 4) + '</g>'
-    # mountains
-    g += '<g fill="#d8caa0" stroke="#4a3a28" stroke-width="1.3" stroke-linejoin="round">' + peaks([(340 + i * 38, 32 + (i % 3) * 8) for i in range(17)], 11) + peaks([(392, 242), (404, 262), (390, 280), (408, 296), (386, 300)], 11) + peaks([(842, 318), (866, 330), (890, 316), (914, 336), (938, 322), (860, 358), (888, 372), (916, 362)], 12) + '</g>'
-    return g
-
-def labels():
-    s = '<g font-family="Georgia, serif" fill="#2a1d14">'
-    def t(x, y, txt, size=13, style='italic', anchor='middle', rot=0, op=0.85, ls=0):
-        return '<text x="%s" y="%s" font-size="%s" font-style="%s" text-anchor="%s" opacity="%s" letter-spacing="%s" transform="rotate(%s %s %s)">%s</text>' % (x, y, size, style, anchor, op, ls, rot, x, y, html.escape(txt))
-    s += t(205, 345, 'Sea of Swords', 15, ls=3, rot=-8) + t(120, 585, 'The Trackless Sea', 15, ls=3) + t(760, 640, 'The Shining Sea', 15, ls=3)
-    s += t(660, 14, 'Spine of the World', 12, ls=4, style='normal')
-    s += t(740, 212, 'Anauroch', 14, ls=5, style='normal', op=0.6) if False else ''
-    s += t(740, 260, 'Anauroch', 14, ls=5, style='normal', op=0.6)
-    s += t(486, 318, 'High Forest', 12) + t(690, 420, 'Cormanthor', 12) + t(445, 118, 'Icewind Dale', 12)
-    s += t(135, 192, 'Moonshae Isles', 12) + t(96, 478, 'Evermeet', 12)
-    s += t(900, 394, 'unmarked mountains', 11, op=0.6)
-    s += t(470, 450, 'Amn', 12, style='normal') + t(540, 526, 'Calimshan', 12, style='normal') + t(780, 470, 'Cormyr', 12, style='normal')
-    s += '</g>'
-    cities = [('Luskan', 322, 172, 'end'), ('Neverwinter', 318, 215, 'end'), ('Waterdeep', 324, 262, 'end'), ("Baldur's Gate", 336, 354, 'end'), ('Silverymoon', 505, 95, 'start')]
-    s += '<g font-family="Georgia, serif" fill="#2a1d14" font-size="12">'
-    for n, x, y, a in cities:
-        dx = -8 if a == 'end' else 8
-        s += '<rect x="%s" y="%s" width="7" height="7" fill="#4a3a28"/><text x="%s" y="%s" text-anchor="%s">%s</text>' % (x - 3.5, y - 3.5, x + dx, y + 4, a, html.escape(n))
-    s += '</g>'
-    # compass rose
-    s += ('<g transform="translate(70 80)" stroke="#2a1d14" fill="none" stroke-width="1.6"><circle r="30" opacity=".5"/>'
-          '<path d="M0 -40 L6 -6 L0 0 L-6 -6 Z" fill="#2a1d14"/><path d="M0 40 L6 6 L0 0 L-6 6 Z"/><path d="M-40 0 L-6 -6 L0 0 L-6 6 Z"/><path d="M40 0 L6 -6 L0 0 L6 6 Z"/>'
-          '<text x="-4" y="-46" font-size="13" font-family="Georgia" fill="#2a1d14" stroke="none">N</text></g>')
-    return s
-
 # ---------- cut geometry
 def seams():
     out = {}
-    out['v'] = [jag(x, 0, x, H, seed=40 + i, amp=7, step=26) for i, x in enumerate(COLS[1:-1])]
+    out['v'] = [jag(x, 0, x, H, seed=40 + i, amp=4.5, step=18) for i, x in enumerate(COLS[1:-1])]
     out['h'] = []
     for i, s in enumerate(SITES):
         x0, x1 = COLS[i], COLS[i + 1]
         t = (s['dot'][0] - x0) / (x1 - x0)
-        out['h'].append(jag(x0, s['dot'][1], x1, s['dot'][1], seed=60 + i, amp=7, step=22, pin=t))
+        out['h'].append(jag(x0, s['dot'][1], x1, s['dot'][1], seed=60 + i, amp=4.5, step=15, pin=t))
     return out
 
 def cut_layer(sm):
-    g = '<g fill="none" stroke="#a3231b" stroke-width="2" stroke-dasharray="7 5" stroke-linecap="round" stroke-linejoin="round">'
+    g = '<g fill="none" stroke="#a3231b" stroke-width="1.3" stroke-dasharray="5 3.5" stroke-linecap="round" stroke-linejoin="round">'
     for p in sm['v']: g += '<path d="%s"/>' % poly(p)
     for p in sm['h']: g += '<path d="%s"/>' % poly(p)
     g += '</g>'
@@ -147,49 +73,51 @@ def dots_layer():
     for s in SITES:
         x, y = s['dot']
         g += ('<g transform="translate(%d %d)" data-site="%d">'
-              '<g class="d-plain"><circle r="9" fill="#a3231b" stroke="#2a1d14" stroke-width="2"/></g>'
-              '<g class="d-glyph"><circle r="14" fill="#f6ecd0" stroke="#a3231b" stroke-width="2.4"/>'
-              '<g fill="none" stroke="#2a1d14" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</g></g>'
-              '<g class="d-name"><circle r="9" fill="#a3231b" stroke="#2a1d14" stroke-width="2"/>'
-              '<text x="14" y="-12" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#2a1d14" stroke="#f6ecd0" stroke-width="3" paint-order="stroke">%s</text></g></g>'
+              '<g class="d-plain"><circle r="6" fill="#a3231b" stroke="#f6ecd0" stroke-width="1.6"/></g>'
+              '<g class="d-glyph"><circle r="9.5" fill="#f6ecd0" stroke="#a3231b" stroke-width="2"/>'
+              '<g transform="scale(.68)" fill="none" stroke="#2a1d14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">%s</g></g>'
+              '<g class="d-name"><circle r="6" fill="#a3231b" stroke="#f6ecd0" stroke-width="1.6"/>'
+              '<text x="11" y="-9" font-family="Georgia, serif" font-size="11" font-weight="700" fill="#fff" stroke="#1a120c" stroke-width="3" paint-order="stroke">%s</text></g></g>'
               % (x, y, s['n'], GLYPHS[s['glyph']], html.escape(s['wonder'])))
     return g
 
 def codes_layer():
-    g = '<g font-family="Georgia, serif" font-size="15" font-weight="700" fill="#a3231b" stroke="#f6ecd0" stroke-width="3" paint-order="stroke">'
+    g = '<g font-family="Georgia, serif" font-size="11" font-weight="700" fill="#fff" stroke="#1a120c" stroke-width="3" paint-order="stroke">'
     for i, s in enumerate(SITES):
-        x0, x1 = COLS[i], COLS[i + 1]; ys = s['dot'][1]
-        cx = x0 + 22
-        g += '<text x="%d" y="%d">%dA</text><text x="%d" y="%d">%dB</text>' % (cx, 28 if i != 3 else 28, s['n'], cx, H - 14, s['n'])
+        cx = COLS[i] + 8
+        g += '<text x="%d" y="%d">%dA</text><text x="%d" y="%d">%dB</text>' % (cx, 16, s['n'], cx, H - 8, s['n'])
     return g + '</g>'
 
 def names_layer():
-    g = '<g font-family="Georgia, serif" font-size="11" fill="#a3231b" stroke="#f6ecd0" stroke-width="3" paint-order="stroke" font-style="italic">'
+    g = '<g font-family="Georgia, serif" font-size="8" fill="#fff" stroke="#1a120c" stroke-width="2.4" paint-order="stroke" font-style="italic">'
     for i, s in enumerate(SITES):
-        g += '<text x="%d" y="%d">%s</text>' % (COLS[i] + 22, 44, html.escape(s['listing']))
+        g += '<text x="%d" y="%d">%s</text>' % (COLS[i] + 8, 28, html.escape(s['listing']))
     return g + '</g>'
+
+def base_uri():
+    return 'data:image/jpeg;base64,' + base64.b64encode(open(BASE, 'rb').read()).decode()
 
 def map_svg(classes='', cut=True):
     sm = seams()
-    inner = land_layers() + labels() + (cut_layer(sm) if cut else '') + '<g class="dots">' + dots_layer() + '</g><g class="codes">' + codes_layer() + '</g><g class="names">' + names_layer() + '</g>'
-    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" class="%s" role="img" aria-label="Map of the western continent with five dots on cut lines">'
-            '<defs><clipPath id="mapclip"><rect width="%d" height="%d"/></clipPath></defs><g clip-path="url(#mapclip)">%s</g>'
-            '<rect x="2" y="2" width="%d" height="%d" fill="none" stroke="#2a1d14" stroke-width="4"/></svg>' % (W, H, classes, W, H, inner, W - 4, H - 4))
+    inner = ('<image href="%s" x="0" y="0" width="%d" height="%d" preserveAspectRatio="none"/>' % (base_uri(), W, H)
+             + (cut_layer(sm) if cut else '') + '<g class="dots">' + dots_layer() + '</g><g class="codes">' + codes_layer() + '</g><g class="names">' + names_layer() + '</g>')
+    return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" class="%s" role="img" aria-label="Map of the western lands with five dots on cut lines">'
+            '<g>%s</g><rect x="1" y="1" width="%d" height="%d" fill="none" stroke="#2a1d14" stroke-width="2"/></svg>' % (W, H, classes, inner, W - 2, H - 2))
 
 # ---------- print pages
 def print_html():
     css = '''@page{size:Letter landscape;margin:0.3in}*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#000}
 body{font:10pt/1.35 Georgia,serif}.pg{width:10.4in;height:7.9in;page-break-after:always;break-after:page;position:relative}.pg:last-child{page-break-after:auto}
-svg{width:10.4in;height:auto;display:block}.d-plain,.d-name{display:none}.names{display:none}
+svg{width:9.9in;height:auto;display:block}.d-plain,.d-name{display:none}.names{display:none}
 h1{font:800 18pt Georgia,serif;margin:0 0 4px;border-bottom:3px solid #000}h2{font:800 11pt system-ui;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 3px}
 table{width:100%;border-collapse:collapse;font-size:9.4pt}th{text-align:left;font:700 8pt system-ui;border-bottom:2px solid #000;padding:2px 4px;background:#eee}td{border-bottom:1px solid #999;padding:3px 4px;vertical-align:top}
 .note{font:italic 9pt system-ui;color:#333}.sm{font-size:9.4pt}'''
-    p1 = '<div class="pg">' + map_svg('print') + '<div class="note">Print on letter, landscape. Cut along the red dashed lines into ten pieces. The codes 1A to 5B in the corners tell you which listing each piece belongs to. Do not tell the table what the dots mean.</div></div>'
+    p1 = '<div class="pg">' + map_svg('print') + '<div class="note">Print on letter, landscape, in color. Cut along the red dashed lines into ten pieces. The codes 1A to 5B in the corners tell you which listing each piece belongs to. Do not tell the table what the dots mean.</div></div>'
     rows = ''.join('<tr><td><b>%d</b></td><td>%s</td><td>%dA (top), %dB (bottom)</td><td>%s</td><td>%s</td></tr>' % (s['n'], s['listing'], s['n'], s['n'], s['wonder'], s['region']) for s in SITES)
     p2 = ('<div class="pg"><h1>Wonder Map: DM key (do not hand out)</h1><table><tr><th>No.</th><th>Listing</th><th>Pieces</th><th>Dot</th><th>Placeholder place (open; change freely)</th></tr>' + rows + '</table>'
           '<h2>How to use it</h2><div class="sm"><ul><li>Piece A is the room 1 reward. Piece B is the finale reward. Each pair joins along a jagged seam, and the dot sits on the seam, so it is half on each piece and only closes when the two are held together.</li>'
           '<li>The glyph in each dot matches the ring of six marks drawn at the Lantern House: spiral = Horn, diamond = Vial, triangle = Seed, wave = Song, cross = Hammer. The Star (a circle with a dot) is not on this map. The glyph-to-Wonder match is a placeholder.</li>'
-          '<li>A pair of pieces shows one vertical strip of the whole map. The players choose what the dot means. You decide later.</li>'
+          '<li>A pair of pieces shows one vertical strip of the whole map. The base is a 640 by 480 image, so it prints soft. A larger copy of the same map would print sharper. The players choose what the dot means. You decide later.</li>'
           '<li>Bryan\'s receipt book lists all five addresses with "two pieces, guarded." The four listings the party does not clear keep their pieces.</li>'
           '<li>Printing tip: print the map in color, cut once, sort pieces by code, and keep the other eight in an envelope.</li></ul></div></div>')
     return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Wonder Map</title><style>' + css + '</style></head><body>' + p1 + p2 + '</body></html>'

@@ -1,9 +1,9 @@
 # Bryan Listington (GM only)
 
-Cheerful real estate agent who shows the party five listings in Session 3. **Secretly the Hawk's paid spy.** Greedy, not cruel, and he can be flipped. He knows his "client" only as a winged stranger who pays well and never signs a name. He does not know who the Hawk was, so nothing about the Breaking is at risk.
+Cheerful real estate agent who shows the party five listings in Session 3. **Secretly one of the Hawk's moths (a mothkin), and his paid spy.** Greedy, not cruel, and he can be flipped. He knows his "client" only as a winged stranger who pays well and never signs a name. He does not know who the Hawk was, so nothing about the Breaking is at risk.
 
 ## Voice and tics
-- Calls everything "a real gem." Keeps adjusting a hat that is too big. A small listening moth lives in the hat (dust on the brim is the first clue).
+- Calls everything "a real gem." Keeps adjusting a hat that is too big. The hat hides his antennae, and moth dust dusts the brim.
 - Never enters any listing: "I'll mind the horse," "I'm allergic to perspective."
 
 ## What he is doing
