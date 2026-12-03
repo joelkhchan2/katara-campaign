@@ -1,7 +1,7 @@
 # Thimble Cottage
 
 **Status:** Proposed base (Session 3 option D, the cottage that is bigger inside). Working name only; the players can rename it. Not yet played.
-**Where:** Wedged between a cobbler's and a chandler's on a crooked lane in Baldur's Gate's Lower City.
+**Where:** Wedged between a cobbler's and a chandler's on a crooked lane in Baldur's Gate.
 **One line:** A cottage the size of a garden shed from outside and a whole home inside.
 
 ## From outside

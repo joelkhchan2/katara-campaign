@@ -43,6 +43,6 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 **Checked:** no em-dashes, no demonic or ghostly content, every creature has a stat block, every puzzle has a hint ladder, all anchors resolve, the Gate & Ledger handout has no GM-only information, new threads are banked in "After the session".
 **Verified:** all 13 creatures field by field against the 2014 SRD data; class features for Barbarian, Fighter, Rogue and Ranger against SRD level data; Totem Warrior, Battle Master, Beast Master, Primal Companion, Artificer and Light domain against the PHB and TCE text. See `rules/Kid-Friendly Character Sheets.md`.
 **Corrections from the research pass:** blink dog bite (1d6+1), fire beetle senses (blindsight), raven swarm reach (5 ft), Ranger bird (16 HP, 1d4+5, bonus action command), Ranger longbow +7 (Archery), Artificer gauntlet rider.
-**Still to confirm:** Dormir's level-3 sheet, Judy's sheet, and the Baldur's Gate district name "Lower City."
-- Judy's sheet is blank.
+**Still to confirm:** Judy's max HP, book title and elf subrace; Dormir's Wisdom (15 or 16), artisan's tool and Warding Flare uses. "Lower City" was removed (unverified): the docks are named without a district.
+- Judy's and Dormir's level-2 sheets and Level 3 cards are built (`props/session-3/Judy-and-Dormir-Sheets.pdf`). Katara also has a blank pencil sheet (`Blank-Character-Sheet.pdf`).
 - The edition is 2014. The 2024 versions of the swarm, wasp and rust monster differ.
