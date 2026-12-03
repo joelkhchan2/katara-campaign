@@ -1,0 +1,156 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>DM Table Card</title><style>@page{size:Letter;margin:0.3in}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#000}
+body{font:9.4pt/1.22 system-ui,Arial,sans-serif}
+.page{height:10.4in;width:7.9in;page-break-after:always;break-after:page;display:flex;flex-direction:column;gap:5px}
+.page:last-child{page-break-after:auto;break-after:auto}
+h1,h2,h3{margin:0}
+.band{display:flex;align-items:center;gap:10px;border:3px solid #000;border-radius:10px;padding:5px 9px}
+.band .t h1{font:800 24pt/1 Georgia,serif;letter-spacing:.02em}
+.band .t .s{font:600 10pt system-ui}
+.band .f{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:9pt}
+.band .f span{border-bottom:1.3px solid #000;min-height:17px;display:block}
+.portrait{width:1.3in;height:1.05in;border:2.5px dashed #000;border-radius:8px;font:600 8pt system-ui;text-align:center;padding-top:36px;color:#444}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.num{border:2.8px solid #000;border-radius:9px;text-align:center;padding:2px 2px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.num b{font:800 20pt/1 Georgia,serif}
+.num small{font:700 7.5pt system-ui;letter-spacing:.08em}
+.num .sv{position:relative;display:inline-block;line-height:0}
+.num .sv b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-size:15pt;text-align:center}
+.hpbox{grid-column:span 2;display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;text-align:left}
+.hpbox .big{font:800 24pt/1 Georgia,serif}
+.cols{display:grid;grid-template-columns:4.45in 1fr;gap:6px;flex:1;min-height:0}
+.ab2{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.abwrap{display:flex;flex-direction:column;gap:6px}
+.fill{flex:1;min-height:30px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 19px,#000 19px,#000 20px)}
+.rem{font-size:8.6pt}
+.rem div{margin:2px 0}
+.col{display:flex;flex-direction:column;gap:5px}
+.ab{border:2.8px solid #000;border-radius:9px;padding:2px 7px 3px}
+.ab .h{display:flex;align-items:center;gap:7px;border-bottom:1.5px solid #000;padding-bottom:2px;margin-bottom:2px}
+.ab .sc{font:800 17pt/1 Georgia,serif;border:2.5px solid #000;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.ab .nm{flex:1;font:800 8.5pt system-ui;letter-spacing:.07em}
+.ab .nm small{display:block;font:500 7pt system-ui;letter-spacing:0;color:#333}
+.ab .md{font:800 15pt Georgia,serif;text-align:center;min-width:30px}
+.ab .md i{display:block;font:600 6.5pt system-ui;font-style:normal;letter-spacing:.08em}
+.row{display:flex;align-items:center;gap:5px;font-size:8.8pt;padding:0}
+.dot{display:inline-block;width:10px;height:10px;border:2px solid #000;border-radius:50%}
+.dot.f{background:#000}
+.dot.e{background:#000;box-shadow:0 0 0 2px #fff,0 0 0 4px #000}
+.row .b{margin-left:auto;font-weight:800;min-width:22px;text-align:right}
+.row.sv{border-bottom:1px dotted #000;padding-bottom:2px;margin-bottom:1px;font-weight:700}
+.box{border:2.8px solid #000;border-radius:9px;padding:4px 8px 5px}
+.box h2{font:800 9pt system-ui;letter-spacing:.1em;text-transform:uppercase;border-bottom:1.5px solid #000;margin-bottom:3px;padding-bottom:1px}
+table.at{width:100%;border-collapse:collapse;font-size:8.8pt}
+table.at th{font:700 7pt system-ui;letter-spacing:.08em;text-align:left;border-bottom:1.5px solid #000;padding:1px 4px 1px 2px}
+table.at td{padding:2px 4px 2px 2px;border-bottom:1px dotted #777;vertical-align:top}
+.ck{display:inline-block;width:12px;height:12px;border:2px solid #000;border-radius:3px;margin-right:2px;vertical-align:-2px}
+.feat{margin:3px 0;font-size:8.8pt}
+.feat b{font-size:9.2pt}
+.lines div{border-bottom:1.2px solid #000;height:17px}
+.filled{font:500 9.3pt/1.3 system-ui;padding:2px 0 3px;border-bottom:1.2px solid #000}
+.lines.tall div{height:20px}
+.pbox{flex:1;display:flex;flex-direction:column}
+.pbox .lines{flex:1}
+.pbox .lines div{height:19px}
+.tiny{font:500 7.5pt system-ui;color:#444;margin:1px 0 2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-height:0;grid-template-rows:auto auto 1fr}
+.grp{border:2.8px solid #000;border-radius:9px;overflow:hidden;margin-bottom:0}
+.gh{display:flex;gap:6px;align-items:baseline;padding:2px 7px;border-bottom:2px solid #000;border-left:14px solid #333;font-size:8pt}
+.gh b{font:800 9.5pt system-ui;letter-spacing:.1em}
+.gh span{font:500 7.6pt system-ui;color:#222}
+.grp.action .gh{border-left-color:#c0392b}.grp.bonus .gh{border-left-color:#5b4bb0}.grp.react .gh{border-left-color:#c27d10}.grp.free .gh{border-left-color:#1f8a63}.grp.always .gh{border-left-color:#666}
+.grp .bd{padding:2px 7px 3px}
+.it{font-size:8.5pt;margin:2px 0;line-height:1.2}
+.it b{font-size:8.8pt}
+.it.none{color:#555;font-style:italic}
+.expl{font-size:7.9pt}
+.expl table{width:100%;border-collapse:collapse}
+.expl td{padding:1px 4px;border-bottom:1px dotted #777;vertical-align:top}
+.expl td:first-child{width:84px;font:800 8pt system-ui;letter-spacing:.05em}
+.foot{font:italic 8.5pt system-ui;text-align:center;border-top:1.5px solid #000;padding-top:2px;margin-top:auto}
+.sp .sr{display:flex;gap:6px;align-items:flex-start;margin:2px 0;font-size:8.8pt;border-bottom:1px dotted #777;padding-bottom:2px}
+.sp .sr b{min-width:96px}
+.ref td,.ref th{font-size:10pt}
+.ref .box{margin:4px 0}
+.refp{display:flex;flex-direction:column;gap:4px;font-size:9.6pt}
+.refp .box{padding:3px 8px 4px;margin:0}
+.refp .ref td,.refp .ref th{font-size:9.6pt}
+.refp h1{font:800 24pt Georgia,serif;border-bottom:4px solid #000}
+
+.blk{display:inline-block;min-width:28px;border-bottom:1.3px solid #000;height:14px;vertical-align:-2px}
+.cardp{border:2.5px solid #000;border-radius:10px;padding:10px 14px;break-inside:avoid}
+.cut{border:1.6px dashed #000;border-radius:10px;padding:8px 12px;break-inside:avoid}
+.pp{width:7.9in;height:10.4in;page-break-after:always;break-after:page;display:flex;flex-direction:column;gap:8px;font-size:10pt}
+.pp:last-child{page-break-after:auto;break-after:auto}
+.pp h1{font:800 22pt Georgia,serif;border-bottom:4px solid #000;margin:0}
+.note{font:italic 8.5pt system-ui;color:#333}
+.paper{font:13pt/1.5 Georgia,serif}
+.hand{font:italic 14pt/1.55 Georgia,serif}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tok{border:2px dashed #000;border-radius:50%;width:1.55in;height:1.55in;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:800 11pt system-ui;line-height:1.15;margin:auto}
+.tok small{font:500 7.6pt system-ui;display:block}
+.tok .big{font:800 26pt Georgia,serif}
+table.dm{width:100%;border-collapse:collapse;font-size:8.4pt}
+table.dm th{font:700 7.4pt system-ui;letter-spacing:.06em;text-align:left;border-bottom:1.6px solid #000;padding:2px 3px;background:#eee}
+table.dm td{border-bottom:1px solid #999;padding:2px 3px;vertical-align:top}
+table.trk{width:100%;border-collapse:collapse;font-size:10pt}
+table.trk th{font:700 8pt system-ui;text-align:left;border-bottom:2px solid #000;padding:2px 4px}
+table.trk td{border-bottom:1px solid #000;height:25px;padding:0 4px}
+.dm h2{font:800 10pt system-ui;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid #000;margin:6px 0 2px}
+ul.t{margin:2px 0 2px 16px;padding:0}
+ul.t li{margin:1px 0}
+.lbl{font:700 7.5pt system-ui;letter-spacing:.1em;text-transform:uppercase;color:#333}
+.hp{display:inline-block;width:11px;height:11px;border:1.5px solid #000;margin:1px}
+</style></head><body><div class="pp dm"><h1>Session 3 DM Card: Gawkers and Gables</h1>
+<div class="note">DM only. 3 hours, 15-minute break, level 3, 2014 rules. Judy (Katara), Dormir (Gabrielle), Levi (first time).</div>
+<h2>Run order</h2>
+<table class="dm"><tr><th style="width:15%">Time</th><th>Beat and cues</th></tr>
+<tr><td>0:00 to 0:20</td><td><b>Setup.</b> Levi picks a sheet and answers three questions (name, look, what he wants). Katara picks Judy's path and levels to 3. Gabrielle sets Dormir's level-3 spells. Read "Previously" while the Gate and Ledger goes round.</td></tr>
+<tr><td>0:20 to 0:40</td><td><b>Bookshop.</b> Crowd (5 min): Nosey Nora, the glitter seller, one Persuasion or Intimidation check. Levi enters when the door shuts. <b>Family huddle</b> (10 min): back room. Ask Katara to name the parents. Players recap the Wonders in their own words. Parents ask, players answer. <b>No new clue.</b> Parents offer to research and write, not adventure. Then the problem (5 min): the shop is under siege, so nowhere to sleep. Bryan's hat comes through the door.</td></tr>
+<tr><td>0:40 to 1:00</td><td><b>Bryan.</b> Insight DC 10: selling hard. DC 13: hiding a small complication. Pay about 250 gp (they do not have it) or clear it and keep it free. They choose one of five.</td></tr>
+<tr><td>1:00 to 1:35</td><td><b>Rooms 1 and 2.</b> A puzzle or hazard (15 to 20 min), then a short fight or social scene (about 20).</td></tr>
+<tr><td>1:35 to 1:50</td><td><b>Break.</b> Then a short rest: "take an hour."</td></tr>
+<tr><td>1:50 to 2:25</td><td><b>Finale.</b> Talk, trick and fight routes. Claim the base.</td></tr>
+<tr><td>2:25 to 2:35</td><td><b>Settling in.</b> Three upgrades from about 300 gp. One beat per PC (ask, never answer). d4 bless at base.</td></tr>
+<tr><td>2:35 to 3:00</td><td><b>Closing.</b> The parents' crate. Six lead cards. The table picks Session 4.</td></tr></table>
+<div class="note">If long: cut the crowd beat first, then shorten the huddle to the offer alone, then room 2 to a skirmish, then settling-in to one line each.</div>
+<h2>House rules</h2>
+<ul class="t"><li><b>Free objects:</b> object interactions are free.</li>
+<li><b>Healing potion:</b> bonus action, roll the dice. Whole action, take the highest possible number.</li>
+<li><b>Crit:</b> every damage die counts as its highest number, then roll the dice again and add them, plus the bonus once (Sneak Attack dice too).</li>
+<li><b>Asleep saves:</b> at 0 HP, nobody dies this session. A friend or a healing word wakes them.</li>
+<li><b>Inspiration:</b> a clever idea earns it. It is a d20 rolled with advantage, used any time.</li>
+<li><b>Base bless:</b> after a long rest at the base, each PC gets a d4 to add to one attack, check or save before the next long rest.</li>
+<li><b>Creatures here:</b> nothing demonic, nothing ghostly. Animals, fey, plants, enchanted things.</li></ul>
+<h2>Setting a number</h2>
+<ul class="t"><li>No roll if the plan is obvious and the stakes are small. Say "yes, and." Then DC 10 easy, 13 moderate, 15 hard.</li>
+<li>Good plan: advantage. Rushed: none. Bad: disadvantage. Failure costs time or is funny. It never hurts for trying.</li>
+<li>Shove and Grab: replace one attack. Strength (Athletics) against Athletics or Acrobatics, at most one size larger. A tie changes nothing.</li>
+<li>Ask first: "What does that look like?" Reward cleverness with inspiration.</li></ul>
+<h2>Hint ladder (every puzzle)</h2>
+<ul class="t"><li>1. A clue sits in the room. 2. A nudge as a question. 3. Say the answer plainly. Cleverness counts even if it is not the planned answer.</li></ul>
+<h2>Do not reveal</h2><div>The Breaking, Linden Lunaris, Elowen, or what the Vial means. Do not say who The Hawk was.</div></div><div class="pp dm"><h1>Five listings at a glance</h1>
+<table class="dm"><tr><th style="width:11%">Listing</th><th style="width:21%">Room 1</th><th style="width:17%">Room 2</th><th style="width:22%">Finale</th><th style="width:15%">Levers</th><th>Lead</th></tr>
+<tr><td><b>Lantern House</b></td><td>Mossy Stair. Dex save DC 10. Running: disadvantage. Chalk, rope or Light: advantage. Hint: the dry steps are another color.</td><td>5 glow-crabs (Sir Pinchley and four cousins). Easy. Light on a coin lures them. Stealth DC 10.</td><td>2 raven swarms and a giant eagle (mother, eggs). Medium. Mirrors flood the room with light: birds drowsy (Investigation DC 10 to spot the brass sun). Eagle Persuasion DC 13 with an offer.</td><td>Fix Pinchley's claw (Mending, Cure Wounds or Medicine DC 10). Shove a crab off the dock.</td><td>Six marks in a ring, and the moths. Horn and Hawk. Keeper's log: "they came back."</td></tr>
+<tr><td><b>Thimble Cottage</b></td><td>Door of Animals. 4 tiles (fox, owl, hare, heron): rug, shelf, coat pocket, umbrella stand. Investigation DC 10.</td><td>Teaspoon Brigade, 3 flying spoons. Tea: Persuasion or Performance DC 10.</td><td>Rust monster. Nails in the cellar (Investigation DC 10). Animal Handling DC 13 calms it. Hatch: Athletics DC 13. Antennae only hit buckets and spoons unless a player risks gear.</td><td>Ready "when it reaches for the nails, drop the hatch": advantage. Horseshoe decoy.</td><td>Mantel clock stopped at the same minute as the attic clock. Vial.</td></tr>
+<tr><td><b>Skyglass Tower</b></td><td>Sun Lock. Aim the beam at the rose lock with 3 panes. Each bends it by a fixed angle (Investigation DC 10). A real flashlight and mirror work.</td><td>Dryad (friend). Persuasion DC 13 or Nature DC 10. Goodberries x2 each if they help.</td><td>2 giant wasps, 1 shrieker. Easy to Medium. Smoke the nest. Honey dish (Nature DC 10). Blanket on the shrieker (Stealth or Sleight DC 10).</td><td>Turn the mirrors onto the nest. Dryad: plants grab wasps (Nature DC 10).</td><td>Seed packet with a hand-drawn grove map. Seed.</td></tr>
+<tr><td><b>Teahouse</b></td><td>Tilting Floor. Crates 1, 1, 2, 2, 3, 3. Right side holds a weight of 6. Any mix that adds to 6 works. Athletics DC 10 to shift a crate.</td><td>3 blink dogs: a game of tag. Animal Handling DC 10 to join. Teaches initiative.</td><td>Pseudodragon on the sugar hoard. Insight DC 10: lonely. Persuasion DC 13 with a gift.</td><td>Offer a new teaspoon or sugar cube.</td><td>Spiral shell with a deep-sea song, and a tide chart. Song.</td></tr>
+<tr><td><b>Upside-Down House</b></td><td>Gravity Cranks. Footprints: down, left, up. Answer: Down, Side, Up. A wrong order wobbles the house (no damage; disadvantage next roll).</td><td>4 fire beetles. Crank (Athletics DC 10) sets gravity. d6 each round: 1 to 2 flips, 3 to 4 sideways, 5 to 6 normal.</td><td>2 giant owls. Persuasion DC 13 (quiet and a perch). Stealth DC 10.</td><td>Cloth over the window. Gravity sideways. Ready a Light flash.</td><td>Amberspire maker's mark, upside down on the foundation. Hammer.</td></tr></table>
+<h2>Creatures (2014 SRD)</h2>
+<table class="dm"><tr><th>Creature</th><th>AC</th><th>HP</th><th>Attack</th><th>Notes</th></tr>
+<tr><td>Giant crab (x5)</td><td>15</td><td>13</td><td>Claw +3, 1d6+1, grapple DC 11</td><td>Blindsight 30. Easy.</td></tr>
+<tr><td>Swarm of ravens (x2)</td><td>12</td><td>24</td><td>Beaks +4, 2d6 (1d6 at half HP)</td><td>Resist B, P, S. Fly 50.</td></tr>
+<tr><td>Giant eagle</td><td>13</td><td>26</td><td>Beak +5 1d6+3, talons +5 2d6+3</td><td>Fights only if the nest is hit.</td></tr>
+<tr><td>Flying sword, spoon (x3)</td><td>17</td><td>17</td><td>+3, 1d8+1 "poking"</td><td>Immune poison, psychic.</td></tr>
+<tr><td>Rust monster</td><td>14</td><td>27</td><td>Bite +3, 1d8+1</td><td>Antennae corrode; speed 40.</td></tr>
+<tr><td>Giant wasp (x2)</td><td>12</td><td>13</td><td>Sting +4, 1d6+2, Con DC 11, 3d6 poison</td><td>At 0 HP: asleep, not dead.</td></tr>
+<tr><td>Shrieker</td><td>5</td><td>13</td><td>None</td><td>Shrieks (calls wasps).</td></tr>
+<tr><td>Dryad (friend)</td><td>11</td><td>22</td><td>Club +2</td><td>Do not fight her. Two awakened shrubs (AC 9, HP 10).</td></tr>
+<tr><td>Blink dog (x3)</td><td>13</td><td>22</td><td>Bite +3, 1d6+1</td><td>Teleport 40 ft (recharge 4 to 6).</td></tr>
+<tr><td>Pseudodragon</td><td>13</td><td>7</td><td>Bite +4, sting +4 (Con DC 11)</td><td>Telepathy. Magic resistance.</td></tr>
+<tr><td>Giant fire beetle (x4)</td><td>13</td><td>4</td><td>Bite +1, 1d6-1</td><td>Glows 10 ft.</td></tr>
+<tr><td>Giant owl (x2)</td><td>12</td><td>19</td><td>Talons +3, 2d6+1</td><td>Likes dark and quiet.</td></tr></table>
+<div class="note">Reward each base: about 300 gp. Upgrades: forge 100, reading room 75, training yard 75, shop counter 75.</div></div><div class="pp"><h1>Initiative tracker</h1><table class="trk"><tr><th style="width:34%">NAME</th><th style="width:9%">INIT</th><th style="width:9%">AC</th><th style="width:16%">HP</th><th>CONDITIONS</th></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table><h1 style="font-size:16pt">Monster HP</h1><div class="grid3" style="gap:6px"><div class="cardp" style="padding:4px 8px"><div class="lbl">Creature</div><div style="border-bottom:1px solid #000;height:18px"></div><div class="lbl" style="margin-top:3px">HP</div><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span></div><div class="cardp" style="padding:4px 8px"><div class="lbl">Creature</div><div style="border-bottom:1px solid #000;height:18px"></div><div class="lbl" style="margin-top:3px">HP</div><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span></div><div class="cardp" style="padding:4px 8px"><div class="lbl">Creature</div><div style="border-bottom:1px solid #000;height:18px"></div><div class="lbl" style="margin-top:3px">HP</div><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span></div><div class="cardp" style="padding:4px 8px"><div class="lbl">Creature</div><div style="border-bottom:1px solid #000;height:18px"></div><div class="lbl" style="margin-top:3px">HP</div><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span></div><div class="cardp" style="padding:4px 8px"><div class="lbl">Creature</div><div style="border-bottom:1px solid #000;height:18px"></div><div class="lbl" style="margin-top:3px">HP</div><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span></div><div class="cardp" style="padding:4px 8px"><div class="lbl">Creature</div><div style="border-bottom:1px solid #000;height:18px"></div><div class="lbl" style="margin-top:3px">HP</div><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span></div><div class="cardp" style="padding:4px 8px"><div class="lbl">Creature</div><div style="border-bottom:1px solid #000;height:18px"></div><div class="lbl" style="margin-top:3px">HP</div><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span></div><div class="cardp" style="padding:4px 8px"><div class="lbl">Creature</div><div style="border-bottom:1px solid #000;height:18px"></div><div class="lbl" style="margin-top:3px">HP</div><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span></div><div class="cardp" style="padding:4px 8px"><div class="lbl">Creature</div><div style="border-bottom:1px solid #000;height:18px"></div><div class="lbl" style="margin-top:3px">HP</div><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span><span class="hp"></span></div></div></div></body></html>

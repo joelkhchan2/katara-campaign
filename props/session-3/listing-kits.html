@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Listing Kits</title><style>@page{size:Letter;margin:0.3in}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#000}
+body{font:9.4pt/1.22 system-ui,Arial,sans-serif}
+.page{height:10.4in;width:7.9in;page-break-after:always;break-after:page;display:flex;flex-direction:column;gap:5px}
+.page:last-child{page-break-after:auto;break-after:auto}
+h1,h2,h3{margin:0}
+.band{display:flex;align-items:center;gap:10px;border:3px solid #000;border-radius:10px;padding:5px 9px}
+.band .t h1{font:800 24pt/1 Georgia,serif;letter-spacing:.02em}
+.band .t .s{font:600 10pt system-ui}
+.band .f{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:9pt}
+.band .f span{border-bottom:1.3px solid #000;min-height:17px;display:block}
+.portrait{width:1.3in;height:1.05in;border:2.5px dashed #000;border-radius:8px;font:600 8pt system-ui;text-align:center;padding-top:36px;color:#444}
+.nums{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.num{border:2.8px solid #000;border-radius:9px;text-align:center;padding:2px 2px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.num b{font:800 20pt/1 Georgia,serif}
+.num small{font:700 7.5pt system-ui;letter-spacing:.08em}
+.num .sv{position:relative;display:inline-block;line-height:0}
+.num .sv b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-size:15pt;text-align:center}
+.hpbox{grid-column:span 2;display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;text-align:left}
+.hpbox .big{font:800 24pt/1 Georgia,serif}
+.cols{display:grid;grid-template-columns:4.45in 1fr;gap:6px;flex:1;min-height:0}
+.ab2{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.abwrap{display:flex;flex-direction:column;gap:6px}
+.fill{flex:1;min-height:30px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 19px,#000 19px,#000 20px)}
+.rem{font-size:8.6pt}
+.rem div{margin:2px 0}
+.col{display:flex;flex-direction:column;gap:5px}
+.ab{border:2.8px solid #000;border-radius:9px;padding:2px 7px 3px}
+.ab .h{display:flex;align-items:center;gap:7px;border-bottom:1.5px solid #000;padding-bottom:2px;margin-bottom:2px}
+.ab .sc{font:800 17pt/1 Georgia,serif;border:2.5px solid #000;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+.ab .nm{flex:1;font:800 8.5pt system-ui;letter-spacing:.07em}
+.ab .nm small{display:block;font:500 7pt system-ui;letter-spacing:0;color:#333}
+.ab .md{font:800 15pt Georgia,serif;text-align:center;min-width:30px}
+.ab .md i{display:block;font:600 6.5pt system-ui;font-style:normal;letter-spacing:.08em}
+.row{display:flex;align-items:center;gap:5px;font-size:8.8pt;padding:0}
+.dot{display:inline-block;width:10px;height:10px;border:2px solid #000;border-radius:50%}
+.dot.f{background:#000}
+.dot.e{background:#000;box-shadow:0 0 0 2px #fff,0 0 0 4px #000}
+.row .b{margin-left:auto;font-weight:800;min-width:22px;text-align:right}
+.row.sv{border-bottom:1px dotted #000;padding-bottom:2px;margin-bottom:1px;font-weight:700}
+.box{border:2.8px solid #000;border-radius:9px;padding:4px 8px 5px}
+.box h2{font:800 9pt system-ui;letter-spacing:.1em;text-transform:uppercase;border-bottom:1.5px solid #000;margin-bottom:3px;padding-bottom:1px}
+table.at{width:100%;border-collapse:collapse;font-size:8.8pt}
+table.at th{font:700 7pt system-ui;letter-spacing:.08em;text-align:left;border-bottom:1.5px solid #000;padding:1px 4px 1px 2px}
+table.at td{padding:2px 4px 2px 2px;border-bottom:1px dotted #777;vertical-align:top}
+.ck{display:inline-block;width:12px;height:12px;border:2px solid #000;border-radius:3px;margin-right:2px;vertical-align:-2px}
+.feat{margin:3px 0;font-size:8.8pt}
+.feat b{font-size:9.2pt}
+.lines div{border-bottom:1.2px solid #000;height:17px}
+.filled{font:500 9.3pt/1.3 system-ui;padding:2px 0 3px;border-bottom:1.2px solid #000}
+.lines.tall div{height:20px}
+.pbox{flex:1;display:flex;flex-direction:column}
+.pbox .lines{flex:1}
+.pbox .lines div{height:19px}
+.tiny{font:500 7.5pt system-ui;color:#444;margin:1px 0 2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pg2{display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:1;min-height:0;grid-template-rows:auto auto 1fr}
+.grp{border:2.8px solid #000;border-radius:9px;overflow:hidden;margin-bottom:0}
+.gh{display:flex;gap:6px;align-items:baseline;padding:2px 7px;border-bottom:2px solid #000;border-left:14px solid #333;font-size:8pt}
+.gh b{font:800 9.5pt system-ui;letter-spacing:.1em}
+.gh span{font:500 7.6pt system-ui;color:#222}
+.grp.action .gh{border-left-color:#c0392b}.grp.bonus .gh{border-left-color:#5b4bb0}.grp.react .gh{border-left-color:#c27d10}.grp.free .gh{border-left-color:#1f8a63}.grp.always .gh{border-left-color:#666}
+.grp .bd{padding:2px 7px 3px}
+.it{font-size:8.5pt;margin:2px 0;line-height:1.2}
+.it b{font-size:8.8pt}
+.it.none{color:#555;font-style:italic}
+.expl{font-size:7.9pt}
+.expl table{width:100%;border-collapse:collapse}
+.expl td{padding:1px 4px;border-bottom:1px dotted #777;vertical-align:top}
+.expl td:first-child{width:84px;font:800 8pt system-ui;letter-spacing:.05em}
+.foot{font:italic 8.5pt system-ui;text-align:center;border-top:1.5px solid #000;padding-top:2px;margin-top:auto}
+.sp .sr{display:flex;gap:6px;align-items:flex-start;margin:2px 0;font-size:8.8pt;border-bottom:1px dotted #777;padding-bottom:2px}
+.sp .sr b{min-width:96px}
+.ref td,.ref th{font-size:10pt}
+.ref .box{margin:4px 0}
+.refp{display:flex;flex-direction:column;gap:4px;font-size:9.6pt}
+.refp .box{padding:3px 8px 4px;margin:0}
+.refp .ref td,.refp .ref th{font-size:9.6pt}
+.refp h1{font:800 24pt Georgia,serif;border-bottom:4px solid #000}
+
+.blk{display:inline-block;min-width:28px;border-bottom:1.3px solid #000;height:14px;vertical-align:-2px}
+.cardp{border:2.5px solid #000;border-radius:10px;padding:10px 14px;break-inside:avoid}
+.cut{border:1.6px dashed #000;border-radius:10px;padding:8px 12px;break-inside:avoid}
+.pp{width:7.9in;height:10.4in;page-break-after:always;break-after:page;display:flex;flex-direction:column;gap:8px;font-size:10pt}
+.pp:last-child{page-break-after:auto;break-after:auto}
+.pp h1{font:800 22pt Georgia,serif;border-bottom:4px solid #000;margin:0}
+.note{font:italic 8.5pt system-ui;color:#333}
+.paper{font:13pt/1.5 Georgia,serif}
+.hand{font:italic 14pt/1.55 Georgia,serif}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tok{border:2px dashed #000;border-radius:50%;width:1.55in;height:1.55in;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:800 11pt system-ui;line-height:1.15;margin:auto}
+.tok small{font:500 7.6pt system-ui;display:block}
+.tok .big{font:800 26pt Georgia,serif}
+table.dm{width:100%;border-collapse:collapse;font-size:8.4pt}
+table.dm th{font:700 7.4pt system-ui;letter-spacing:.06em;text-align:left;border-bottom:1.6px solid #000;padding:2px 3px;background:#eee}
+table.dm td{border-bottom:1px solid #999;padding:2px 3px;vertical-align:top}
+table.trk{width:100%;border-collapse:collapse;font-size:10pt}
+table.trk th{font:700 8pt system-ui;text-align:left;border-bottom:2px solid #000;padding:2px 4px}
+table.trk td{border-bottom:1px solid #000;height:25px;padding:0 4px}
+.dm h2{font:800 10pt system-ui;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid #000;margin:6px 0 2px}
+ul.t{margin:2px 0 2px 16px;padding:0}
+ul.t li{margin:1px 0}
+.lbl{font:700 7.5pt system-ui;letter-spacing:.1em;text-transform:uppercase;color:#333}
+.hp{display:inline-block;width:11px;height:11px;border:1.5px solid #000;margin:1px}
+</style></head><body><div class="pp"><h1>The Lantern House</h1><div class="note">Lighthouse kit. Print only if this listing is chosen. Cut along the dashes.</div>
+<div class="cut" style="text-align:center;padding:16px"><div class="lbl">Hangs from one hinge at the gate</div><div style="font:800 24pt Georgia,serif;margin:6px 0">KEEPER WANTED</div><div style="font:800 16pt Georgia,serif">DO NOT APPLY BEFORE BREAKFAST</div></div>
+<div class="cut"><div class="lbl">The keeper's log. Pages torn out.</div><div class="hand" style="font-size:12.5pt;line-height:1.6">
+<b>Marpenoth 1.</b> Lamp trimmed. Wind from the north. Roses on the stair again, and it is nearly winter.<br>
+<b>Marpenoth 2.</b> Moths at the glass at dusk. Counted forty before supper, in rows. Neat as a parade.<br>
+<b>Marpenoth 3.</b> Moths again. I have drawn what is chalked on the floor, in case I am the only one who sees it. (A small ring of six marks is drawn in the margin.)<br>
+<div style="height:10px;border-top:2px dashed #000;margin:6px 0"></div><i>(torn)</i><br>
+<b>Marpenoth 9.</b> They came back.</div></div>
+<div class="cut" style="text-align:center"><div class="lbl">Drawn in the dust beneath the lens</div><svg viewBox="0 0 200 200" width="220" height="220" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="100" cy="100" r="86" stroke-dasharray="2 6" stroke-width="2"/><g transform="translate(100.0 38.0) scale(1.6)"><circle r="6"/><circle r="1.5"/></g><g transform="translate(153.7 69.0) scale(1.6)"><path d="M-7 6 L0 -7 L7 6 Z"/></g><g transform="translate(153.7 131.0) scale(1.6)"><path d="M0 0 C4 0 4 -5 0 -5 C-7 -5 -7 6 2 6 C10 6 10 -8 -2 -9"/></g><g transform="translate(100.0 162.0) scale(1.6)"><path d="M-8 0 C-5 -6 -3 -6 0 0 C3 6 5 6 8 0"/></g><g transform="translate(46.3 131.0) scale(1.6)"><path d="M0 -8 V8 M-8 0 H8"/></g><g transform="translate(46.3 69.0) scale(1.6)"><path d="M0 -8 L7 0 L0 8 L-7 0 Z"/></g></svg></div></div><div class="pp"><h1>Thimble Cottage</h1><div class="note">Cottage kit. Hide the four tiles around the room. Print only if this listing is chosen. Cut along the dashes.</div>
+<div class="cardp"><div class="lbl">The inner door. Four carved animals, each over an empty brass slot.</div><div class="grid4" style="margin-top:6px"><div style="text-align:center;border:3px solid #000;border-radius:8px;padding:6px"><svg viewBox="0 0 100 100" width="70" height="70" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14 L38 36 L62 36 L80 14 L84 52 C84 70 66 86 50 90 C34 86 16 70 16 52 Z"/><circle cx="38" cy="54" r="3"/><circle cx="62" cy="54" r="3"/><path d="M44 74 L50 80 L56 74"/></svg><div style="border:2px solid #000;border-radius:4px;height:24px;margin-top:4px"></div></div><div style="text-align:center;border:3px solid #000;border-radius:8px;padding:6px"><svg viewBox="0 0 100 100" width="70" height="70" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 20 L36 30 H64 L78 20 V54 C78 76 66 90 50 90 C34 90 22 76 22 54 Z"/><circle cx="38" cy="50" r="10"/><circle cx="62" cy="50" r="10"/><circle cx="38" cy="50" r="3"/><circle cx="62" cy="50" r="3"/><path d="M45 62 L50 70 L55 62 Z"/></svg><div style="border:2px solid #000;border-radius:4px;height:24px;margin-top:4px"></div></div><div style="text-align:center;border:3px solid #000;border-radius:8px;padding:6px"><svg viewBox="0 0 100 100" width="70" height="70" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M36 50 C26 30 28 8 38 8 C48 8 46 30 46 44"/><path d="M64 50 C74 30 72 8 62 8 C52 8 54 30 54 44"/><ellipse cx="50" cy="66" rx="24" ry="22"/><circle cx="41" cy="62" r="3"/><circle cx="59" cy="62" r="3"/><path d="M46 74 L50 78 L54 74"/></svg><div style="border:2px solid #000;border-radius:4px;height:24px;margin-top:4px"></div></div><div style="text-align:center;border:3px solid #000;border-radius:8px;padding:6px"><svg viewBox="0 0 100 100" width="70" height="70" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M62 12 L82 18 L64 22"/><path d="M62 12 C50 12 50 28 58 36 C66 46 50 52 46 60 C40 70 44 80 44 92"/><circle cx="60" cy="17" r="2"/><path d="M34 62 C40 54 56 54 62 62 C56 70 40 70 34 62 Z"/><path d="M44 92 L36 98 M44 92 L52 98"/></svg><div style="border:2px solid #000;border-radius:4px;height:24px;margin-top:4px"></div></div></div></div>
+<div class="lbl">Four brass tiles. Cut them out and hide them (rug, shelf, coat pocket, umbrella stand).</div><div class="grid4"><div class="cut" style="text-align:center;padding:10px"><svg viewBox="0 0 100 100" width="100" height="100" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14 L38 36 L62 36 L80 14 L84 52 C84 70 66 86 50 90 C34 86 16 70 16 52 Z"/><circle cx="38" cy="54" r="3"/><circle cx="62" cy="54" r="3"/><path d="M44 74 L50 80 L56 74"/></svg><div style="font:800 12pt Georgia,serif">FOX</div></div><div class="cut" style="text-align:center;padding:10px"><svg viewBox="0 0 100 100" width="100" height="100" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 20 L36 30 H64 L78 20 V54 C78 76 66 90 50 90 C34 90 22 76 22 54 Z"/><circle cx="38" cy="50" r="10"/><circle cx="62" cy="50" r="10"/><circle cx="38" cy="50" r="3"/><circle cx="62" cy="50" r="3"/><path d="M45 62 L50 70 L55 62 Z"/></svg><div style="font:800 12pt Georgia,serif">OWL</div></div><div class="cut" style="text-align:center;padding:10px"><svg viewBox="0 0 100 100" width="100" height="100" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M36 50 C26 30 28 8 38 8 C48 8 46 30 46 44"/><path d="M64 50 C74 30 72 8 62 8 C52 8 54 30 54 44"/><ellipse cx="50" cy="66" rx="24" ry="22"/><circle cx="41" cy="62" r="3"/><circle cx="59" cy="62" r="3"/><path d="M46 74 L50 78 L54 74"/></svg><div style="font:800 12pt Georgia,serif">HARE</div></div><div class="cut" style="text-align:center;padding:10px"><svg viewBox="0 0 100 100" width="100" height="100" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M62 12 L82 18 L64 22"/><path d="M62 12 C50 12 50 28 58 36 C66 46 50 52 46 60 C40 70 44 80 44 92"/><circle cx="60" cy="17" r="2"/><path d="M34 62 C40 54 56 54 62 62 C56 70 40 70 34 62 Z"/><path d="M44 92 L36 98 M44 92 L52 98"/></svg><div style="font:800 12pt Georgia,serif">HERON</div></div></div>
+<div class="grid2"><div class="cut" style="text-align:center"><div class="lbl">Mantel clock</div><svg viewBox="0 0 100 100" width="160" height="160" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="48" stroke-width="2.5"/><path d="M92.0 50.0 L97.0 50.0"/><path d="M86.4 71.0 L90.7 73.5"/><path d="M71.0 86.4 L73.5 90.7"/><path d="M50.0 92.0 L50.0 97.0"/><path d="M29.0 86.4 L26.5 90.7"/><path d="M13.6 71.0 L9.3 73.5"/><path d="M8.0 50.0 L3.0 50.0"/><path d="M13.6 29.0 L9.3 26.5"/><path d="M29.0 13.6 L26.5 9.3"/><path d="M50.0 8.0 L50.0 3.0"/><path d="M71.0 13.6 L73.5 9.3"/><path d="M86.4 29.0 L90.7 26.5"/><path d="M50 50 L64.3 69.3" stroke-width="3.5"/><path d="M50 50 L12.8 42.1" stroke-width="2.5"/><circle cx="50" cy="50" r="2.5"/></svg><div class="note">Stopped.</div></div><div class="cut" style="text-align:center"><div class="lbl">Attic clock</div><svg viewBox="0 0 100 100" width="160" height="160" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="48" stroke-width="2.5"/><path d="M92.0 50.0 L97.0 50.0"/><path d="M86.4 71.0 L90.7 73.5"/><path d="M71.0 86.4 L73.5 90.7"/><path d="M50.0 92.0 L50.0 97.0"/><path d="M29.0 86.4 L26.5 90.7"/><path d="M13.6 71.0 L9.3 73.5"/><path d="M8.0 50.0 L3.0 50.0"/><path d="M13.6 29.0 L9.3 26.5"/><path d="M29.0 13.6 L26.5 9.3"/><path d="M50.0 8.0 L50.0 3.0"/><path d="M71.0 13.6 L73.5 9.3"/><path d="M86.4 29.0 L90.7 26.5"/><path d="M50 50 L64.3 69.3" stroke-width="3.5"/><path d="M50 50 L12.8 42.1" stroke-width="2.5"/><circle cx="50" cy="50" r="2.5"/></svg><div class="note">Also stopped. Same minute.</div></div></div></div><div class="pp"><h1>The Skyglass Tower</h1><div class="note">Tower kit. The Sun Lock uses a real flashlight and a small mirror on the table. Print only if this listing is chosen. Cut along the dashes.</div>
+<div class="cardp"><div class="lbl">The Sun Lock hall, from above</div><svg viewBox="0 0 300 200" width="100%" height="240" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="288" height="188" rx="10" stroke-width="2"/>
+<circle cx="40" cy="30" r="14"/><path d="M40 8 V0 M62 30 H72 M18 30 H8 M56 14 L62 8 M24 14 L18 8" stroke-width="2"/><text x="60" y="50" font-size="11" font-family="Georgia" stroke="none" fill="#000">the beam</text>
+<rect x="90" y="110" width="40" height="8" transform="rotate(-30 110 114)"/><text x="82" y="140" font-size="10" font-family="Georgia" stroke="none" fill="#000">pane 1</text>
+<rect x="170" y="60" width="40" height="8" transform="rotate(30 190 64)"/><text x="165" y="90" font-size="10" font-family="Georgia" stroke="none" fill="#000">pane 2</text>
+<rect x="210" y="130" width="40" height="8" transform="rotate(-70 230 134)"/><text x="190" y="160" font-size="10" font-family="Georgia" stroke="none" fill="#000">pane 3</text>
+<path d="M258 168 C250 160 250 148 258 142 C266 148 266 160 258 168 Z" stroke-width="2.5"/><circle cx="258" cy="155" r="3"/><text x="150" y="186" font-size="10" font-family="Georgia" stroke="none" fill="#000">rose lock (in shadow)</text></svg><div class="note">Each pane has a crank. The beam bends the same way every time a pane catches it.</div></div>
+<div class="grid2"><div class="cut" style="text-align:center"><div class="lbl">Seed packet, front</div><div style="font:800 20pt Georgia,serif;margin:6px 0">GROVE SEED</div><div class="paper" style="font-size:11pt">Plant at dusk.<br>Stand back.<br><i>Do not count on tomorrow's view.</i></div></div>
+<div class="cut"><div class="lbl">Seed packet, back: a hand-drawn map</div><svg viewBox="0 0 300 190" width="100%" height="200" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 160 C60 120 70 150 110 110 C150 70 170 100 230 50" stroke-dasharray="6 6" stroke-width="2.5"/>
+<g stroke-width="2.5"><circle cx="40" cy="70" r="12"/><circle cx="66" cy="54" r="12"/><circle cx="92" cy="76" r="12"/><circle cx="60" cy="90" r="12"/><circle cx="248" cy="40" r="12"/><circle cx="270" cy="66" r="12"/><circle cx="244" cy="76" r="12"/></g>
+<path d="M120 100 L136 116 M136 100 L120 116" stroke-width="4"/><text x="84" y="150" font-size="11" font-family="Georgia" stroke="none" fill="#000">the grove grows back</text><text x="214" y="24" font-size="11" font-family="Georgia" stroke="none" fill="#000">the lane</text></svg></div></div></div><div class="pp"><h1>The Cloud-Moored Teahouse</h1><div class="note">Teahouse kit. Print only if this listing is chosen. Cut along the dashes.</div>
+<div class="cardp"><div class="lbl">The balance beam</div><svg viewBox="0 0 300 190" width="100%" height="210" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M150 180 V80 M110 180 H190" stroke-width="4"/><path d="M30 70 L270 70" stroke-width="5"/>
+<path d="M50 70 L36 118 H64 Z M250 70 L236 118 H264 Z" stroke-width="2.5"/><rect x="26" y="118" width="48" height="12" rx="3"/><rect x="226" y="118" width="48" height="12" rx="3"/>
+<rect x="232" y="94" width="36" height="24" rx="4" stroke-width="2.5"/><text x="250" y="112" text-anchor="middle" font-size="18" font-weight="700" font-family="Georgia" stroke="none" fill="#000">6</text>
+<text x="50" y="150" text-anchor="middle" font-size="11" font-family="Georgia" stroke="none" fill="#000">your crates here</text><text x="250" y="150" text-anchor="middle" font-size="11" font-family="Georgia" stroke="none" fill="#000">brass weight</text>
+<path d="M150 76 L150 56 M144 62 L150 54 L156 62" stroke-width="2.5"/></svg><div class="note">The pointer is level when both sides weigh the same.</div></div>
+<div class="lbl">Six crates. Cut out the tokens.</div><div class="grid3"><div class="cut" style="text-align:center;padding:8px"><div class="big" style="font:800 30pt Georgia,serif">1</div><div class="note">crate</div></div><div class="cut" style="text-align:center;padding:8px"><div class="big" style="font:800 30pt Georgia,serif">1</div><div class="note">crate</div></div><div class="cut" style="text-align:center;padding:8px"><div class="big" style="font:800 30pt Georgia,serif">2</div><div class="note">crate</div></div><div class="cut" style="text-align:center;padding:8px"><div class="big" style="font:800 30pt Georgia,serif">2</div><div class="note">crate</div></div><div class="cut" style="text-align:center;padding:8px"><div class="big" style="font:800 30pt Georgia,serif">3</div><div class="note">crate</div></div><div class="cut" style="text-align:center;padding:8px"><div class="big" style="font:800 30pt Georgia,serif">3</div><div class="note">crate</div></div></div>
+<div class="grid2"><div class="cut"><div class="lbl">Tide chart on the wall</div><svg viewBox="0 0 300 150" width="100%" height="140" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 100 C40 50 70 50 100 100 C130 150 160 150 190 100 C220 50 250 50 290 100" stroke-width="3"/><path d="M10 120 H290 M10 80 H290" stroke-width="1.2" stroke-dasharray="4 5"/><text x="12" y="20" font-size="12" font-family="Georgia" stroke="none" fill="#000">High and low, as marked by the harbor</text></svg></div>
+<div class="cut" style="text-align:center"><div class="lbl">Spiral shell on the windowsill</div><svg viewBox="0 0 100 100" width="130" height="130" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M50 50 C50 44 58 44 58 52 C58 64 40 66 38 50 C36 30 64 24 72 46 C80 70 50 86 30 70 C8 52 22 14 52 10"/></svg><div class="note">Hold it to your ear.</div></div></div></div><div class="pp"><h1>The Upside-Down House</h1><div class="note">House kit. Post the strip near the cranks. Print only if this listing is chosen. Cut along the dashes.</div>
+<div class="cardp" style="text-align:center"><div class="lbl">Three brass cranks at the end of the hall</div><div class="grid3" style="margin-top:6px"><div style="border:3px solid #000;border-radius:10px;padding:14px"><div style="font:800 26pt Georgia,serif">UP</div></div><div style="border:3px solid #000;border-radius:10px;padding:14px"><div style="font:800 26pt Georgia,serif">DOWN</div></div><div style="border:3px solid #000;border-radius:10px;padding:14px"><div style="font:800 26pt Georgia,serif">SIDE</div></div></div></div>
+<div class="cardp" style="text-align:center"><div class="lbl">On the wall, left to right</div><div style="display:flex;justify-content:space-around;margin-top:8px"><svg viewBox="0 0 100 100" width="70" height="70" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(180 50 50)"><ellipse cx="50" cy="62" rx="14" ry="22"/><circle cx="36" cy="30" r="4.5"/><circle cx="45" cy="24" r="4.5"/><circle cx="55" cy="24" r="4.5"/><circle cx="64" cy="30" r="4.5"/></g></svg><svg viewBox="0 0 100 100" width="70" height="70" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(270 50 50)"><ellipse cx="50" cy="62" rx="14" ry="22"/><circle cx="36" cy="30" r="4.5"/><circle cx="45" cy="24" r="4.5"/><circle cx="55" cy="24" r="4.5"/><circle cx="64" cy="30" r="4.5"/></g></svg><svg viewBox="0 0 100 100" width="70" height="70" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(0 50 50)"><ellipse cx="50" cy="62" rx="14" ry="22"/><circle cx="36" cy="30" r="4.5"/><circle cx="45" cy="24" r="4.5"/><circle cx="55" cy="24" r="4.5"/><circle cx="64" cy="30" r="4.5"/></g></svg></div></div>
+<div class="cut" style="text-align:center"><div class="lbl">Carved on the foundation stone</div><div style="transform:rotate(180deg);display:inline-block"><svg viewBox="0 0 100 100" width="160" height="160" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 80 L38 40 L50 58 L66 24 L86 80 Z"/><path d="M50 90 L60 100 L50 110 L40 100 Z"/><path d="M10 92 H90" stroke-width="2"/></svg></div></div></div></body></html>
