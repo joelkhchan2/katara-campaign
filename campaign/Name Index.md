@@ -35,6 +35,8 @@ Check here before reusing a name. **Played** means it happened at the table. Any
 | Noelle | Spelled "Noel" in Gabrielle's notes. Fought the party, not redeemed. In Christmas jail. |
 
 ## Places
+**Judy's parents** are not named yet. Katara names them at the table in Session 3 (record the names here). Ex-Christmas elves who run Wrapped and Read and research the Wonders for the party. See `npcs/Judy's Parents.md`.
+
 **Wrapped and Read** is Judy's family bookshop on Wobble Lane in Baldur's Gate, run by a family of ex-Christmas elves who wrap every book in ribbon.
 
 Baldur's Gate (Judy's bookshop on Wobble Lane, the Session 1 marketplace), the Stable (Feywild demiplane), the North Pole (Santa's office, the stables, the emergency bunker), Christmas jail, the Amberspire Mountains.

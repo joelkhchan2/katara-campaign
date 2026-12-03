@@ -13,7 +13,7 @@
 
 ## Hooks for the DM (situations, never scripted choices)
 - She grew up at the North Pole, so she may recognize things the others cannot. Offer this as a question ("Does this look right to you?"), not as a fact.
-- Her family's bookshop is a base the party can return to, and a place where news and rumors turn up.
+- Her family's bookshop is a base the party can return to, and a place where news and rumors turn up. From Session 3, her parents research the Six Wonders for the party (see `npcs/Judy's Parents.md`).
 - Starsilver: she may know where it appears. Let her say.
 - Fig, Pib and Bramble: she may know them or know of them.
 

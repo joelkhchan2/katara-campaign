@@ -2,6 +2,10 @@
 
 The sessions so far were built as one-offs. Only The Hawk and the Wonders carry forward, so this file tracks only those. Anything that does not move that plot stays out.
 
+## Judy's parents' research
+Set up in Session 3. In the bookshop huddle they offer to investigate the six Wonders while the party adventures, and no new clue is revealed in the scene. The closing crate is their first report, and they keep researching the Wonders the party does not chase. Katara names them at the table.
+- **Next:** record their names, and decide what they find on whichever lead the party did not pick. They research and write. They do not adventure.
+
 ## The Hawk's backstory
 Decided, GM only: see `The Breaking.md`. The six Wonders are pieces of one broken great Wonder. He lost his wife in the Breaking and wants to make it whole.
 - **Next:** plant clues (the ring of six marks, the moths) and let the table's guesses shape how it is revealed.

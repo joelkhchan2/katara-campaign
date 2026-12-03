@@ -16,20 +16,20 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 - Newspaper: *The Gate & Ledger* (the same paper that printed Session 2's "Midwinter Mayhem" hydra story), with a correction callback. Delivered by Squawk, a gossiping pigeon who gives the highlights as a recap for Levi. Reporter: Nosey Nora Notebook.
 - Names: the bookshop is **Wrapped and Read** on **Wobble Lane**. The glow-crabs are **Sir Pinchley and his Four Cousins** (5 crabs). The enchanted spoons are the **Teaspoon Brigade**. Listing names stay as they are.
 
+- Judy's parents: in the bookshop scene they pull the party into the back room for a recap and a discussion of the Wonders, then offer to investigate. No new clue is revealed there. Katara names them at the table, and Levi joins the huddle at the door-closing so the recap catches him up. The closing crate is their first research report. They keep researching the Wonders the party does not chase.
 - Creative fight options: each fight has a creative lever (Sir Pinchley's claw, the nail bucket and cellar hatch, the Sun Lock mirrors, the gravity crank as a weapon, the owls' dark room). Shove and Grapple are rules as written. A kid-facing Creative Moves card is in the Starter sheets and a DM card is in the companion.
 
 ## Shape
 | Time | Beat |
 |---|---|
 | 0:00 to 0:20 | Setup and the Gate & Ledger |
-| 0:20 to 0:40 | The overrun bookshop |
-| 0:40 to 1:00 | Bryan and the listings |
-| 1:00 to 1:15 | The catch |
-| 1:15 to 1:45 | Crawl, rooms 1 and 2 |
-| 1:45 to 2:00 | Break |
-| 2:00 to 2:30 | Finale and claiming the base |
-| 2:30 to 2:40 | Settling in |
-| 2:40 to 3:00 | The Wonder leads |
+| 0:20 to 0:40 | The overrun bookshop and the family huddle (crowd 5, huddle 10, the problem 5) |
+| 0:40 to 1:00 | Bryan and the listings, and the catch |
+| 1:00 to 1:35 | Crawl, rooms 1 and 2 |
+| 1:35 to 1:50 | Break |
+| 1:50 to 2:25 | Finale and claiming the base |
+| 2:25 to 2:35 | Settling in |
+| 2:35 to 3:00 | The Wonder leads (the parents' crate) |
 
 ## Lead clue per listing
 - Lantern House: the six marks and the moths (the Horn and the Hawk's trail).
