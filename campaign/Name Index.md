@@ -42,7 +42,7 @@ Check here before reusing a name. **Played** means it happened at the table. Any
 Baldur's Gate (Judy's bookshop on Wobble Lane, the Session 1 marketplace), the Stable (Feywild demiplane), the North Pole (Santa's office, the stables, the emergency bunker), Christmas jail, the Amberspire Mountains.
 
 ## Bases (Session 3, one will be chosen)
-The Lantern House, Thimble Cottage, the Skyglass Tower, the Cloud-Moored Teahouse and the Upside-Down House. Wobble Lane is where Judy's family bookshop stands. See `locations/`.
+The Lantern House, Thimble Cottage, Old Gnarl Treehouse, the Cloud-Moored Teahouse and the Stranded Galleon. Wobble Lane is where Judy's family bookshop stands. See `locations/`.
 
 ## Items
 The Horn, the Star, the Vial, Starsilver. See `Six Wonders.md`.

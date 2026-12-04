@@ -1,0 +1,162 @@
+SESSION 3 IMAGE PROMPTS (for ChatGPT image generation)
+Copy one prompt at a time. Start every prompt with the STYLE LINE below so the whole set matches.
+
+STYLE LINE (paste before each prompt):
+Warm storybook illustration, painted in watercolor and ink with soft light, friendly fantasy, family-friendly, rich detail, no text, no lettering, no words anywhere in the image.
+
+TIPS
+- Ask for one image per message. If it adds words or letters, reply: "Same image, but remove all text and lettering."
+- Aspect ratios: card photos wide (2:1 panorama). Hidden Objects scenes landscape (3:2). Portraits square (1:1).
+- For Hidden Objects, generate the scene, then check the item list against what actually appears. If an item is missing, reply: "Add a small [item] hidden in [place], keep everything else the same." If one appears twice, edit or change your list. Print only what you checked.
+- Word Lock and sign art: leave the letters blank. Add the letters yourself when you lay out the print.
+- Avoid asking for any famous character or brand. Describe the look instead.
+
+======================================================================
+A. LISTING EXTERIORS (the photo on each card; wide 2:1)
+======================================================================
+
+A1. THE LANTERN HOUSE
+A tall white lighthouse on a rocky sea cliff at sunrise, a warm gold lamp glowing at the top, gulls circling, a rough stone stair of forty steps climbing the rock to a rusted iron gate. Roses climb the gatehouse. A small cart with a calm horse waits at the foot of the stair. Wide panoramic framing.
+
+A2. THE CLOUD-MOORED TEAHOUSE
+A huge white porcelain teapot with blue flowers, large enough to live in, floating above a busy harbor. A thick soft cloud pours steadily from its spout and wraps around the walls and keeps it in the air. Silver ropes tie it to a pier below. A rope ladder hangs from the cloud. Small round windows glow warm. Wide panoramic framing.
+
+A3. OLD GNARL TREEHOUSE
+A huge ancient oak at the end of a cobbled lane, a spiral wooden stair wrapped around the trunk, five wooden platforms with round windows in the branches joined by rope bridges, a glass-roofed room at the very crown, warm lantern light, bees drifting around the leaves. Wide panoramic framing.
+
+A4. THIMBLE COTTAGE
+A tiny storybook cottage the size of a garden shed, squeezed between a cobbler's shop and a chandler's shop on a narrow lane. A round window with a flower box, a low door, a brass bell-pull shaped like a key. Wide panoramic framing so the shops on either side show how small it is.
+
+A5. THE STRANDED GALLEON
+A weathered three-masted wooden galleon with patched sails sitting tilted on a grassy cliff top, anchor chains driven into the rock to hold it, a gangplank running out over the cliff edge, a carved figurehead, the sea shining behind it, green parrots in the rigging. Wide panoramic framing.
+
+======================================================================
+B. LISTING INTERIOR SHOTS (optional second image per listing; 3:2)
+======================================================================
+
+B1. Lantern House, Keeper's Hall: a round kitchen with a black stove, a copper kettle that is always almost boiling, a long table with a hundred years of carved initials, a tin of biscuits, a curved window at dusk.
+
+B2. Teahouse, Kettle Kitchen: the inside of a giant teapot, curved white walls with blue flower patterns, a kettle on a stove, shelves of tea tins, round windows with clouds outside.
+
+B3. Treehouse, Great Room: a round wooden room inside a tree branch with a stone hearth, soft chairs, leaves outside every window, ropes and lanterns, a hanging plant.
+
+B4. Thimble Cottage, Great Room: a large round room inside a tiny cottage, a stone hearth, three armchairs that curve like hugs, a rug woven like a city map, a ladder leading to a book loft.
+
+B5. Galleon, Great Cabin: a ship's stern cabin with a curved wall of windows over the sea, a long wooden table set for ten, charts on the walls, brass lamps, warm light.
+
+======================================================================
+C. HIDDEN OBJECTS SCENES (landscape 3:2, busy, cheerful, no text)
+======================================================================
+
+C1. THIMBLE COTTAGE: HALL OF COATS (items to find: 4)
+A crowded hallway inside a cozy cottage: a rug, coat hooks with many coats, a shelf of sewing spools, a tall umbrella stand, a hall table with a pile of unopened letters, a wall calendar, a pair of good sewing scissors on a hook by the door, boots, hats, baskets. A carved wooden inner door at the far end with four carved animals on it (a fox, an owl, a hare and a heron), each with an empty brass slot underneath. Hidden in the clutter: four small brass tiles, each stamped with one of those animals. Place the fox tile half under the rug edge, the owl tile on the shelf among the spools, the hare tile poking out of a coat pocket, the heron tile in the umbrella stand.
+ ITEM LIST: fox tile, owl tile, hare tile, heron tile.
+ BONUS (not on the list): a thimble, a gold button, a silver spool.
+
+C2. TEAHOUSE: THE LOUNGE (items to find: 6)
+A cozy round lounge inside a giant teapot, low tables, many cushions, mismatched teacups, teaspoons, a sugar bowl, a tea tin shelf, a small chair, round windows with clouds. Hidden in the clutter are six small brass steam-valve parts: a valve wheel, a round pressure gauge, a cork stopper, a flat washer ring, a whistle cap, and a steam knob. Hide the wheel under a cushion, the gauge in a teacup, the stopper in the sugar bowl, the washer ring hanging on a hook with spoons, the whistle cap behind a chair, and the knob on the windowsill.
+ ITEM LIST: valve wheel, pressure gauge, cork stopper, washer ring, whistle cap, steam knob.
+
+C3. BRYAN'S WAGON (items to find: 3)
+The open back of a small horse cart full of tagged crates, tied bundles, candlesticks, spoons, small trinkets, rolled rugs, a lantern. Hidden in the clutter are three things: a big hat with a pair of thin feathery moth antennae folded into the lining, a shiny coin stamped with a tiny moth, and a small leather notebook (a receipt book). Make the hat stand out only a little, half under a rug.
+ ITEM LIST: hat with antennae, moth coin, receipt book.
+
+======================================================================
+D. WORD LOCK PUZZLES (3:2; letters stay blank)
+======================================================================
+
+D1. THE GATE LOCK (Lantern House)
+A rusted iron cliff gate with a brass padlock made of five rotating letter wheels in a row, salt-worn, blank symbols, a small hanging wooden sign swinging next to it. Seaside, gulls.
+
+D2. THE TRUNK DOOR (Old Gnarl)
+A round wooden door set in a giant tree trunk, carved with leaves, with five turning wooden rings in a row in the center, each ring blank, soft green light.
+
+D3. THE CABIN LOCK (Galleon)
+A ship's cabin door of dark wood with five square stone slots across it, each holding a carved dwarven-style rune stone, brass trim, lamplight.
+
+D4. THE KEEPER'S SIGN (Lantern House; the back of the sign, close-up)
+The back of an old weathered hanging sign, wood grain, small scratched lines on it, dim light. (Add the riddle as text in your layout.)
+
+======================================================================
+E. CHARACTERS (square 1:1, head and shoulders, warm background)
+======================================================================
+
+E1. SQUAWK THE PIGEON
+A very fat, grey, self-important city pigeon wearing a small leather satchel, fluffing up his chest feathers, one eye wide, standing on a shop counter with a rolled newspaper in his beak.
+
+E2. POCKET
+A small, quick, ten-year-old street kid in patched clothes with too many pockets, big worried eyes, a book clutched tightly to his chest, ready to run.
+
+E3. BRYAN LISTINGTON
+A cheerful, overly polite real estate agent in a bright waistcoat, carrying five slips of paper, wearing a hat that is far too big. A little grey moth dust on the hat brim. Do not show antennae; they are hidden. A big salesman's smile that does not quite reach the eyes.
+
+E4. NOSEY NORA NOTEBOOK
+A brisk newspaper reporter with ink-stained fingers, a very small pencil, a huge notebook, wide curious eyes, a press card pinned to her coat.
+
+E5. SIR PINCHLEY
+A giant, dog-sized crab with one chipped claw, a great deal of dignity, faintly glowing blue shell, sitting on a stone dock in a sea cave.
+
+E6. SORREL THE DRYAD
+A woman with bark-brown skin and leaf-green hair, a watering can in one hand, an apron with pockets full of seed packets, amused and a little bossy, standing in a treehouse garden with two small shrub creatures holding rakes.
+
+E7. THE PSEUDODRAGON
+A cat-sized blue dragon sitting on a pile of sugar cubes and silver teaspoons, wings half open, looking suspicious and a little lonely.
+
+E8. OLD BILGE
+A giant orange-brown octopus peering out of a tide pool in the hull of an old ship, one large calm eye, tentacles curling over an old anvil, gentle and curious.
+
+E9. THE PARROTS
+Two bright parrots in a ship's rigging, mouths open mid-squawk, one with a tiny sailor's cap, sunset light.
+
+E10. THE TEASPOON BRIGADE
+Three silver spoons hovering over a laid tea table, each a little different (a teaspoon, a dessert spoon, a ladle), tilted like they are listening, steam rising from a teapot.
+
+E11. THE BLINK DOGS
+Three blue-grey dogs with long ears, one disappearing in a puff of sparkles and another appearing on a bookshelf, playful faces, in a cushion-filled room.
+
+E12. THE GIANT EAGLE
+A huge eagle guarding a nest by a window in a lighthouse lamp room, its wings half spread, a warm golden lamp behind her, ravens in the rafters.
+
+E13. THE RUST MONSTER
+A friendly-looking armadillo-sized creature with a rust-colored shell, big feelers waving, sniffing a bucket of horseshoes in a smithy.
+
+======================================================================
+F. PROPS AND HANDOUT ART
+======================================================================
+
+F1. THE GATE & LEDGER ENGRAVING (the Wobble Lane queue; black and white ink engraving style, 3:2)
+An old-newspaper engraving of a very long queue of people winding down a narrow lane to a small bookshop with a ribbon-wrapped window. In the queue: a man selling glitter from a tray, a reporter with a tiny pencil, a child holding up a ribbon, a pigeon on a roof. Fine crosshatch line work, no color.
+
+F2. THE SIX MARKS (Lantern House; top-down, 1:1)
+A circle of fine dust on an old stone floor with six small hand-drawn marks arranged in a ring around an empty middle: a spiral, a diamond, a triangle, a wavy line, a plus sign, and a circle with a dot. Soft lamp light from above.
+
+F3. THE KEEPER'S LOG (Lantern House; 3:2)
+An old leather logbook lying open on a wooden desk, yellowed pages, several pages torn out leaving ragged edges, a brass pen, lamplight. Do not draw readable words.
+
+F4. THE SEED PACKET (Old Gnarl; 1:1)
+A small, well-worn paper seed packet with a hand-drawn map of a leafy grove on it, tucked in an apron pocket, a pressed leaf beside it.
+
+F5. THE LISTENING SHELL (Teahouse; 1:1)
+A pearly spiral seashell on a windowsill, a faint ripple of light around it, sea-blue evening light through the window.
+
+F6. THE ANVIL MARK (Galleon; close-up, 1:1)
+A close-up of an old iron anvil in a ship's hold, a small carved dwarven maker's mark on its side shaped like a mountain with a hammer, a lantern glowing behind.
+
+F7. BRYAN'S SLIP (the five index cards; one image per listing)
+Use the exterior image from section A, cropped into a small square, to put on each slip.
+
+======================================================================
+G. READ-ALOUD SCENES FOR THE OPENING MONOLOGUE (optional; show on a tablet)
+======================================================================
+
+G1. THE WORLD OF FAERUN (3:2): An enormous storybook fantasy continent seen from above, forests, mountains whose peaks touch clouds, a long winding road, tiny ships on a coast.
+
+G2. THE SLEEPING DRAGON (3:2): A huge old dragon curled up asleep under a mountain, glittering hoard under its chin, a tiny lantern-carrying traveler walking past on a path in the foreground.
+
+G3. THE FEYWILD EDGE (3:2): The edge of a forest where the colors turn too bright, giant glowing flowers, floating lights, a path leading in.
+
+G4. BALDUR'S GATE (3:2): A busy harbor city on a river near the sea, a great old wall by the water, ships from many lands, crooked rooftops, a market full of color.
+
+G5. WRAPPED AND READ (3:2): A small shop on a lane, a ribbon-wrapped window, books wrapped in ribbon on every shelf, a long cheerful line of people outside.
+
+G6. POCKET THE BOOK THIEF (3:2): A crowded bookshop in motion, a small kid darting between legs with a book, a glitter tray flying, ribbon streaming, a tall shelf behind.

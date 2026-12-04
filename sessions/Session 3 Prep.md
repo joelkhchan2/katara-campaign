@@ -7,7 +7,7 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 - 3 hours with a 15-minute break. 2014 rules. Level 3. Death saves are "unconscious saves" for Levi's first sessions.
 - Base reason: fame and chaos. The bookshop is overrun, Dormir needs a forge, and Levi walks in looking for a place.
 - Bryan Listington (renamed from an earlier pun, based loosely on a real agent Joel knows), a real estate agent, shows five listings. They pick one, the owner will give it away if the creatures go, and the crawl is the price.
-- All five listings are built: Lantern House, Thimble Cottage, Skyglass Tower, Cloud-Moored Teahouse, Upside-Down House.
+- All five listings are built: Lantern House, Thimble Cottage, Old Gnarl Treehouse, Cloud-Moored Teahouse, Stranded Galleon.
 - Clue D: the unstable creatures recover when the Hawk leaves (planted in the Gate & Ledger and in the Lantern House finale).
 - The Wonders hint: the Gate & Ledger lists the six as rumor and says a scholar thinks they "may once have been one powerful artifact." The Breaking stays GM only.
 - Closing beat: six lead cards. The table chooses what to chase next.
@@ -34,9 +34,9 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 ## Lead clue per listing
 - Lantern House: the six marks and the moths (the Horn and the Hawk's trail).
 - Thimble Cottage: a stopped clock (the Vial).
-- Skyglass Tower: a seed packet and a map (the Seed).
+- Old Gnarl Treehouse: a seed packet and a map (the Seed).
 - Cloud-Moored Teahouse: a listening shell with deep-sea song (the Song).
-- Upside-Down House: an Amberspire maker's mark (the Hammer).
+- Stranded Galleon: an Amberspire maker's mark (the Hammer).
 
 ## Review notes (session-review pass run)
 **Fixed in the pass:** eight read-aloud blocks trimmed to four sentences or fewer; Levi's entrance no longer scripts his character's words; "you suspect" removed from the sea cave read-aloud; the Skyglass Tower and Lantern House finale difficulty labels corrected to match the 2014 thresholds; the timeline re-budgeted (rooms 1 and 2 now 35 minutes) with time-savers; the Horn lead card no longer leaks the Lantern House clue; Artificer prepared spells completed; spotlight cues added for each of Levi's classes.
@@ -60,6 +60,14 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 ## Wonder Map ring (decided with Joel)
 - The map shows where each Wonder is or was. The five listings are all in Baldur's Gate and are not plotted (a small marker shows Baldur's Gate).
 - Six dots: the five listing dots plus the Star at the northernmost edge (North Pole), pre-inked on every copy. The dots sit in a ring around one point, the Hawk's home. Each dot has a partner opposite it, and the three partner lines cross at that point.
-- Partners: Star and Skyglass Tower (Seed), Thimble Cottage (Vial) and Upside-Down House (Hammer), Lantern House (Horn) and Cloud-Moored Teahouse (Song). A line needs both dots, so only Skyglass Tower gives a line right away.
+- Partners: Star and Old Gnarl Treehouse (Seed), Thimble Cottage (Vial) and the Stranded Galleon (Hammer), Lantern House (Horn) and Cloud-Moored Teahouse (Song). A line needs both dots, so only Skyglass Tower gives a line right away.
 - The Hawk's home is unmarked ordinary land on the map. GM only: it sits where the first Wonder broke. The Lantern House ring of six marks is the same ring with the middle empty.
 - Dot places are placeholders and stay open. Generator: `props/generators/make_wonder_map.py`.
+
+## Reworked listings (decided with Joel)
+- **The five:** Lantern House, Cloud-Moored Teahouse (a giant porcelain teapot, its spout puffs the cloud that keeps it afloat), Old Gnarl Treehouse, Thimble Cottage (a shed outside, a full manor inside) and the Stranded Galleon on the cliffs. The Skyglass Tower and the Upside-Down House are retired.
+- **Permanent base:** whichever they clear is fully furnished and outfitted: four bedrooms, kitchen, dining, parlor, library, baths, a lit forge, storage, outdoor space. No upgrade menu. The d4 bless after a long rest stays. Bastion (2024 rules) starts at level 5, with two Special Facilities; each crawl lists houses that suit it (verify against the DMG).
+- **Crawl shapes:** Lantern House is a tide race, Thimble Cottage a cozy mystery with Who's Fibbing, Old Gnarl an ally crawl with Sorrel, the Teahouse a chain of games, the Galleon a ship that talks back.
+- **Opening:** a longer monologue on Faerun and Baldur's Gate, then the shop and Levi's entrance (he looks for a book matching a topic of his choosing), then a book thief named Pocket. Where Pocket goes depends on what happens.
+- **Open:** Levi's hook (family house, the moth man, a job), Starsilver warms where wonder is, the parents' contributions, and the wagon horse's name.
+- **Build:** `props/generators/make_crawl_guide.py` (Crawl-Guide.pdf), `make_listing_cards.py` (Listing-Cards.pdf), `props/session-3/Image-Prompts.txt`.

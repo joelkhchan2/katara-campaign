@@ -17,10 +17,10 @@ LISTINGS = [
                 ('Bath two', 'A washroom on the cellar level, with a good strong drain.'),
                 ('Reading Room', 'Curved shelves, a window seat and a ladder that slides all the way around.'),
                 ('Chart Room', 'A round table of coastline charts that redraw themselves with the tide.'),
-                ('Oil Cellar', 'Stone vault with a tall flue. Ready for a forge.'),
+                ('Oil Cellar and forge', 'Stone vault with a tall flue and a forge already fitted and lit.'),
                 ('Sea Cave and dock', 'A tidal cave with a stone dock and a patched boat.'),
                 ('Lamp Room', 'The great lens, a gallery and a view of the whole harbor.')],
-         feats=['Heated by the lamp, so no drafts', 'Private dock', 'Four bedrooms, two baths', 'Storage in every barrel'],
+         feats=['Heated by the lamp, so no drafts', 'Private dock', 'Barrels for storage', 'Four bedrooms, two baths'],
          fine='Some wildlife on the premises. Please do not feed the crabs.',
          photo='Exterior: a tall white lighthouse on a cliff at sunrise, a gold lamp in the top, gulls overhead, a stone stair climbing the rock.'),
     dict(no='LP-002', name='The Cloud-Moored Teahouse', tag='Float above it all. Literally.',
@@ -34,8 +34,8 @@ LISTINGS = [
                 ('Four bedrooms', 'Hammocks that rock with the wind, and round windows that open on the sky.'),
                 ('Bath', 'A copper basin and a cloud steam room.'),
                 ('Cloud Garden', 'A balcony of cloud where herbs grow in the mist.'),
-                ('Spout Deck', 'Where the cloud pours out. Good for watching ships.'),
-                ('Lid Loft', 'A small round reading room under the lid, with a telescope.')],
+                ('Spout Forge', 'A small forge on the Spout Deck. The smoke goes straight up into the cloud.'),
+                ('Lid Loft', 'A small round reading room under the lid, with shelves and a telescope.')],
          feats=['Floats', 'Heated by steam', 'No neighbors', 'Four bedrooms, one bath and a steam room'],
          fine='Wind, small playful wildlife and one long-term resident (small, shy). Hold the rope.',
          photo='Exterior: a huge white porcelain teapot with blue flowers floating above a harbor, soft cloud pouring from its spout and wrapping the walls, silver ropes down to a pier, a rope ladder.'),
@@ -49,9 +49,9 @@ LISTINGS = [
                 ('Great Room', 'A wide room on the main branch with a view over the city wall.'),
                 ('Four bedrooms', 'Round pods on four platforms, with beds that grow out of the roots.'),
                 ('Bath', 'A copper tub in a knothole, plus a rain-barrel shower on the deck.'),
-                ('Greenhouse Crown', 'A glass-roofed room at the very top, full of green things.'),
+                ('Crown Library', 'A glass-roofed room at the very top, full of green things, with shelves built into the branches.'),
                 ('Honey Room', 'Amber walls and a tap that pours honey.'),
-                ('Open Workshop', 'A platform with open sides, so the smoke goes out. Ready for a forge.')],
+                ('Workshop and forge', 'A platform with open sides, a forge fitted and lit, and a chimney made from a hollow branch.')],
          feats=['Rope bridges between rooms', 'Fresh air all year', 'Honey on tap', 'Four bedrooms, one bath and an outdoor shower'],
          fine='A tenant (green, helpful) comes with the property. Some stinging insects. She has views.',
          photo='Exterior: a huge old oak with a spiral stair around its trunk, five wooden platforms with round windows linked by rope bridges, a glass crown at the top, warm lantern light.'),
@@ -60,9 +60,9 @@ LISTINGS = [
          price='Owner motivated. Terms friendly.',
          blurb='Smaller than it looks from the street, and much bigger than it looks from the street once you are in. Duck at the door. Round window with a flower box. The door sticks, so give it a nudge.',
          rooms=[('Hall of Coats', 'Hooks that lengthen to meet your hand, and floor tiles that glow softly under every step.'),
-                ('Long Kitchen', 'A kettle that is always the right temperature and a pantry restocked each morning.'),
-                ('Dining Table', 'Seats ten. Always set for tea.'),
+                ('Long Kitchen', 'A kettle that is always the right temperature and a pantry restocked each morning. The table seats ten.'),
                 ('Great Room', 'A round room with a hearth, three armchairs that fit the sitter and a rug woven as a map of Baldur\'s Gate.'),
+                ('Reading Loft', 'Ladders and rolling steps among tall shelves. A few books are blank, waiting for a pen.'),
                 ('Four bedrooms', 'Blank nameplates. The room furnishes itself to whatever the sleeper describes.'),
                 ('Bath one', 'A clawfoot tub by a round window.'),
                 ('Bath two', 'A small, bright powder room.'),
@@ -71,22 +71,22 @@ LISTINGS = [
          feats=['Doors adjust to your height', 'Pantry restocked daily', 'Back garden with a forge', 'Four bedrooms, two baths'],
          fine='Duck at the door. The kitchen staff is small, silver and chatty.',
          photo='Exterior: a tiny storybook cottage the size of a garden shed, wedged between two shops, round window with a flower box, a brass bell-pull shaped like a key.'),
-    dict(no='LP-005', name='The Upside-Down House', tag='A unique perspective.',
-         addr='14 Topsy Terrace', kind='House built upside down', beds=4, baths=2, size='Three floors, depending which way you count',
+    dict(no='LP-005', name='The Stranded Galleon', tag='Your own ship. Never seasick.',
+         addr='Capstan Point, at the end of the Cliff Road', kind='Galleon on the cliffs', beds=4, baths=2, size='Three masts and three decks',
          price='Owner motivated. Terms friendly.',
-         blurb='From the street it is an ordinary house with the chimney on the wrong end. Walk through the door in the roof and drop onto the ceiling, which is now the floor. Good for guests who like a story.',
-         rooms=[('Roof Door', 'The way in. Drop onto the ceiling-floor, or walk the walls.'),
-                ('Gravity Hall', 'A long hall where the house is always ready to turn a little.'),
-                ('Library', 'Shelves on the ceiling, a reading chair on the floor. The books stay put.'),
-                ('Kitchen', 'The stove is upside down. The soup stays in the pot, somehow.'),
-                ('Dining Table', 'Bolted to what is now the ceiling. Seats eight.'),
-                ('Four bedrooms', 'Beds bolted to what is now the ceiling. Sleep is possible.'),
-                ('Bath one', 'A tub with a lid. Keep the lid on.'),
-                ('Bath two', 'A sink and a mirror, hung the right way up.'),
-                ('Chimney Forge', 'The chimney points down, so a forge there draws perfectly.')],
-         feats=['A hanging garden under the eaves', 'No stairs to the roof', 'Chimney forge', 'Four bedrooms, two baths'],
-         fine='Some adjustment of your sense of direction may be required. Ceiling-dwelling beetles remain in residence.',
-         photo='Exterior: an ordinary two-story house built upside down, a front door high up in the roof, the chimney pointing at the ground, a hanging garden under the eaves, a sign that says THIS WAY UP.'),
+         blurb='The Stubborn Gull sailed up on a storm tide and refused to go back down. Three masts, a gangplank over the cliff edge and the best sea view in Baldur\'s Gate. A real gem for anyone who likes a ship and likes the ground.',
+         rooms=[('Main Deck', 'A wide open deck with a hanging herb garden, a ship\'s bell and sea air.'),
+                ('Great Cabin', 'A stern room with curved windows and a long table that seats ten.'),
+                ('Galley', 'A big ship\'s stove, copper pots and a biscuit barrel that never seems to empty.'),
+                ('Four cabins', 'Cozy bunks with round portholes. Each one fits the sleeper.'),
+                ('Bath one', 'A copper tub in the captain\'s old bathroom, with water from the rain tanks.'),
+                ('Bath two', 'A washroom, known to sailors as the heads.'),
+                ('Crow\'s Nest and Chart Room', 'A lookout with a telescope, and a chart table of the whole coast.'),
+                ('Shipwright\'s Forge', 'In the hold, a keel forge with a dwarf-made anvil, fitted and lit.'),
+                ('Hold', 'Barrels, crates and shelves for all the storage you could want.')],
+         feats=['Three masts', 'Sea view in every direction', 'Dwarf-made anvil', 'Four cabins, two baths'],
+         fine='Parrots on the premises. They repeat everything. The lower hold may be damp.',
+         photo='Exterior: a three-masted wooden galleon with patched sails tilted on a grassy cliff top, anchors chained into the rock, a gangplank over the cliff edge, a figurehead, the sea behind it.'),
 ]
 
 CSS = '''@page{size:Letter;margin:0}*{box-sizing:border-box}html,body{margin:0;background:#fff;color:#1b1a17}
@@ -96,7 +96,7 @@ body{font:10pt/1.4 Georgia,"Times New Roman",serif}
 .band{background:#14365c;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-radius:4px}
 .band b{font:800 13pt system-ui,Arial,sans-serif;letter-spacing:.06em}.band i{font:italic 10pt Georgia,serif;color:#cfe0f4}
 .band .no{font:700 9pt system-ui,Arial,sans-serif;letter-spacing:.08em;color:#cfe0f4}
-.photo{margin-top:10px;height:3.9in;border:2px dashed #8aa0b8;border-radius:4px;background:repeating-linear-gradient(45deg,#f3f6fa,#f3f6fa 12px,#eaf0f6 12px,#eaf0f6 24px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px 40px;color:#5c6f85}
+.photo{margin-top:10px;height:3.6in;border:2px dashed #8aa0b8;border-radius:4px;background:repeating-linear-gradient(45deg,#f3f6fa,#f3f6fa 12px,#eaf0f6 12px,#eaf0f6 24px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px 40px;color:#5c6f85}
 .photo b{font:700 10pt system-ui,Arial,sans-serif;letter-spacing:.1em}.photo span{font:italic 8.6pt Georgia,serif;margin-top:6px;max-width:5.4in}
 h1{font:800 24pt Georgia,serif;margin:12px 0 0;line-height:1.05}
 .tag{font:italic 12pt Georgia,serif;color:#444;margin:2px 0 0}
@@ -110,6 +110,7 @@ h2{font:800 8.4pt system-ui,Arial,sans-serif;letter-spacing:.14em;text-transform
 .rooms{columns:2;column-gap:22px;font-size:9.8pt;line-height:1.35}
 .rooms p{margin:0 0 5px;break-inside:avoid}.rooms b{font-family:system-ui,Arial,sans-serif;font-size:9.2pt}
 .feats{display:flex;flex-wrap:wrap;gap:4px 14px;font:600 9.6pt system-ui,Arial,sans-serif;margin:0}.feats span:before{content:"\\2713 ";color:#14365c}
+.outfit{margin:10px 0 0;border:1.5px solid #14365c;border-radius:4px;background:#eef3f9;padding:6px 10px;font:700 10pt system-ui,Arial,sans-serif;color:#14365c;text-align:center}
 .foot{position:absolute;left:.45in;right:.45in;bottom:.35in;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;border-top:2px solid #14365c;padding-top:7px}
 .foot .agent{font:600 9pt system-ui,Arial,sans-serif}.foot .agent b{font:800 11pt Georgia,serif;display:block}
 .foot .price{font:800 10pt system-ui,Arial,sans-serif;color:#14365c}
@@ -125,7 +126,7 @@ def page(i, L):
             '<h1>%s</h1><p class="tag">%s</p><p class="addr">%s</p>'
             '<div class="stats"><div><b>%d</b><span>Bedrooms</span></div><div><b>%d</b><span>Bathrooms</span></div>'
             '<div class="w"><b>%s</b><span>Size</span></div><div class="w"><b>%s</b><span>Type</span></div></div>'
-            '<p class="blurb">%s</p><h2>Room by room</h2><div class="rooms">%s</div><h2>Highlights</h2><p class="feats">%s</p>'
+            '<p class="blurb">%s</p><h2>Room by room</h2><div class="rooms">%s</div><h2>Highlights</h2><p class="feats">%s</p><div class="outfit">Fully furnished and outfitted: beds made, pantry stocked, forge lit. Move in today.</div>'
             '<div class="foot"><div class="agent"><b>Bryan Listington</b>Listington Properties<span class="stamp">PRIME LISTING</span></div>'
             '<div class="price">%s</div><div class="fine">%s</div></div></div>'
             % (L['no'], E(L['photo']), E(L['name']), E(L['tag']), E(L['addr']), L['beds'], L['baths'], E(L['size']), E(L['kind']),

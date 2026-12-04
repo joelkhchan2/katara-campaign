@@ -138,7 +138,7 @@ def dm_pages():
 <tr><td>1:00 to 1:35</td><td><b>Rooms 1 and 2.</b> A puzzle or hazard (15 to 20 min), then a short fight or social scene (about 20).</td></tr>
 <tr><td>1:35 to 1:50</td><td><b>Break.</b> Then a short rest: "take an hour."</td></tr>
 <tr><td>1:50 to 2:25</td><td><b>Finale.</b> Talk, trick and fight routes. Claim the base.</td></tr>
-<tr><td>2:25 to 2:35</td><td><b>Settling in.</b> Three upgrades from about 300 gp. One beat per PC (ask, never answer). d4 bless at base.</td></tr>
+<tr><td>2:25 to 2:35</td><td><b>Settling in.</b> The base is fully outfitted. One beat per PC: claim a bedroom, ask what is on the wall (ask, never answer). d4 bless at base.</td></tr>
 <tr><td>2:35 to 3:00</td><td><b>Closing.</b> The parents' crate. Six lead cards. The table picks Session 4.</td></tr></table>
 <div class="note">If long: cut the crowd beat first, then shorten the huddle to the offer alone, then room 2 to a skirmish, then settling-in to one line each.</div>
 <h2>House rules</h2>
@@ -159,11 +159,11 @@ def dm_pages():
 <h2>Do not reveal</h2><div>The Breaking, Linden Lunaris, Elowen, or what the Vial means. Do not say who The Hawk was.</div></div>'''
     p2 = '''<div class="pp dm"><h1>Five listings at a glance</h1>
 <table class="dm"><tr><th style="width:11%">Listing</th><th style="width:21%">Room 1</th><th style="width:17%">Room 2</th><th style="width:22%">Finale</th><th style="width:15%">Levers</th><th>Lead</th></tr>
-<tr><td><b>Lantern House</b></td><td>Mossy Stair. Dex save DC 10. Running: disadvantage. Chalk, rope or Light: advantage. Hint: the dry steps are another color.</td><td>5 glow-crabs (Sir Pinchley and four cousins). Easy. Light on a coin lures them. Stealth DC 10.</td><td>2 raven swarms and a giant eagle (mother, eggs). Medium. Mirrors flood the room with light: birds drowsy (Investigation DC 10 to spot the brass sun). Eagle Persuasion DC 13 with an offer.</td><td>Fix Pinchley's claw (Mending, Cure Wounds or Medicine DC 10). Shove a crab off the dock.</td><td>Six marks in a ring, and the moths. Horn and Hawk. Keeper's log: "they came back."</td></tr>
-<tr><td><b>Thimble Cottage</b></td><td>Door of Animals. 4 tiles (fox, owl, hare, heron): rug, shelf, coat pocket, umbrella stand. Investigation DC 10.</td><td>Teaspoon Brigade, 3 flying spoons. Tea: Persuasion or Performance DC 10.</td><td>Rust monster. Nails in the cellar (Investigation DC 10). Animal Handling DC 13 calms it. Hatch: Athletics DC 13. Antennae only hit buckets and spoons unless a player risks gear.</td><td>Ready "when it reaches for the nails, drop the hatch": advantage. Horseshoe decoy.</td><td>Mantel clock stopped at the same minute as the attic clock. Vial.</td></tr>
-<tr><td><b>Skyglass Tower</b></td><td>Sun Lock. Aim the beam at the rose lock with 3 panes. Each bends it by a fixed angle (Investigation DC 10). A real flashlight and mirror work.</td><td>Dryad (friend). Persuasion DC 13 or Nature DC 10. Goodberries x2 each if they help.</td><td>2 giant wasps, 1 shrieker. Easy to Medium. Smoke the nest. Honey dish (Nature DC 10). Blanket on the shrieker (Stealth or Sleight DC 10).</td><td>Turn the mirrors onto the nest. Dryad: plants grab wasps (Nature DC 10).</td><td>Seed packet with a hand-drawn grove map. Seed.</td></tr>
-<tr><td><b>Teahouse</b></td><td>Tilting Floor. Crates 1, 1, 2, 2, 3, 3. Right side holds a weight of 6. Any mix that adds to 6 works. Athletics DC 10 to shift a crate.</td><td>3 blink dogs: a game of tag. Animal Handling DC 10 to join. Teaches initiative.</td><td>Pseudodragon on the sugar hoard. Insight DC 10: lonely. Persuasion DC 13 with a gift.</td><td>Offer a new teaspoon or sugar cube.</td><td>Spiral shell with a deep-sea song, and a tide chart. Song.</td></tr>
-<tr><td><b>Upside-Down House</b></td><td>Gravity Cranks. Footprints: down, left, up. Answer: Down, Side, Up. A wrong order wobbles the house (no damage; disadvantage next roll).</td><td>4 fire beetles. Crank (Athletics DC 10) sets gravity. d6 each round: 1 to 2 flips, 3 to 4 sideways, 5 to 6 normal.</td><td>2 giant owls. Persuasion DC 13 (quiet and a perch). Stealth DC 10.</td><td>Cloth over the window. Gravity sideways. Ready a Light flash.</td><td>Amberspire maker's mark, upside down on the foundation. Hammer.</td></tr></table>
+<tr><td><b>Lantern House</b></td><td>Gate Lock: Word Lock FLAME. Hints: what a keeper tends all night, then "starts with F".</td><td>Sea cave: 5 glow-crabs, tide clock (6 boxes). Easy.</td><td>2 raven swarms and a giant eagle. Medium. Mirrors, talk or fight. Moths leave and the birds calm.</td><td>Chipped claw, shove, Light on a coin.</td><td>Six marks and the moths (Horn).</td></tr>
+<tr><td><b>Thimble Cottage</b></td><td>Hall of Coats: Hidden Objects, 4 animal tiles (rug, shelf, coat pocket, umbrella stand).</td><td>Teaspoon Brigade, 3 flying spoons. Tea, then Who&#39;s Fibbing: the Teaspoon lies about the scissors. Easy.</td><td>Rust monster. Nails in the cellar (Investigation DC 10). Animal Handling DC 13 calms it. Easy.</td><td>Nail bucket, readied hatch, horseshoe.</td><td>Stopped clock (Vial).</td></tr>
+<tr><td><b>Old Gnarl Treehouse</b></td><td>Trunk Door: Word Lock GLADE. Hints: a clearing in the forest, then "starts with G".</td><td>Sorrel the dryad (friend). She asks how they go up: stair, bridges, or vine lift. Goodberries.</td><td>2 giant wasps and a shrieker. Easy to Medium. Smoke, honey, or Sorrel entangles them.</td><td>Shove a wasp, blanket on the shrieker.</td><td>Seed packet and a grove map (Seed).</td></tr>
+<tr><td><b>Cloud-Moored Teahouse</b></td><td>Steam Valve: Hidden Objects, 6 brass parts in the lounge. The house sinks an inch a minute (flavor only).</td><td>3 blink dogs: a game of tag. Animal Handling DC 10 to join. Teaches initiative. Easy.</td><td>Pseudodragon on the sugar hoard. Insight DC 10: lonely. Persuasion DC 13 with a gift. Easy.</td><td>Gift, reunion if Levi&#39;s hook is here.</td><td>Listening shell and tide chart (Song).</td></tr>
+<tr><td><b>Stranded Galleon</b></td><td>Cabin Lock: Word Lock RUNES (Dormir reads dwarven script). Hints: what dwarves carve, then "starts with R".</td><td>Parrots (2 raven swarms) repeat what they hear, including Bryan. Easy.</td><td>Old Bilge, giant octopus, in the flooded hold. Easy. Fish, Speak with Animals, or shut the hatch.</td><td>Grab contest on a tentacle, hatch, fish.</td><td>Amberspire mark on the anvil (Hammer).</td></tr></table>
 <h2>Creatures (2014 SRD)</h2>
 <table class="dm"><tr><th>Creature</th><th>AC</th><th>HP</th><th>Attack</th><th>Notes</th></tr>
 <tr><td>Giant crab (x5)</td><td>15</td><td>13</td><td>Claw +3, 1d6+1, grapple DC 11</td><td>Blindsight 30. Easy.</td></tr>
@@ -178,7 +178,7 @@ def dm_pages():
 <tr><td>Pseudodragon</td><td>13</td><td>7</td><td>Bite +4, sting +4 (Con DC 11)</td><td>Telepathy. Magic resistance.</td></tr>
 <tr><td>Giant fire beetle (x4)</td><td>13</td><td>4</td><td>Bite +1, 1d6-1</td><td>Glows 10 ft.</td></tr>
 <tr><td>Giant owl (x2)</td><td>12</td><td>19</td><td>Talons +3, 2d6+1</td><td>Likes dark and quiet.</td></tr></table>
-<div class="note">Reward each base: about 300 gp. Upgrades: forge 100, reading room 75, training yard 75, shop counter 75.</div></div>'''
+<div class="note">Reward each base: about 150 gp, one item and a fully outfitted home. Bryan&#39;s wagon adds about 300 gp and a Bag of Holding.</div></div>'''
     rows = ''.join('<tr><td></td><td></td><td></td><td></td><td></td></tr>' for _ in range(12))
     p3 = ('<div class="pp"><h1>Initiative tracker</h1><table class="trk"><tr><th style="width:34%">NAME</th><th style="width:9%">INIT</th><th style="width:9%">AC</th><th style="width:16%">HP</th><th>CONDITIONS</th></tr>' + rows + '</table>'
           '<h1 style="font-size:16pt">Monster HP</h1><div class="grid3" style="gap:6px">'
@@ -190,14 +190,11 @@ def dm_pages():
 def table_props():
     p1 = '''<div class="pp"><div class="cardp" style="border-width:4px"><div style="font:800 24pt Georgia,serif;text-align:center">Listington Properties</div>
 <div style="text-align:center;font:italic 12pt Georgia,serif">"Every home is a real gem."</div>
-<div style="font:800 17pt Georgia,serif;text-align:center;margin:8px 0 6px;border-top:3px solid #000;border-bottom:3px solid #000;padding:3px">Home Improvements</div>
-<div class="paper" style="font-size:12pt">Your home is yours. Now make it more yours. Choose upgrades up to what the hoard will pay.</div>
-<table class="at" style="font-size:12pt;margin-top:6px"><tr><th>UPGRADE</th><th style="width:15%">COST</th><th>WHAT IT DOES</th></tr>
-<tr><td><b>A forge</b></td><td>100 gp</td><td>A real forge for Dormir to work. Good for crafting later.</td></tr>
-<tr><td><b>A reading room</b></td><td>75 gp</td><td>Research space. One free hour of study per session on a clue.</td></tr>
-<tr><td><b>A training yard</b></td><td>75 gp</td><td>Room to practice and spar.</td></tr>
-<tr><td><b>A shop counter</b></td><td>75 gp</td><td>Somewhere to sell, and somewhere to meet visitors.</td></tr></table>
-<div style="margin-top:8px;border-top:2px solid #000;padding-top:4px"><b>Our choice:</b> ________________ &nbsp; ________________ &nbsp; ________________ &nbsp; Left over: ________ gp</div></div>
+<div style="font:800 17pt Georgia,serif;text-align:center;margin:8px 0 6px;border-top:3px solid #000;border-bottom:3px solid #000;padding:3px">Welcome Home</div>
+<div class="paper" style="font-size:12pt">Your home comes with everything: four bedrooms, a kitchen, a library, baths, a forge and room to grow. Pick your room and make it yours.</div>
+<table class="at" style="font-size:12pt;margin-top:6px"><tr><th style="width:26%">HERO</th><th style="width:26%">MY ROOM</th><th>WHAT IS ON THE WALL</th></tr>
+<tr><td>&nbsp;<br>&nbsp;</td><td></td><td></td></tr><tr><td>&nbsp;<br>&nbsp;</td><td></td><td></td></tr><tr><td>&nbsp;<br>&nbsp;</td><td></td><td></td></tr><tr><td>&nbsp;<br>&nbsp;</td><td></td><td></td></tr></table>
+<div style="margin-top:8px;border-top:2px solid #000;padding-top:4px"><b>Our home is called:</b> ________________________________</div></div>
 <div class="cardp"><div style="font:800 13pt system-ui;letter-spacing:.1em">HOME COMFORT</div>
 <div class="paper" style="font-size:12pt">After a long rest at home, each hero gets a d4. Add 1d4 to one attack roll, ability check or saving throw before your next long rest. Once you use it, it is gone.</div></div>
 <div class="note" style="margin-top:auto">DM: closing beat. Cut out the note below and place it on top of the crate. Write the parents\' names on the line once Katara has chosen them.</div><div class="cut">

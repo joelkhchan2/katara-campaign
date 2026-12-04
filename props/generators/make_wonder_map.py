@@ -12,8 +12,8 @@ SITES = [
     dict(n=1, listing='Thimble Cottage', wonder='The Vial', dot=(70, 205), glyph='diamond', region='The Moonshae Isles, a place near the Feywild'),
     dict(n=2, listing='Cloud-Moored Teahouse', wonder='The Song', dot=(359, 384), glyph='wave', region='The southern coast, where the Shining Sea meets the mountains'),
     dict(n=3, listing='Lantern House', wonder='The Horn', dot=(265, 80), glyph='spiral', region='The dark ring in the Anauroch desert (where the Hawk goes)'),
-    dict(n=4, listing='Skyglass Tower', wonder='The Seed', dot=(194, 450), glyph='triangle', region='The far southwest, an oasis at the desert coast'),
-    dict(n=5, listing='Upside-Down House', wonder='The Hammer', dot=(554, 259), glyph='cross', region='Mountains in the eastern lands'),
+    dict(n=4, listing='Old Gnarl Treehouse', wonder='The Seed', dot=(194, 450), glyph='triangle', region='The far southwest, an oasis at the desert coast'),
+    dict(n=5, listing='The Stranded Galleon', wonder='The Hammer', dot=(554, 259), glyph='cross', region='Mountains in the eastern lands'),
 ]
 # The Star is the sixth point. It is at the North Pole, so it sits on the northernmost edge of the map and is already inked.
 STAR = dict(wonder='The Star', dot=(430, 14), glyph='circle', partner=4)
@@ -155,12 +155,12 @@ h1{font:800 18pt Georgia,serif;margin:0 0 4px;border-bottom:3px solid #000}h2{fo
 table{width:100%;border-collapse:collapse;font-size:9.4pt}th{text-align:left;font:700 8pt system-ui;border-bottom:2px solid #000;padding:2px 4px;background:#eee}td{border-bottom:1px solid #999;padding:3px 4px;vertical-align:top}
 .note{font:italic 9pt system-ui;color:#333}.sm{font-size:9.4pt}'''
     p1 = '<div class="pg">' + map_svg('print') + '<div class="note">Player map. Print on letter, landscape, in color. Cut along the red dashed lines into ten pieces. The codes in the corners tell you which listing each piece belongs to. The Star is already marked. Do not tell the table what the dots mean.</div></div>'
-    p2 = '<div class="pg">' + map_svg('print dmmap', hq='show') + '<div class="note">DM copy (do not hand out). Blue lines join each dot to its partner across the Hawk\'s home. The three lines cross at one spot. Partners: Star and Skyglass Tower, Thimble Cottage and Upside-Down House, Lantern House and Cloud-Moored Teahouse.</div></div>'
+    p2 = '<div class="pg">' + map_svg('print dmmap', hq='show') + '<div class="note">DM copy (do not hand out). Blue lines join each dot to its partner across the Hawk\'s home. The three lines cross at one spot. Partners: Star and Old Gnarl Treehouse, Thimble Cottage and the Stranded Galleon, Lantern House and Cloud-Moored Teahouse.</div></div>'
     rows = ''.join('<tr><td><b>%d</b></td><td>%s</td><td>%dA (top), %dB (bottom)</td><td>%s</td><td>%s</td></tr>' % (s['n'], s['listing'], s['n'], s['n'], s['wonder'], s['region']) for s in SITES)
     p3 = ('<div class="pg"><h1>Wonder Map: DM key (do not hand out)</h1><table><tr><th>No.</th><th>Listing</th><th>Pieces</th><th>Dot</th><th>Placeholder place (open; change freely)</th></tr>' + rows + '<tr><td><b>6</b></td><td>(none)</td><td>on every copy</td><td>The Star</td><td>The far north, at the North Pole edge. Already inked.</td></tr></table>'
           '<h2>How the map works</h2><div class="sm"><ul><li>Piece A is the room 1 reward. Piece B is the finale reward. Each pair joins along a jagged seam, and the dot sits on the seam, so it is half on each piece and only closes when the two are held together.</li>'
-          '<li><b>The ring.</b> The six dots (five listings plus the Star) sit around one point, the Hawk\'s home (GM only). Each dot has a partner exactly opposite it across that point. Join the partners and the three lines cross at one spot. A line needs both of its dots. The Star is on every copy, so clearing Skyglass Tower gives the table its first line. The other two lines each need two more listings, and the third line confirms the crossing. The Lantern House ring of six marks in the dust is this same ring, with the middle left empty.</li>'
-          '<li>Partners: Star and Skyglass Tower (Seed), Thimble Cottage (Vial) and Upside-Down House (Hammer), Lantern House (Horn) and Cloud-Moored Teahouse (Song).</li>'
+          '<li><b>The ring.</b> The six dots (five listings plus the Star) sit around one point, the Hawk\'s home (GM only). Each dot has a partner exactly opposite it across that point. Join the partners and the three lines cross at one spot. A line needs both of its dots. The Star is on every copy, so clearing Old Gnarl Treehouse gives the table its first line. The other two lines each need two more listings, and the third line confirms the crossing. The Lantern House ring of six marks in the dust is this same ring, with the middle left empty.</li>'
+          '<li>Partners: Star and Old Gnarl Treehouse (Seed), Thimble Cottage (Vial) and Stranded Galleon (Hammer), Lantern House (Horn) and Cloud-Moored Teahouse (Song).</li>'
           '<li>The glyph in each dot matches the ring of six marks at the Lantern House: spiral = Horn, diamond = Vial, triangle = Seed, wave = Song, cross = Hammer, circle with a dot = Star. The matches are placeholders.</li>'
           '<li>The listings are all in Baldur\'s Gate (the small diamond on the Sword Coast). The dots are where each Wonder is or was. The players decide what each dot means. You decide later.</li>'
           '<li>The base is a 640 by 480 image, so it prints soft. Bryan\'s receipt book lists all five addresses with "two pieces, guarded." The four listings the party does not clear keep their pieces.</li>'
@@ -218,7 +218,7 @@ tr.on td{background:color-mix(in srgb,var(--accent) 10%,transparent)}
 <label><input type="checkbox" id="names"> Listing names</label>
 <label><input type="checkbox" id="hq"> Hawk\'s home and lines (DM)</label></div>
 <div class="grp"><label for="hl" class="t">Show pair</label>
-<select id="hl"><option value="">All</option><option value="1">1. Thimble Cottage</option><option value="2">2. Cloud-Moored Teahouse</option><option value="3">3. Lantern House</option><option value="4">4. Skyglass Tower</option><option value="5">5. Upside-Down House</option></select></div>
+<select id="hl"><option value="">All</option><option value="1">1. Thimble Cottage</option><option value="2">2. Cloud-Moored Teahouse</option><option value="3">3. Lantern House</option><option value="4">4. Old Gnarl Treehouse</option><option value="5">5. The Stranded Galleon</option></select></div>
 </div>
 <div class="fig s-glyph c-codes" id="fig">''' + map_svg('', hq='toggle') + '''</div>
 <div class="tbl"><table><tr><th>Mark</th><th>Listing</th><th>Pieces</th><th>Dot</th><th>Placeholder place (open)</th></tr>''' + rows + '''<tr><td><span class="gl"><svg viewBox="-9 -9 18 18" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6">''' + GLYPHS['circle'] + '''</svg></span></td><td><b>(none)</b></td><td>on every copy</td><td>The Star</td><td>The far north, at the North Pole edge. Already inked.</td></tr></table></div>
