@@ -38,6 +38,29 @@ def crop(img, x, y, r, size=150):
     return 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
 
 
+BR, BD, DK = '#d9a83c', '#7a5412', '#4a3208'
+def _svg(inner): return '<svg viewBox="0 0 64 64" width="76" height="76" role="img" aria-hidden="true">' + inner + '</svg>'
+def _tile(fig): return _svg('<rect x="7" y="7" width="50" height="50" rx="6" fill="%s" stroke="%s" stroke-width="3"/>%s' % (BR, BD, fig))
+ICONS = {
+ 'fox': _tile('<path d="M18 17 L27 28 L37 28 L46 17 L46 38 L32 52 L18 38 Z" fill="%s"/><circle cx="26" cy="34" r="2.5" fill="%s"/><circle cx="38" cy="34" r="2.5" fill="%s"/><path d="M29 44 L32 48 L35 44 Z" fill="%s"/>' % (DK, BR, BR, BR)),
+ 'owl': _tile('<path d="M20 16 L25 24 L39 24 L44 16 L46 40 Q32 54 18 40 Z" fill="%s"/><circle cx="26" cy="31" r="5" fill="%s"/><circle cx="38" cy="31" r="5" fill="%s"/><circle cx="26" cy="31" r="2" fill="%s"/><circle cx="38" cy="31" r="2" fill="%s"/><path d="M29 36 L32 42 L35 36 Z" fill="%s"/>' % (DK, BR, BR, DK, DK, BR)),
+ 'hare': _tile('<ellipse cx="25" cy="19" rx="4" ry="11" fill="%s"/><ellipse cx="39" cy="19" rx="4" ry="11" fill="%s"/><ellipse cx="32" cy="39" rx="13" ry="12" fill="%s"/><circle cx="27" cy="37" r="2" fill="%s"/><circle cx="37" cy="37" r="2" fill="%s"/><circle cx="32" cy="43" r="2" fill="%s"/>' % (DK, DK, DK, BR, BR, BR)),
+ 'heron': _tile('<path d="M24 14 Q33 14 33 24 Q33 32 36 36 L26 36 Q28 28 28 24 Q28 19 24 18 Z" fill="%s"/><ellipse cx="38" cy="39" rx="10" ry="6" fill="%s"/><path d="M24 15 L14 17 L24 19 Z" fill="%s"/><path d="M34 44 L34 53 M40 44 L40 53" stroke="%s" stroke-width="2.5"/>' % (DK, DK, DK, DK)),
+ 'thimble': _svg('<path d="M18 52 L20 30 Q32 14 44 30 L46 52 Z" fill="#c9d1d6" stroke="#6b767c" stroke-width="3"/><path d="M18 46 H46" stroke="#6b767c" stroke-width="3"/>' + ''.join('<circle cx="%d" cy="%d" r="1.6" fill="#6b767c"/>' % (x, y) for x in (26, 32, 38) for y in (28, 34, 40) if not (y == 28 and x != 32))),
+ 'button': _svg('<circle cx="32" cy="32" r="22" fill="%s" stroke="%s" stroke-width="3"/><circle cx="32" cy="32" r="15" fill="none" stroke="%s" stroke-width="2"/>' % (BR, BD, BD) + ''.join('<circle cx="%d" cy="%d" r="2.6" fill="%s"/>' % (x, y, DK) for x, y in ((27, 27), (37, 27), (27, 37), (37, 37)))),
+ 'scissors': _svg('<circle cx="20" cy="48" r="8" fill="none" stroke="#6b767c" stroke-width="4"/><circle cx="44" cy="48" r="8" fill="none" stroke="#6b767c" stroke-width="4"/><path d="M24 41 L42 8 L38 40 Z M40 41 L22 8 L26 40 Z" fill="#c9d1d6" stroke="#6b767c" stroke-width="2.5" stroke-linejoin="round"/>'),
+ 'wheel': _svg('<circle cx="32" cy="32" r="22" fill="none" stroke="%s" stroke-width="5"/><circle cx="32" cy="32" r="5" fill="%s"/>' % (BR, BD) + ''.join('<line x1="32" y1="32" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="4"/>' % (32 + 21 * __import__('math').cos(a * 1.0472), 32 + 21 * __import__('math').sin(a * 1.0472), BR) for a in range(6))),
+ 'gauge': _svg('<circle cx="32" cy="32" r="23" fill="#f3ecd6" stroke="%s" stroke-width="5"/>' % BR + ''.join('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="2"/>' % (32 + 17 * __import__('math').cos(a), 32 + 17 * __import__('math').sin(a), 32 + 21 * __import__('math').cos(a), 32 + 21 * __import__('math').sin(a), DK) for a in [2.4 + i * 0.6 for i in range(7)]) + '<line x1="32" y1="32" x2="42" y2="22" stroke="#a3392b" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="3" fill="%s"/>' % DK),
+ 'cork': _svg('<path d="M20 12 H44 L40 54 H24 Z" fill="#c99a62" stroke="#7a5a30" stroke-width="3" stroke-linejoin="round"/><circle cx="30" cy="26" r="1.8" fill="#7a5a30"/><circle cx="36" cy="38" r="1.8" fill="#7a5a30"/><circle cx="29" cy="45" r="1.5" fill="#7a5a30"/>'),
+ 'ring': _svg('<circle cx="32" cy="32" r="22" fill="%s" stroke="%s" stroke-width="3"/><circle cx="32" cy="32" r="10" fill="var(--soft)" stroke="%s" stroke-width="3"/>' % (BR, BD, BD)),
+ 'whistle': _svg('<path d="M12 50 Q12 16 32 16 Q52 16 52 50 Z" fill="%s" stroke="%s" stroke-width="3"/><rect x="26" y="26" width="12" height="5" rx="2" fill="%s"/><rect x="10" y="50" width="44" height="5" rx="2" fill="%s"/>' % (BR, BD, DK, BD)),
+ 'knob': _svg('<rect x="28" y="40" width="8" height="16" fill="%s"/><circle cx="32" cy="28" r="17" fill="%s" stroke="%s" stroke-width="3"/><line x1="32" y1="28" x2="32" y2="14" stroke="%s" stroke-width="3" stroke-linecap="round"/>' % (BD, BR, BD, DK)),
+ 'hat': _svg('<ellipse cx="32" cy="42" rx="28" ry="9" fill="#6b4a2b" stroke="#3b2814" stroke-width="3"/><path d="M18 42 Q18 14 32 14 Q46 14 46 42 Z" fill="#7d5a36" stroke="#3b2814" stroke-width="3"/><rect x="18" y="34" width="28" height="5" fill="#3b2814"/><path d="M40 34 L45 30 L45 38 Z M50 34 L45 30 L45 38 Z" fill="#cfd4d8"/>'),
+ 'coin': _svg('<circle cx="32" cy="32" r="23" fill="%s" stroke="%s" stroke-width="3"/><path d="M32 22 L32 44 M32 30 Q18 18 16 30 Q18 40 32 36 M32 30 Q46 18 48 30 Q46 40 32 36" fill="none" stroke="%s" stroke-width="3" stroke-linecap="round"/>' % (BR, BD, DK)),
+ 'book': _svg('<rect x="14" y="8" width="38" height="48" rx="4" fill="#8a5a34" stroke="#3b2814" stroke-width="3"/><rect x="14" y="8" width="7" height="48" fill="#6b4222"/><rect x="40" y="26" width="16" height="8" rx="2" fill="%s" stroke="%s" stroke-width="2"/><rect x="26" y="16" width="16" height="3" fill="#d9c08f"/>' % (BR, BD)),
+}
+
+
 PH_CSS = '''
 .stage{position:relative;line-height:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:crosshair;touch-action:manipulation;user-select:none}
 .stage img{width:100%;height:auto;display:block}
@@ -52,6 +75,7 @@ PH_CSS = '''
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
 .list{display:grid;gap:8px;margin-top:8px}
 .card{display:grid;grid-template-columns:76px 1fr;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:6px;background:var(--panel)}
+.ico{width:76px;height:76px;border-radius:8px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center}
 .card img{width:76px;height:76px;border-radius:8px;object-fit:cover;display:block;border:1px solid var(--line)}
 .card b{font-family:var(--font-head);font-size:1.02rem;display:block}
 .card span{font-size:.84rem;color:var(--muted);display:block;line-height:1.35}
@@ -65,7 +89,7 @@ PH_CSS = '''
 PH_BODY = '''
 <div class="wrap">
 <p class="eyebrow">Find it!</p><h1>Hidden Objects</h1>
-<p class="lede">Look closely at the picture. When you spot something from the list, tap it. The pictures in the list are cut from the scene, so you know exactly what to look for.</p>
+<p class="lede">Look closely at the picture. When you spot something from the list, tap it. The pictures in the list are drawings of what to look for. The real thing in the scene will look a little different.</p>
 <div class="tabs" role="tablist" id="tabs"></div>
 <div class="layout"><div>
  <div class="panel" style="margin-bottom:12px"><p class="eyebrow" id="house"></p><p id="why" style="margin:0"></p></div>
@@ -77,7 +101,7 @@ PH_BODY = '''
  <p class="small muted" style="margin-top:10px"><label><input type="checkbox" id="hu"> Hints unlocked (DM ticks this after a successful roll)</label></p></div></div></div>
 '''
 PH_JS = '''
-const SC=__SC__;const IM=__IM__;const TH=__TH__;let cur=0;const KEY='s3-hop-v1';let S={},HU=false;
+const SC=__SC__;const IC=__IC__;const IM=__IM__;const TH=__TH__;let cur=0;const KEY='s3-hop-v1';let S={},HU=false;
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function st(id){return S[id]||(S[id]={found:{},bonus:{},hint:{}})}
@@ -87,7 +111,7 @@ function cellOf(it){return Math.min(2,Math.floor(it.y/33.34))*3+Math.min(2,Math.
 function tabs(){$('tabs').innerHTML=SC.map((s,i)=>'<button class="tab" role="tab" aria-selected="'+(i===cur)+'" data-i="'+i+'">'+s.tab+'<small>'+s.house+'</small></button>').join('');
  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;$('toast').textContent='';render()})}
 function card(it,done,opt,t){const hl=(t.hint[it.id]||0);
- return '<div class="card'+(done?' done':'')+(opt?' opt':'')+'"><img alt="" src="'+TH[it.id]+'"><div><b>'+it.name+'</b><span>'+(done?it.foundp:it.what)+'</span>'
+ return '<div class="card'+(done?' done':'')+(opt?' opt':'')+'">'+(done?'<img alt="" src="'+TH[it.id]+'">':'<div class="ico">'+IC[it.id]+'</div>')+'<div><b>'+it.name+'</b><span>'+(done?it.foundp:it.what)+'</span>'
   +(!done&&!opt&&hl>=1?'<span><b style="display:inline;font-size:.84rem">Hint:</b> '+(hl>=1?'look '+REG[cellOf(it)]+'.':'')+(hl>=2?' '+it.nudge:'')+'</span>':'')
   +(!done&&!opt&&HU&&hl<2?'<button class="btn hb" data-id="'+it.id+'">'+(hl?'Another hint':'Hint')+'</button>':'')+'</div></div>'}
 function render(){tabs();const s=SC[cur],t=st(s.id);$('house').textContent=s.house;$('why').textContent=s.why;
@@ -190,7 +214,7 @@ def build_hidden_players():
         s['done'] = DONE[s['id']]; s.pop('reward', None); s['bonus'] = s['bonus']
         im[s['id']] = data_uri(s['img'], 1200, 74)
         sc.append(s)
-    return page('Hidden Objects Players', PH_CSS, PH_BODY, PH_JS.replace('__SC__', json.dumps(sc)).replace('__IM__', json.dumps(im)).replace('__TH__', json.dumps(th)))
+    return page('Hidden Objects Players', PH_CSS, PH_BODY, PH_JS.replace('__SC__', json.dumps(sc)).replace('__IM__', json.dumps(im)).replace('__TH__', json.dumps(th)).replace('__IC__', json.dumps(ICONS)))
 
 
 def build_locks_players():
