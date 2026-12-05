@@ -29,7 +29,7 @@ RUN = sec('run', '0. Run sheet (read this first)', '''
     ['2:00 to 2:30', 'Boss fight in the main bedroom (needs the key), then both map pieces.', '<a href="#crawls">Crawls</a>'],
     ['2:30 to 2:50', 'Bryan at the gate: unmask, chase or fight.', '<a href="#bryan">Bryan</a>'],
     ['2:50 to 3:00', 'Claiming the base, then the parents\' crate and the six Wonder leads.', '<a href="#wrap">Wrap-up</a>']]) + '''
-<div class="dial"><b>If you run long:</b> cut the crowd beat, trim the huddle to the offer alone, make room 2 a quick skirmish, skip the wagon search and let the receipt book do the talking, and skip the shop.</div>
+<div class="dial"><b>If you run long:</b> cut the crowd beat, trim the huddle to the offer alone, make room 2 a quick skirmish, skip the wagon search and let the receipt book do the talking, skip the shop, run only the first trap in the house, and skip the flavor rooms.</div>
 <h4>Previously (read aloud right after setup, before the opening monologue)</h4>''' + read('Last time you flew to the North Pole, where the reindeer had gone wild and Santa had gone missing. You found him in a bunker, but the moth-winged stranger called the Hawk got away again. Dormir came home with a piece of the Star\'s silver. And now everyone in Baldur\'s Gate knows your names.') + '''
 <h4>Where things stand (DM only)</h4><ul>
 <li>The Hawk holds the Horn and the Vial. Santa keeps the Star. Dormir has some Starsilver. Noelle is in Christmas jail.</li>
@@ -57,7 +57,7 @@ TEACH = sec('teach', '0b. Teaching map and creative moves', '''
     ['d20 + number vs a target', 'Starsilver check, Bryan\'s pitch', '"Roll a d20, add the number on your sheet, beat my number."'],
     ['Proficiency', 'First skill check', '"This is a thing you\'re good at, so you add a bonus."'],
     ['Advantage and disadvantage', 'Mirrors, creative plans', '"Roll two d20s and take the higher (or the lower)."'],
-    ['Saving throws', 'Sneeze, wasp poison, shriek', '"Something is happening to you. Roll to resist."'],
+    ['Saving throws', 'The two traps in every house (a different ability each time), then wasp poison or a sneeze', '"Something is happening to you. Roll to resist."'],
     ['Attack, AC, damage, initiative', 'First fight', '"Roll to hit. Beat their AC. Then roll damage."'],
     ['Social encounter', 'Pocket, Bryan, Sorrel', '"You can talk, trick or fight. Which?"'],
     ['Creative problem solving', 'Nails, mirrors, sugar, food', '"How do you do that?" Reward with inspiration.'],

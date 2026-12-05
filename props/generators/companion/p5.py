@@ -41,11 +41,12 @@ LINKS_SEC = sec('links', 'Appendix I: Links, print files and assets', '''
 <h4>Interactive pages (Claude Artifacts)</h4>''' + table(['Page', 'Use it for', 'Link'], [
     ['This companion', 'Everything', a(ART + 'PDZMz1Wt7PuB9PTND3EvaC', 'Open')],
     ['Listington Properties', 'Scene 5: the five listings, flip-through for the players', a(ART + 'RneykbzPqTyBB5gzPfFU6q', 'Open')],
-    ['Hidden Objects (players)', 'Thimble Cottage, Teahouse and the wagon search', a(ART + 'TAiAUgJajDsgyizfnjZnBu', 'Open')],
+    ['Storybook (players)', 'The session in pictures with the word locks, hidden objects and traps built in. DM mode has the hint and save buttons.', a('https://claude.ai/artifact/Vam7TQgXX79EFXgWwjkwjz', 'Open')],
+    ['Hidden Objects (players)', 'Older six-item scenes: Thimble hall, Teahouse lounge, the wagon search', a(ART + 'TAiAUgJajDsgyizfnjZnBu', 'Open')],
     ['Hidden Objects (DM)', 'Answer key and hint buttons', a(ART + 'HwUEy1ByJpzjMPUzJJsi9o', 'Open')],
-    ['Word Locks (players)', 'FLAME, GLADE, RUNES', a(ART + '7fBHUHP7mxPRHot6iCEqNM', 'Open')],
+    ['Word Locks (players)', 'FLAME, GLADE, RUNES (QUILT and STEAM are in the Storybook)', a(ART + '7fBHUHP7mxPRHot6iCEqNM', 'Open')],
     ['Word Locks (DM)', 'Answers and hints', a(ART + 'GWVyx1fSig1Vt8uXR4YGnT', 'Open')],
-    ['Feed Gobbet (players)', 'Teahouse room 2, short mode', a(ART + 'SMhV1RkwfjUe134YC7Zqd6', 'Open')],
+    ['Feed Gobbet (players)', 'Room 4 in every house, short mode', a(ART + 'SMhV1RkwfjUe134YC7Zqd6', 'Open')],
     ['Gobbet\'s Pantry (DM tracker)', 'Full rules tracker for Gobbet', a(ART + 'TSMgVAMM9fQhFUjeSkHVVT', 'Open')],
     ['Wonder Map Reveal', 'The two found pieces and the closing reveal', a(ART + 'KGVRDfo6NX1SmmcaQ5tVt7', 'Open')],
     ['Wonder Map viewer', 'DM view of the map', a(ART + 'WRiFnatufNcXitTdbrc6W2', 'Open')]]) + '''
@@ -63,7 +64,8 @@ LINKS_SEC = sec('links', 'Appendix I: Links, print files and assets', '''
     [f('props/session-3/Blank-Character-Sheet.pdf'), 'Katara\'s pencil sheet, empty portrait box', 'Katara'],
     [f('props/session-3/Judy-and-Dormir-Sheets.pdf'), 'Prepared sheets for Judy and Dormir', 'Katara, Gabrielle'],
     [f('props/session-3/Starter-Character-Sheets.pdf'), 'Levi\'s pre-built sheets plus shared pages', 'Levi'],
-    [f('props/session-3/Image-Prompts.txt'), 'Prompts for every illustration, including Brinny (E14)', 'DM, if you want more art']]) + '''
+    [f('props/session-3/Image-Prompts.txt'), 'Prompts for every illustration, including Brinny (E14)', 'DM, if you want more art'],
+    [f('props/session-3/All-New-Image-Prompts.txt'), 'The 31 new pictures for the five-room crawls and traps (H, I, J, K, L, T)', 'DM, for ChatGPT']]) + '''
 <h4>Characters and NPCs in the repo</h4>
 <ul><li>''' + f('characters/Judy.md') + ', ' + f('characters/Dormir.md') + ', ' + f('characters/Lyric.md') + '</li><li>' + f('npcs/Bryan Listington.md', 'Bryan Listington.md') + ', ' + f("npcs/Judy's Parents.md", "Judy's Parents.md") + ', ' + f('npcs/Clarence.md') + ', ' + f('npcs/Noelle.md') + ', ' + f('npcs/Princess Dicentra.md', 'Princess Dicentra.md') + ', ' + f('npcs/The North Pole Court.md', 'The North Pole Court.md') + '</li><li>' + f('sessions/Session 1.md') + ', ' + f('sessions/Session 2.md') + ', ' + f('sessions/Session 3 Prep.md', 'Session 3 Prep.md') + '</li><li>' + f('campaign/Name Index.md', 'Name Index.md') + ''' (check before reusing a name)</li></ul>
 <h4>Assets built into this page</h4><p>All illustrations (the five exteriors and interiors, NPCs, handouts, puzzle scenes) are embedded in this file, so it works offline. Source art is in ''' + f('props/session-3/illustrations', 'props/session-3/illustrations') + '.</p>')

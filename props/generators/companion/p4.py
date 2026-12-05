@@ -10,7 +10,7 @@ BRINNY = HB('Brinny (Bryan\'s wagon horse)', 'Large beast, unaligned (a Draft Ho
 
 STATS = sec('appA', 'Appendix A: Stat blocks (2014 Monster Manual)', '''
 <p>All numbers come from the 2014 Monster Manual (checked against the 5etools data). XP in brackets is the monster\'s own value. Group multipliers and thresholds for three level-3 PCs: <b>Easy 225, Medium 450, Hard 675</b> (adjusted XP). Multiplier: 1 monster x1, 2 x1.5, 3 to 6 x2.</p>
-<h3>Gobbet (homebrew, Teahouse)</h3>''' + GOBBET_BLOCK + '<h4>Gobbet\'s forms</h4>' + table(['Snack', 'Form', 'AC', 'HP', 'Speed', 'What it does'], GOBBET_FORMS)
+<h3>Gobbet (homebrew, the kitchen in every house)</h3>''' + GOBBET_BLOCK + '<h4>Gobbet\'s forms</h4>' + table(['Snack', 'Form', 'AC', 'HP', 'Speed', 'What it does'], GOBBET_FORMS)
  + '<h3>Lantern House</h3>' + sb.block('Giant Crab', 'Giant Crab (Sir Pinchley and his Four Cousins)', 'Five of them. Reskin: they flash blue when startled. 125 XP raw, 250 adjusted: Easy.')
  + sb.block('Swarm of Ravens', None, 'Two swarms in the lamp room. They steal shiny things. 100 XP.')
  + sb.block('Giant Eagle', None, 'Fights only if the nest is threatened. 200 XP. Lamp room total: 300 raw, 600 adjusted: Medium.')
@@ -52,13 +52,13 @@ PUZ = sec('appC', 'Appendix C: Puzzle reference', '''
     ['Galleon stern hatch', '<b>RUNES</b>', 'What the shipwright cut to keep the sea honest.', 'What are the marks the dwarves carve called?', 'It starts with R.'],
     ['Thimble Cottage front door', '<b>QUILT</b>', 'What a seamstress makes from scraps of every colour.', 'A blanket made of patches.', 'It starts with Q.'],
     ['Teahouse front door', '<b>STEAM</b>', 'It escapes from a kettle and fogs the window.', 'What comes out of a kettle?', 'It starts with S.']]) + '''
-<h3>Hidden Objects</h3><p>Show or print the scene and the item list. Eight minutes. They circle what they find. Hints: which part of the room, then a nudge, then point at one. Each scene hides one helper item for the boss fight. Keys for each scene are in the crawls (Lantern chart room, Thimble hall, Gnarl great room, Teahouse lounge, Galleon great cabin) and the Bryan section (three proof items).</p>
+<h3>Hidden Objects</h3><p>Show or print the scene and the item list. Eight minutes. They circle what they find. Hints: which part of the room, then a nudge, then point at one. Each scene hides eight things: six room items (one or two of them helper items for the boss fight), a spell scroll and a Potion of Healing. One hint rung per passed Investigation or Perception check (DC 10). Keys for each scene are in the crawls (Lantern chart room, Thimble hall, Gnarl great room, Teahouse lounge, Galleon great cabin) and the Bryan section (six proof items).</p>
 <h3>Bryan\'s three claims (no card needed)</h3>
 <p>After the boss, Bryan makes three claims and exactly one is false. The players find the lie using clues they already saw.</p>''' + table(['Bryan says', 'True?', 'Evidence'], [
     ['"I never set foot inside any of those houses."', '<b>FALSE</b>', 'The receipt book lists inner rooms. His boots have moth dust. The parrots and the Teaspoon quote him.'],
     ['"The harbor office gave me the keys."', 'True', 'They are real harbor-office keys on a tagged ring.'],
-    ['"I have never met the owners."', 'True', 'He made the owners up. This is the lie the slips told. It is true that he never met them.']]) + '''
-<h3>Gobbet (the feeding puzzle)</h3><p>See the Teahouse crawl. Eight snack cards, one correct answer (Key Lime Pie), seven funny forms.</p>''')
+    ['"I have never met the owners."', 'True', 'He invented the owner stories on the slips without ever meeting the real owners. The stories are the lie; this sentence is true.']]) + '''
+<h3>Gobbet (the feeding puzzle)</h3><p>See room 4 in any crawl. Eight snack cards, one correct answer (Key Lime Pie), seven funny forms.</p>''')
 
 MAP = sec('appE', 'Appendix E: The Wonder Map (GM)', '''
 <p>The map shows where each Wonder is or was. Six dots sit in a ring around one unmarked point. The five listings are in Baldur\'s Gate and are not plotted. A small marker shows Baldur\'s Gate.</p>

@@ -157,8 +157,8 @@ BRYAN = sec('bryan', '8. Bryan and the wagon', '''
  + '<h4>The wagon hoard (finale reward)</h4><p>Tagged goods from all five listings (about 36 gp each), 120 gp of moth-stamped coins, a Bag of Holding, 2 Potions of Healing, a 1st-level scroll (Feather Fall) and the receipt book. About 300 gp plus the items. The receipt book points the party at the other four listings.</p>'
  + npc('Bryan Listington (stat reference)', None, 'Spy + swarm', 'To keep the party working.', 'Bright. "Real gem." Never plain.', 'The hat.', 'See Appendix A for stat blocks.'), open_=False)
 
-WRAP = sec('wrap', '9. Wrap-up: settling in, the base and the six Wonder leads (2:45 to 3:00)', '''
-<h4>Order and timing (15 minutes)</h4>''' + table(['Time', 'Beat'], [['2:45', 'Bryan and the wagon (1 min)'], ['2:46', 'The gift and the deed (3 min)'], ['2:49', 'Welcome Home card, with the per-PC questions asked as they fill it in (4 min)'], ['2:53', 'The crate and the Wonder Map reveal (5 min)'], ['2:58', 'Pick a lead. Optional moth stinger. (2 min)']]) + '''
+WRAP = sec('wrap', '9. Wrap-up: settling in, the base and the six Wonder leads (2:50 to 3:00)', '''
+<h4>Order and timing (10 minutes)</h4>''' + table(['Time', 'Beat'], [['2:50', 'The gift and the deed (2 min). Bryan and the wagon are already settled.'], ['2:52', 'Welcome Home card, with the per-PC questions asked as they fill it in (3 min)'], ['2:55', 'The crate and the Wonder Map reveal (3 min)'], ['2:58', 'Pick a lead. Optional moth stinger. (2 min)']]) + '''
 <h4>Bryan and the wagon</h4>
 <p>If the hat came off, Bryan is gone by morning and the wagon, Brinny and the hoard are theirs (Brinny stays with the base). If he was never exposed, he drives off with a cheerful "Lovely doing business!" and the receipt book stays with him. If he flipped, he leaves a note with the winged stranger\'s last known stop.</p>
 <h4>Claiming the base</h4>
@@ -170,7 +170,7 @@ WRAP = sec('wrap', '9. Wrap-up: settling in, the base and the six Wonder leads (
     ['Judy (Katara)', 'What does she notice about this place that someone from the North Pole would? What does she do first?'],
     ['Dormir (Gabrielle)', 'The first night, she lights the forge. What does she make with the Starsilver, and who is it for?'],
     ['Levi', 'Where is his corner of the new home, and what is the first thing he puts in it?']]) + '''
-<h4>The crate and the Wonder Map reveal (2:53 to 3:00)</h4>
+<h4>The crate and the Wonder Map reveal (2:55 to 3:00)</h4>
 <p>That evening, a crate arrives from Judy\'s parents. They could not come themselves: the shop is full of people asking for the heroes. It holds old books and maps with handwritten notes tucked inside, and a map frame with ten empty pockets and the Star already inked in. A scrap of paper on top says, in a careful hand: <b>"You have been in the paper. Here is what the Lyceum would say if the Lyceum could agree."</b></p>
 <p><b>The reveal.</b> Open the Wonder Map Reveal on a screen (the Interactive tools box) and press "Session 3 reveal", or hand out the Wonder Map print page 1 as the frame. Let the players lay in the two pieces they found. Two fit. Eight stay fogged. Say: "Two fit. There are eight more." Ask Katara what she notices. One piece shows Baldur\'s Gate. The other shows a dark ring and a spiral mark.</p>
 <p><b>Accepted mismatch.</b> The map always shows the Horn ring and Baldur\'s Gate, whichever house they cleared, while the house\'s own lead points at a different Wonder. Say it plainly: the map shows where the Wonders are, and the house lead is a separate clue about which one to follow.</p>

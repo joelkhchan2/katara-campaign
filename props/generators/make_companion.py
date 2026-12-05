@@ -130,12 +130,13 @@ def build():
 
 
 LINKS = [
+    ('Storybook (players, on the big screen)', 'https://claude.ai/artifact/Vam7TQgXX79EFXgWwjkwjz', 'The whole session in pictures, in order. Word locks, hidden objects and traps are built in. DM mode shows your hint and save buttons.'),
     ('Hidden Objects (DM)', 'https://claude.ai/artifact/HwUEy1ByJpzjMPUzJJsi9o', 'Answer key and hint buttons: region, nudge, reveal.'),
-    ('Hidden Objects (players)', 'https://claude.ai/artifact/TAiAUgJajDsgyizfnjZnBu', 'Picture checklist and optional extras. Tick "Hints unlocked" after a successful roll.'),
-    ('Word Locks (DM)', 'https://claude.ai/artifact/GWVyx1fSig1Vt8uXR4YGnT', 'FLAME, GLADE, RUNES, with answers and hints.'),
+    ('Hidden Objects (players)', 'https://claude.ai/artifact/TAiAUgJajDsgyizfnjZnBu', 'The older six-item scenes (Thimble hall, Teahouse lounge, the wagon). The five-room scenes are in the Storybook.'),
+    ('Word Locks (DM)', 'https://claude.ai/artifact/GWVyx1fSig1Vt8uXR4YGnT', 'FLAME, GLADE and RUNES only. QUILT and STEAM are in the Storybook.'),
     ('Word Locks (players)', 'https://claude.ai/artifact/7fBHUHP7mxPRHot6iCEqNM', 'Green, yellow and grey tiles, on-screen keyboard. Hints unlock with a tick box.'),
     ('Feed Gobbet (players)', 'https://claude.ai/artifact/SMhV1RkwfjUe134YC7Zqd6', 'Pick a dish, drop it in the big pot, feed Gobbet and see the transformation. DM stats are closed under each reveal.'),
-    ("Gobbet's Pantry", 'https://claude.ai/artifact/TSMgVAMM9fQhFUjeSkHVVT', 'Round, swipe, rig and key tracker for Teahouse room 2.'),
+    ("Gobbet's Pantry", 'https://claude.ai/artifact/TSMgVAMM9fQhFUjeSkHVVT', 'Round, swipe, rig and key tracker for Gobbet (room 4 in every house), if you run the full rules.'),
     ('Listington Properties (the five listings)', 'https://claude.ai/artifact/RneykbzPqTyBB5gzPfFU6q', 'Player-facing flip-through of the five houses: outside and inside pictures, rooms, Bryan\'s pitch. Use it on a tablet beside the printed cards.'),
     ('Wonder Map Reveal', 'https://claude.ai/artifact/KGVRDfo6NX1SmmcaQ5tVt7', 'Ten fogged map pieces. Tap one to turn it over, or press the Session 3 button when the party finds its two (the two Session 3 pieces).'),
     ('Wonder Map viewer', 'https://claude.ai/artifact/WRiFnatufNcXitTdbrc6W2', 'The map pieces, for the end of the session.'),

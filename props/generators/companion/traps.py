@@ -46,7 +46,7 @@ TRAPS = {
   dict(name='The Steam Vent', ability='CON', dc=12, before='room 4', img='T8-Teahouse-Steam-Vent',
        see='The floor of the pantry corridor is dotted with small brass grilles. One of them hisses, softly, then louder. A white cloud is gathering.',
        spot='Perception DC 10: a hissing grille.',
-       avoid='Closing the valve (Dexterity check DC 10), or the spare valve from room 3, which shuts it automatically.',
+       avoid='Closing the valve (Dexterity check DC 10), or the spare valve from room 3, which shuts it automatically (it is not used up).',
        fail='A burst of hot steam. 1d6 fire damage.', ok='Half damage, from stepping back in time.')],
  'galleon': [
   dict(name='The Rolling Barrels', ability='STR', dc=12, before='room 2', img='T9-Galleon-Rolling-Barrels',
