@@ -137,12 +137,12 @@ def dm_pages():
 <tr><td>0:35 to 0:45</td><td><b>Starsilver and crowd.</b> Gabrielle and the Starsilver. One Persuasion or Intimidation check for the crowd.</td></tr>
 <tr><td>0:45 to 0:55</td><td><b>Family huddle and base.</b> Back room. Ask Katara "What does Judy call them?" Levi asks, Katara and Gabrielle brief him. Two or three knocks and faces at the window (favors, rumors): the shop cannot be a base. Parents say the party needs a base of operations and offer to research the Wonders (cousin at the Lyceum). Ask Levi "Do you want to go with them?" Each player names one thing a home needs. <b>No new clue.</b> Passive Perception 13: a pale moth on the window latch. Then a hand with five slips comes through the window.</td></tr>
 <tr><td>0:55 to 1:05</td><td><b>Bryan.</b> Insight DC 10: selling hard. DC 13: hiding a small complication. Pay about 250 gp (they do not have it) or clear it and keep it free. They choose one of five.</td></tr>
-<tr><td>1:00 to 1:35</td><td><b>Rooms 1 and 2.</b> A puzzle or hazard (15 to 20 min), then a short fight or social scene (about 20).</td></tr>
-<tr><td>1:35 to 1:50</td><td><b>Break.</b> Then a short rest: "take an hour."</td></tr>
-<tr><td>1:50 to 2:25</td><td><b>Finale.</b> Talk, trick and fight routes. Claim the base.</td></tr>
-<tr><td>2:25 to 2:35</td><td><b>Settling in.</b> The base is fully outfitted. One beat per PC: claim a bedroom, ask what is on the wall (ask, never answer). d4 bless at base.</td></tr>
-<tr><td>2:35 to 3:00</td><td><b>Closing.</b> The parents' crate. Six lead cards. The table picks Session 4.</td></tr></table>
-<div class="note">If long: cut the crowd beat first, then shorten the huddle to the offer alone, then room 2 to a skirmish, then settling-in to one line each.</div>
+<tr><td>1:05 to 1:40</td><td><b>Rooms 1 and 2.</b> A puzzle or hazard (15 to 20 min), then a short fight or social scene (about 20). Bryan waits at the foot with the wagon.</td></tr>
+<tr><td>1:40 to 1:55</td><td><b>Break.</b> Then a short rest: "take an hour."</td></tr>
+<tr><td>1:55 to 2:25</td><td><b>Finale.</b> Talk, trick and fight routes. Moth detail. Second map piece.</td></tr>
+<tr><td>2:25 to 2:45</td><td><b>Bryan at the gate.</b> Unmask, chase or fight (hat-off ladder). Wagon search if time.</td></tr>
+<tr><td>2:45 to 3:00</td><td><b>Wrap-up.</b> 2:45 Bryan and the wagon. 2:46 the owner's gift and the deed. 2:49 Welcome Home (per-PC beats as they fill it in; d4 bless). 2:53 the parents' crate and the Wonder Map reveal (two pieces fit, eight fogged). 2:58 six lead cards, the table picks Session 4. Optional moth stinger.</td></tr></table>
+<div class="note">If long: cut the crowd beat first, then shorten the huddle to the offer alone, then room 2 to a skirmish, then the wrap-up to the crate and the lead pick.</div>
 <h2>House rules</h2>
 <ul class="t"><li><b>Free objects:</b> object interactions are free.</li>
 <li><b>Healing potion:</b> bonus action, roll the dice. Whole action, take the highest possible number.</li>
