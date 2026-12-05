@@ -3,7 +3,7 @@ Run from the repo root: python3 -I props/generators/make_companion.py
 Writes sessions/session-3-companion.html. Content lives in props/generators/companion/p1..p4.py."""
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'companion'))
-import p1, p2, p3, p4
+import p1, p2, p3, p4, p5
 
 CSS = '''
 :root{--bg:#fbf7ef;--ink:#2b2418;--muted:#6b5f4a;--rule:#d9cdb2;--card:#fffdf8;--accent:#8a4b1f;--accent2:#2f6b5a;--warn:#a33b2a;--soft:#f3ead7}
@@ -77,13 +77,52 @@ NAV = [
                      ('scene4', 'Scene 4: the huddle'), ('scene5', 'Scene 5: Bryan and the slips')]),
     ('The crawls', [('crawls', 'Crawl overview'), ('c1', '1. Lantern House'), ('c2', '2. Thimble Cottage'), ('c3', '3. Old Gnarl Treehouse'), ('c4', '4. Cloud-Moored Teahouse (Gobbet)'), ('c5', '5. Stranded Galleon')]),
     ('After the crawl', [('bryan', 'Bryan and the wagon'), ('wrap', 'Wrap-up and Wonder leads')]),
-    ('Appendices', [('appA', 'A. Stat blocks'), ('appB', 'B. NPC quick cards'), ('appC', 'C. Puzzles'), ('appE', 'E. Wonder Map'), ('shop', 'F. Optional shop'), ('print', 'G. Print checklist, Levi\'s sheets')]),
+    ('Appendices', [('appA', 'A. Stat blocks'), ('appB', 'B. NPC quick cards'), ('appC', 'C. Puzzles'), ('appE', 'E. Wonder Map'), ('shop', 'F. Optional shop'), ('people', 'H. Party and story so far'), ('links', 'I. Links, print files and assets'), ('print', 'G. Print checklist, Levi\'s sheets')]),
 ]
+
+
+import re as _re
+_ART = 'https://claude.ai/artifact/'
+_GH = 'https://github.com/joelkhchan2/katara-campaign/blob/main/props/session-3/'
+PHRASES = {
+    'Wonder Map Reveal': _ART + 'KGVRDfo6NX1SmmcaQ5tVt7', 'Wonder Map viewer': _ART + 'WRiFnatufNcXitTdbrc6W2',
+    'Hidden Objects': _ART + 'TAiAUgJajDsgyizfnjZnBu', 'Word Locks': _ART + '7fBHUHP7mxPRHot6iCEqNM', 'Word Lock': _ART + '7fBHUHP7mxPRHot6iCEqNM',
+    "Who's Fibbing": _ART + '8sEEf6ak41dkFt6bi2K5MT', 'Who&#x27;s Fibbing': _ART + '8sEEf6ak41dkFt6bi2K5MT', 'Feed Gobbet': _ART + 'SMhV1RkwfjUe134YC7Zqd6',
+    'Puzzle Deck': _GH + 'Puzzle-Deck.pdf', 'Found Papers': _GH + 'Found-Papers.pdf', 'Crawl Guide': _GH + 'Crawl-Guide.pdf', 'Table Props': _GH + 'Table-Props.pdf',
+    'Listing Cards': _GH + 'Listing-Cards.pdf', 'Gate &amp; Ledger': _GH + 'Gate-and-Ledger.pdf', 'Gate and Ledger': _GH + 'Gate-and-Ledger.pdf',
+}
+_SKIP = ('a', 'script', 'style', 'h1', 'h2', 'h3', 'h4', 'h5', 'summary', 'option', 'button', 'title', 'aside')
+_RX = _re.compile('(' + '|'.join(_re.escape(k) for k in sorted(PHRASES, key=len, reverse=True)) + ')')
+
+
+def linkify(html, cap=3):
+    out, depth, seen = [], {}, {}
+    for tok in _re.split(r'(<[^>]+>)', html):
+        if tok.startswith('<'):
+            m = _re.match(r'<(/?)([a-zA-Z0-9]+)', tok)
+            if m:
+                name = m.group(2).lower()
+                if name in _SKIP and not tok.endswith('/>'):
+                    depth[name] = depth.get(name, 0) + (-1 if m.group(1) else 1)
+                if name == 'details' and 'class="sec"' in tok and not m.group(1):
+                    seen = {}
+            out.append(tok)
+        elif any(v > 0 for v in depth.values()):
+            out.append(tok)
+        else:
+            def r(mm):
+                k = mm.group(1)
+                if seen.get(k, 0) >= cap:
+                    return k
+                seen[k] = seen.get(k, 0) + 1
+                return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (PHRASES[k], k)
+            out.append(_RX.sub(r, tok))
+    return ''.join(out)
 
 
 def build():
     nav = ''.join('<h2>%s</h2>%s' % (t, ''.join('<a href="#%s">%s</a>' % (i, n) for i, n in items)) for t, items in NAV)
-    body = (p1.PARTS + p2.PARTS + p3.PARTS + p4.PARTS)
+    body = (p1.PARTS + p2.PARTS + p3.PARTS + p4.PARTS + p5.PARTS)
     return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             '<title>Session 3 Companion</title><style>' + CSS + '</style></head><body><div class="layout"><aside class="nav">' + nav + '</aside><main>'
             '<header class="top"><h1>Session 3: Gawkers and Gables</h1><p class="sub">DM companion for Joel. Level 3, 2014 rules, about 3 hours. Everything needed to run the session is on this page: scenes, read-aloud, NPCs, puzzles, stat blocks, branches and the print list.</p></header>'
@@ -100,7 +139,7 @@ LINKS = [
     ("Who's Fibbing", 'https://claude.ai/artifact/8sEEf6ak41dkFt6bi2K5MT', 'Teaspoon Brigade and Bryan statement cards.'),
     ("Gobbet's Pantry", 'https://claude.ai/artifact/TSMgVAMM9fQhFUjeSkHVVT', 'Round, swipe, rig and key tracker for Teahouse room 2.'),
     ('Listington Properties (the five listings)', 'https://claude.ai/artifact/RneykbzPqTyBB5gzPfFU6q', 'Player-facing flip-through of the five houses: outside and inside pictures, rooms, Bryan\'s pitch. Use it on a tablet beside the printed cards.'),
-    ('Wonder Map Reveal', 'https://claude.ai/artifact/KGVRDfo6NX1SmmcaQ5tVt7', 'Ten fogged map pieces. Tap one to turn it over, or press the Session 3 button when the party finds its two (3A and 3B).'),
+    ('Wonder Map Reveal', 'https://claude.ai/artifact/KGVRDfo6NX1SmmcaQ5tVt7', 'Ten fogged map pieces. Tap one to turn it over, or press the Session 3 button when the party finds its two (the two Session 3 pieces).'),
     ('Wonder Map viewer', 'https://claude.ai/artifact/WRiFnatufNcXitTdbrc6W2', 'The map pieces, for the end of the session.'),
 ]
 
@@ -118,13 +157,13 @@ def build_artifact():
             '<div class="links"><p><b>Interactive tools</b> (separate pages, open at the table)</p><ul>' + links + '</ul></div>'
             '<select id="jump" aria-label="Jump to section">' + opts + '</select>'
             '<div class="tools"><input id="q" placeholder="Search the whole companion (e.g. Gobbet, Pocket, DC 13)"><button id="expand">Expand all</button><button id="collapse">Collapse all</button></div>'
-            + (p1.PARTS + p2.PARTS + p3.PARTS + p4.PARTS) + '</main></div><script>' + JS + "document.getElementById('jump').onchange=e=>{if(e.target.value){location.hash=e.target.value;openHash();e.target.value=''}};" + '</script>')
+            + (p1.PARTS + p2.PARTS + p3.PARTS + p4.PARTS + p5.PARTS) + '</main></div><script>' + JS + "document.getElementById('jump').onchange=e=>{if(e.target.value){location.hash=e.target.value;openHash();e.target.value=''}};" + '</script>')
 
 
 if __name__ == '__main__':
     out2 = 'props/session-3/artifacts/companion.html'
-    open(out2, 'w').write(build_artifact())
+    open(out2, 'w').write(linkify(build_artifact()))
     print('wrote', out2, os.path.getsize(out2) // 1024, 'KB')
     out = 'sessions/session-3-companion.html'
-    open(out, 'w').write(build())
+    open(out, 'w').write(linkify(build()))
     print('wrote', out, os.path.getsize(out) // 1024, 'KB')

@@ -3,6 +3,11 @@ from h import *
 import statblocks as sb
 from p3 import GOBBET_BLOCK, GOBBET_FORMS
 
+
+HB = lambda name, line1, line2, body, note: '<div class="stat"><h4>%s</h4><div class="meta">%s</div><p>%s</p><p class="x">%s</p><div class="tablenote"><b>At this table:</b> %s</div></div>' % (name, line1, line2, body, note)
+SQUAWK = HB('Squawk (gossip pigeon)', 'Tiny beast, unaligned (homebrew, based on a raven)', '<b>Armor Class</b> 12 | <b>Hit Points</b> 3 (1d4+1) | <b>Speed</b> 10 ft., fly 50 ft.', 'STR 2 (-4), DEX 14 (+2), CON 10 (+0), INT 8 (-1), WIS 12 (+1), CHA 14 (+2). <b>Skills</b> Perception +3, Persuasion +4. <b>Senses</b> passive Perception 13. <b>Languages</b> Common. <b>Challenge</b> 0 (0 XP). <b>Mimicry.</b> He can repeat any sentence he has heard. <b>Beak.</b> +4 to hit, 1 piercing. Not meant to fight.', 'He is a talking newspaper courier. If a PC grabs him, he squawks, drops the news and flies off, offended.')
+BRINNY = HB('Brinny (Bryan\'s wagon horse)', 'Large beast, unaligned (a Draft Horse that talks)', '<b>Armor Class</b> 10 | <b>Hit Points</b> 19 (3d10+3) | <b>Speed</b> 40 ft.', 'STR 18 (+4), DEX 10 (+0), CON 12 (+1), INT 6 (-2), WIS 11 (+0), CHA 7 (-2). <b>Senses</b> passive Perception 10. <b>Languages</b> Common (homebrew). <b>Challenge</b> 1/4 (50 XP). <b>Hooves.</b> +6 to hit, 2d4+4 bludgeoning.', 'She will not run or fight for Bryan. Flat, bored and sarcastic. She wants oats, an apple and to be done by dinner.')
+
 STATS = sec('appA', 'Appendix A: Stat blocks (2014 Monster Manual)', '''
 <p>All numbers come from the 2014 Monster Manual (checked against the 5etools data). XP in brackets is the monster\'s own value. Group multipliers and thresholds for three level-3 PCs: <b>Easy 225, Medium 450, Hard 675</b> (adjusted XP). Multiplier: 1 monster x1, 2 x1.5, 3 to 6 x2.</p>
 <h3>Gobbet (homebrew, Teahouse)</h3>''' + GOBBET_BLOCK + '<h4>Gobbet\'s forms</h4>' + table(['Snack', 'Form', 'AC', 'HP', 'Speed', 'What it does'], GOBBET_FORMS)
@@ -18,7 +23,7 @@ STATS = sec('appA', 'Appendix A: Stat blocks (2014 Monster Manual)', '''
  + '<h3>Teahouse</h3>' + sb.block('Pseudodragon', None, 'Treat unconscious from the sting as "falls asleep." 50 XP.')
  + '<h3>Stranded Galleon</h3>' + sb.block('Swarm of Ravens', 'Swarm of Ravens (the parrots)', 'Two of them, reskinned as parrots. 100 XP raw, 150 adjusted: Easy.')
  + sb.block('Giant Octopus', 'Giant Octopus (Old Bilge)', 'The ship\'s lonely pet. 200 XP: Easy. It is in 3-foot water, so difficult terrain for the party.')
- + '<h3>Bryan and Pocket</h3>' + sb.block('Spy', 'Spy (Bryan, if he fights)', 'Flees at half HP. 200 XP.')
+ + '<h3>Bryan, Brinny, Squawk and Pocket</h3>' + SQUAWK + BRINNY + sb.block('Spy', 'Spy (Bryan, if he fights)', 'Flees at half HP. 200 XP.')
  + sb.block('Swarm of Insects', 'Swarm of Insects (reskinned as moths)', 'Pairs with the Spy for a Medium fight: 300 raw, 450 adjusted. The moths are mostly scenery.')
  + sb.block('Commoner', 'Commoner (Pocket)', 'Pocket is a scared ten-year-old. Use the chase, not combat.'))
 
