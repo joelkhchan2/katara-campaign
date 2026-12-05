@@ -42,6 +42,7 @@ L4 = sec('c4', '7.4 The Cloud-Moored Teahouse (a chain of games)', img('A2-The-C
  + '''<p>The cloud is thin and the house is sinking an inch a minute. The spout\'s steam valve has lost six brass fittings, scattered around the cluttered lounge among cushions, cups and teaspoons. Put them back and the spout breathes again.</p>''' + table(['Item', 'Where (DM key)'], [
     ['Valve wheel', 'Under a cushion (left).'], ['Pressure gauge', 'In a teacup (center table).'], ['Cork stopper', 'In the sugar bowl (center table).'],
     ['Washer ring', 'Hanging on a hook with the spoons (top right).'], ['Whistle cap', 'Behind the chair, a small domed brass cap (right).'], ['Steam knob', 'On the windowsill (top left).']])
+ + '<p><b>Optional finds (prizes):</b> a silver teaspoon on a saucer (5 gp) and a small brass candle lantern on the big table (10 gp). The players\' web page shows a gold shower and a pop-up for each.</p>'
  + hints('"Which part of the room?"', '"Check the table."', 'Point at one.') + '<p>If they take too long, the Landing bumps the harbor wall with a harmless thump. Do not make it a penalty.</p>'
  + '<p><b>Reward:</b> when the valve is whole, a torn piece of paper that a moth stuffed into the spout pops out on a rush of cloud. That is <b>map piece A</b>. The house rises an inch and the chimes ring.</p>'
  + '<h3>Room 2: Gran\'s Pantry and Gobbet (a feeding puzzle) <span class="tag">15 to 25 min</span></h3>'
@@ -131,7 +132,8 @@ BRYAN = sec('bryan', '8. Bryan and the wagon', '''
     ['Arrival', 'A cart marked "Listington Properties," a calm horse, crates tied with string and tagged.', 'None'],
     ['After room 1 or the break', 'Tags name addresses the party has not visited, so Bryan has been inside the outer rooms of all five.', 'Investigation DC 12'],
     ['After the finale', 'A moth-stamped coin in the horse\'s feedbag, dust on the seat, a hatbox of spare hats, a lock stamped with a small moth.', 'Perception or Investigation DC 13']]) + '''
-<h4>The wagon search (Hidden Objects, 3 items of proof)</h4>''' + img('C3-Bryans-Wagon', 'Print this scene. Items: Bryan\'s hat with the moth pin, a moth coin, his receipt book.')
+<h4>The wagon search (Hidden Objects, 3 items of proof)</h4>''' + img('C3-Bryans-Wagon', 'Print this scene. Items: Bryan\'s hat, a moth coin, his receipt book.')
+ + '<p><b>Optional finds (prizes), spoils from a spy:</b> purple amethyst crystals (5 gp), a set of silver spoons in a brass dish (10 gp) and a brass astrolabe on the crate (20 gp).</p>'
  + table(['Item', 'Where (DM key)', 'What it proves'], [
     ['The big hat with a gold moth pin on its band', 'Under the red rug (upper center).', 'He wears one like it. Inside the lining is a sleeve for antennae. Dust on the brim.'],
     ['A moth-stamped coin', 'On the red rug at the bottom center.', 'Matches the coins Pocket got from the hollow brick, and the horse\'s feedbag.'],

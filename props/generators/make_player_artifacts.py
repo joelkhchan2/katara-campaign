@@ -10,14 +10,15 @@ from make_artifacts import HO_SCENES, WL, OUT
 WHAT = {
  'fox': 'A small flat brass tile with a fox on it.', 'owl': 'A small flat brass tile with an owl on it.',
  'hare': 'A small flat brass tile with a hare (a big rabbit) on it.', 'heron': 'A small flat brass tile with a heron (a tall bird with long legs) on it.',
- 'thimble': 'A tiny metal cup that goes on your finger so a needle cannot poke you.', 'button': 'A shiny gold button.', 'scissors': 'Sewing scissors.',
+ 'button': 'A shiny gold button.', 'needles': 'Two long thin sticks with points, used to knit wool into scarves.', 'scissors': 'Sewing scissors.',
+ 'spoon': 'A small spoon for stirring tea.', 'lantern': 'A little lamp with a handle and a candle inside.', 'amethyst': 'A cluster of purple crystals.', 'spoons': 'A set of matching spoons.', 'astrolabe': 'A round brass instrument with rings, used to find stars.',
  'wheel': 'A round brass wheel you turn, like a tiny steering wheel.', 'gauge': 'A round dial with a needle. It shows how hard the steam is pushing.',
  'cork': 'A cork. It plugs the neck of a bottle.', 'ring': 'A flat brass ring (called a washer) that seals a pipe joint.',
  'whistle': 'A little domed cap that sits on top of a steam whistle.', 'knob': 'A brass knob you twist to open or close something.',
- 'hat': 'A big floppy hat with a pin shaped like a moth.', 'coin': 'A gold coin with a tiny moth stamped on it.', 'book': 'A leather notebook with a clasp.'}
+ 'hat': 'A big floppy hat.', 'coin': 'A gold coin with a tiny moth stamped on it.', 'book': 'A leather notebook with a clasp.'}
 FOUND = {
  'fox': 'A brass fox. It fits the fox slot.', 'owl': 'A brass owl, tucked in with the spools.', 'hare': 'A brass hare, poking out of a coat pocket.', 'heron': 'A brass heron, in the umbrella stand.',
- 'thimble': 'A silver thimble. Worth 3 gp.', 'button': 'A gold button. Worth 3 gp.', 'scissors': 'Good sewing scissors, hanging on a hook.',
+ 'button': 'A gold button.', 'needles': 'A fine pair of brass-tipped knitting needles.', 'scissors': 'Good sewing scissors, hanging on a hook.', 'spoon': 'A silver teaspoon on a saucer.', 'lantern': 'A small brass candle lantern.', 'amethyst': 'A cluster of amethyst crystals.', 'spoons': 'A set of silver spoons in a brass dish.', 'astrolabe': 'A brass astrolabe, a star-finding instrument.',
  'wheel': 'A brass wheel, under the big red cushion.', 'gauge': 'A round gauge, in a teacup.', 'cork': 'A cork, hiding in the sugar bowl.',
  'ring': 'A flat brass ring on the spoon hooks.', 'whistle': 'A little domed cap, behind the chair.', 'knob': 'A brass knob, on the windowsill.',
  'hat': 'Bryan\'s hat. The brim is dusty with grey powder, and the lining has a strange sleeve in it.', 'coin': 'A gold coin with a tiny moth stamped on it.', 'book': 'Bryan\'s receipt book, full of addresses.'}
@@ -46,7 +47,12 @@ ICONS = {
  'owl': _tile('<path d="M20 16 L25 24 L39 24 L44 16 L46 40 Q32 54 18 40 Z" fill="%s"/><circle cx="26" cy="31" r="5" fill="%s"/><circle cx="38" cy="31" r="5" fill="%s"/><circle cx="26" cy="31" r="2" fill="%s"/><circle cx="38" cy="31" r="2" fill="%s"/><path d="M29 36 L32 42 L35 36 Z" fill="%s"/>' % (DK, BR, BR, DK, DK, BR)),
  'hare': _tile('<ellipse cx="25" cy="19" rx="4" ry="11" fill="%s"/><ellipse cx="39" cy="19" rx="4" ry="11" fill="%s"/><ellipse cx="32" cy="39" rx="13" ry="12" fill="%s"/><circle cx="27" cy="37" r="2" fill="%s"/><circle cx="37" cy="37" r="2" fill="%s"/><circle cx="32" cy="43" r="2" fill="%s"/>' % (DK, DK, DK, BR, BR, BR)),
  'heron': _tile('<path d="M24 14 Q33 14 33 24 Q33 32 36 36 L26 36 Q28 28 28 24 Q28 19 24 18 Z" fill="%s"/><ellipse cx="38" cy="39" rx="10" ry="6" fill="%s"/><path d="M24 15 L14 17 L24 19 Z" fill="%s"/><path d="M34 44 L34 53 M40 44 L40 53" stroke="%s" stroke-width="2.5"/>' % (DK, DK, DK, DK)),
- 'thimble': _svg('<path d="M18 52 L20 30 Q32 14 44 30 L46 52 Z" fill="#c9d1d6" stroke="#6b767c" stroke-width="3"/><path d="M18 46 H46" stroke="#6b767c" stroke-width="3"/>' + ''.join('<circle cx="%d" cy="%d" r="1.6" fill="#6b767c"/>' % (x, y) for x in (26, 32, 38) for y in (28, 34, 40) if not (y == 28 and x != 32))),
+ 'needles': _svg('<line x1="14" y1="54" x2="46" y2="12" stroke="#a9794a" stroke-width="4" stroke-linecap="round"/><line x1="26" y1="56" x2="54" y2="20" stroke="#a9794a" stroke-width="4" stroke-linecap="round"/><circle cx="46" cy="12" r="4" fill="%s"/><circle cx="54" cy="20" r="4" fill="%s"/>' % (BR, BR)),
+ 'spoon': _svg('<ellipse cx="32" cy="18" rx="9" ry="12" fill="#c9d1d6" stroke="#6b767c" stroke-width="3"/><path d="M32 30 V56" stroke="#6b767c" stroke-width="5" stroke-linecap="round"/>'),
+ 'spoons': _svg('<ellipse cx="32" cy="44" rx="24" ry="10" fill="%s" stroke="%s" stroke-width="3"/><ellipse cx="24" cy="24" rx="5" ry="8" fill="#c9d1d6" stroke="#6b767c" stroke-width="2"/><ellipse cx="38" cy="24" rx="5" ry="8" fill="#c9d1d6" stroke="#6b767c" stroke-width="2"/><path d="M24 32 L28 44 M38 32 L34 44" stroke="#6b767c" stroke-width="3"/>' % (BR, BD)),
+ 'lantern': _svg('<path d="M24 14 Q32 4 40 14" fill="none" stroke="%s" stroke-width="3"/><rect x="20" y="14" width="24" height="6" fill="%s"/><rect x="22" y="20" width="20" height="28" fill="#f6dc8b" stroke="%s" stroke-width="3"/><path d="M32 24 Q27 34 32 42 Q37 34 32 24 Z" fill="#e28a2c"/><rect x="18" y="48" width="28" height="6" fill="%s"/>' % (BD, BD, BD, BD)),
+ 'amethyst': _svg('<path d="M14 54 L20 28 L26 54 Z M24 54 L32 14 L40 54 Z M38 54 L46 30 L52 54 Z" fill="#9b6fc4" stroke="#5b3a82" stroke-width="2.5" stroke-linejoin="round"/>'),
+ 'astrolabe': _svg('<circle cx="32" cy="30" r="20" fill="none" stroke="%s" stroke-width="4"/><ellipse cx="32" cy="30" rx="20" ry="8" fill="none" stroke="%s" stroke-width="3"/><ellipse cx="32" cy="30" rx="8" ry="20" fill="none" stroke="%s" stroke-width="3"/><circle cx="32" cy="30" r="4" fill="%s"/><path d="M24 56 H40 M32 50 V56" stroke="%s" stroke-width="4"/>' % (BR, BR, BR, BD, BD)),
  'button': _svg('<circle cx="32" cy="32" r="22" fill="%s" stroke="%s" stroke-width="3"/><circle cx="32" cy="32" r="15" fill="none" stroke="%s" stroke-width="2"/>' % (BR, BD, BD) + ''.join('<circle cx="%d" cy="%d" r="2.6" fill="%s"/>' % (x, y, DK) for x, y in ((27, 27), (37, 27), (27, 37), (37, 37)))),
  'scissors': _svg('<circle cx="20" cy="48" r="8" fill="none" stroke="#6b767c" stroke-width="4"/><circle cx="44" cy="48" r="8" fill="none" stroke="#6b767c" stroke-width="4"/><path d="M24 41 L42 8 L38 40 Z M40 41 L22 8 L26 40 Z" fill="#c9d1d6" stroke="#6b767c" stroke-width="2.5" stroke-linejoin="round"/>'),
  'wheel': _svg('<circle cx="32" cy="32" r="22" fill="none" stroke="%s" stroke-width="5"/><circle cx="32" cy="32" r="5" fill="%s"/>' % (BR, BD) + ''.join('<line x1="32" y1="32" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="4"/>' % (32 + 21 * __import__('math').cos(a * 1.0472), 32 + 21 * __import__('math').sin(a * 1.0472), BR) for a in range(6))),
@@ -84,6 +90,12 @@ PH_CSS = '''
 .card.opt{border-style:dashed}
 .bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--good);width:0;transition:width .3s}
 .toast{min-height:1.5em;font-weight:700}
+.pop{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:50;background:var(--panel);border:3px solid var(--gold);border-radius:16px;padding:14px 26px;text-align:center;font:700 1.35rem var(--font-head);box-shadow:0 8px 30px #0006;pointer-events:none;animation:popin .3s ease-out}
+.pop small{display:block;font:700 1.05rem var(--font-body);color:var(--brass);margin-top:2px}
+@keyframes popin{from{transform:translateX(-50%) scale(.6);opacity:0}}
+.coin{position:fixed;top:-30px;z-index:49;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a8,#e0b030 60%,#9a6a14);box-shadow:0 0 0 1px #7a5412;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.gold{font-weight:700;color:var(--brass)}
 .win{background:var(--soft);border:2px solid var(--good);border-radius:12px;padding:10px 14px;font-weight:700;margin-top:10px}
 '''
 PH_BODY = '''
@@ -95,9 +107,9 @@ PH_BODY = '''
  <div class="panel" style="margin-bottom:12px"><p class="eyebrow" id="house"></p><p id="why" style="margin:0"></p></div>
  <div class="stage" id="stage"></div><p class="toast" id="toast" aria-live="polite"></p>
 </div>
-<div><div class="panel"><h2>Find these</h2><div class="bar"><i id="bar"></i></div><div class="list" id="list"></div>
+<div><div class="panel"><h2>Find these</h2><p class="gold" id="gold"></p><div class="bar"><i id="bar"></i></div><div class="list" id="list"></div>
  <div id="win" class="win" hidden></div>
- <div id="optwrap" hidden><h3 style="margin-top:16px">Extras to spot (optional)</h3><p class="small muted" style="margin:2px 0 0">Not needed, but sharp eyes get a prize.</p><div class="list" id="opt"></div></div></div>
+ <div id="optwrap" hidden><h3 style="margin-top:16px">Extras to spot (optional)</h3><p class="small muted" style="margin:2px 0 0">Not needed, but sharp eyes win gold.</p><div class="list" id="opt"></div></div></div>
  <p class="small muted" style="margin-top:10px"><label><input type="checkbox" id="hu"> Hints unlocked (DM ticks this after a successful roll)</label></p></div></div></div>
 '''
 PH_JS = '''
@@ -105,13 +117,17 @@ const SC=__SC__;const IC=__IC__;const IM=__IM__;const TH=__TH__;let cur=0;const 
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function st(id){return S[id]||(S[id]={found:{},bonus:{},hint:{}})}
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function shower(n){if(RM)return;for(let i=0;i<n;i++){const c=document.createElement('div');c.className='coin';c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.2+Math.random()*1.4)+'s';c.style.animationDelay=(Math.random()*.5)+'s';c.style.width=c.style.height=(10+Math.random()*10)+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),3400)}}
+let popT;function pop(title,sub,coins){document.querySelectorAll('.pop').forEach(x=>x.remove());const d=document.createElement('div');d.className='pop';d.setAttribute('role','status');d.innerHTML=title+(sub?'<small>'+sub+'</small>':'');document.body.appendChild(d);clearTimeout(popT);popT=setTimeout(()=>d.remove(),2600);shower(coins)}
+function total(){let g=0;SC.forEach(s=>{const t=S[s.id];if(t)s.bonus.forEach(b=>{if(t.bonus[b.id])g+=b.gp||0})});return g}
 const $=id=>document.getElementById(id);
 const REG=['top left','top','top right','left','middle','right','bottom left','bottom','bottom right'];
 function cellOf(it){return Math.min(2,Math.floor(it.y/33.34))*3+Math.min(2,Math.floor(it.x/33.34))}
 function tabs(){$('tabs').innerHTML=SC.map((s,i)=>'<button class="tab" role="tab" aria-selected="'+(i===cur)+'" data-i="'+i+'">'+s.tab+'<small>'+s.house+'</small></button>').join('');
  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;$('toast').textContent='';render()})}
 function card(it,done,opt,t){const hl=(t.hint[it.id]||0);
- return '<div class="card'+(done?' done':'')+(opt?' opt':'')+'">'+(done?'<img alt="" src="'+TH[it.id]+'">':'<div class="ico">'+IC[it.id]+'</div>')+'<div><b>'+it.name+'</b><span>'+(done?it.foundp:it.what)+'</span>'
+ return '<div class="card'+(done?' done':'')+(opt?' opt':'')+'">'+(done?'<img alt="" src="'+TH[it.id]+'">':'<div class="ico">'+IC[it.id]+'</div>')+'<div><b>'+it.name+'</b><span>'+(done?it.foundp+(it.gp?' Worth '+it.gp+' gp.':''):it.what)+'</span>'
   +(!done&&!opt&&hl>=1?'<span><b style="display:inline;font-size:.84rem">Hint:</b> '+(hl>=1?'look '+REG[cellOf(it)]+'.':'')+(hl>=2?' '+it.nudge:'')+'</span>':'')
   +(!done&&!opt&&HU&&hl<2?'<button class="btn hb" data-id="'+it.id+'">'+(hl?'Another hint':'Hint')+'</button>':'')+'</div></div>'}
 function render(){tabs();const s=SC[cur],t=st(s.id);$('house').textContent=s.house;$('why').textContent=s.why;
@@ -119,7 +135,7 @@ function render(){tabs();const s=SC[cur],t=st(s.id);$('house').textContent=s.hou
  s.items.forEach(it=>{if(t.found[it.id])h+='<div class="mk found" style="left:'+it.x+'%;top:'+it.y+'%;width:'+(it.r*2)+'%;aspect-ratio:1"></div>';
   else if((t.hint[it.id]||0)>=1){const c=cellOf(it);h+='<div class="cell" style="left:'+(c%3)*33.333+'%;top:'+Math.floor(c/3)*33.333+'%;width:33.333%;height:33.333%"></div>'}});
  s.bonus.forEach(b=>{if(t.bonus[b.id])h+='<div class="mk bonus" style="left:'+b.x+'%;top:'+b.y+'%;width:'+(b.r*2)+'%;aspect-ratio:1"></div>'});
- $('stage').innerHTML=h;let n=0;
+ $('stage').innerHTML=h;let n=0;$('gold').textContent=total()?'Gold found: '+total()+' gp':'';
  $('list').innerHTML=s.items.map(it=>{const d=!!t.found[it.id];if(d)n++;return card(it,d,false,t)}).join('');
  $('bar').style.width=(n/s.items.length*100)+'%';
  $('win').hidden=n<s.items.length;$('win').textContent=s.done;
@@ -129,9 +145,9 @@ function render(){tabs();const s=SC[cur],t=st(s.id);$('house').textContent=s.hou
 function click(e){const s=SC[cur],t=st(s.id),r=$('stage').getBoundingClientRect();
  const px=(e.clientX-r.left)/r.width*100,py=(e.clientY-r.top)/r.height*100,ar=r.height/r.width;
  const it=s.items.find(i=>!t.found[i.id]&&Math.hypot(px-i.x,(py-i.y)*ar)<=i.r);
- if(it){t.found[it.id]=1;save();$('toast').textContent='You found the '+it.name.toLowerCase()+'!';render();return}
+ if(it){t.found[it.id]=1;save();$('toast').textContent='';pop(it.name+' found!','',22);render();return}
  const b=s.bonus.find(i=>!t.bonus[i.id]&&Math.hypot(px-i.x,(py-i.y)*ar)<=i.r);
- if(b){t.bonus[b.id]=1;save();$('toast').textContent='Bonus! You spotted the '+b.name.toLowerCase()+'.';render();return}
+ if(b){t.bonus[b.id]=1;save();$('toast').textContent='';pop(b.name+' found!',b.gp?'+'+b.gp+' gp':'A story clue, not for sale',b.gp?70:22);render();return}
  const m=document.createElement('div');m.className='mk miss';m.style.left=px+'%';m.style.top=py+'%';$('stage').appendChild(m);setTimeout(()=>m.remove(),900);
  $('toast').textContent='Not there. Keep looking.'}
 $('hu').onchange=e=>{HU=e.target.checked;render()};
