@@ -91,7 +91,7 @@ def fibbing():
           '<div class="sp">The Ladle</div><p>"Nobody has come to tea in a month."</p><p>"She always locks the pantry."</p></div>')
     c2 = ('<div class="fib"><h2>Bryan, at the gate</h2><p class="note" style="margin:0 0 4px">Bryan says three things. Exactly one is false. Circle it.</p>'
           '<div class="sp">Bryan Listington</div><p>"I never set foot inside any of those houses."</p><p>"The harbor office gave me the keys."</p><p>"I have never met the owners."</p></div>')
-    return page('<p class="kick">Who\'s Fibbing</p><h1>Who is telling a fib?</h1>' + c1 + c2)
+    return page('<p class="kick">Who\'s Fibbing</p><h1>Who is telling a fib?</h1>' + c2)
 
 
 SNACKS = [('Barley Soup', 'Thin, warm and sleepy. It smells like a nap.'), ('Pizza', 'Cheese, sauce, and a great many opinions.'),
@@ -101,28 +101,34 @@ SNACKS = [('Barley Soup', 'Thin, warm and sleepy. It smells like a nap.'), ('Piz
 
 
 def snacks():
-    cards = ''.join('<div class="snack"><span>Gran\'s Pantry</span><b>%s</b><i>%s</i></div>' % (E(n), E(t)) for n, t in SNACKS)
+    cards = ''.join('<div class="snack"><span>Gobbet\'s Pantry</span><b>%s</b><i>%s</i></div>' % (E(n), E(t)) for n, t in SNACKS)
     return page('<p class="kick">Gobbet\'s snack cart</p><h1>Eight covered dishes</h1><p class="cut">Cut apart. Lay the cards on the cart. Do not tell anyone what they do.</p><div class="snacks">%s</div>' % cards)
 
 
 def build_deck():
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'companion'))
+    import traps as TR
+    R = lambda t: '<div class="riddle">%s</div>' % t
+    L = lambda h: [TR.LOOT[h]['scroll'].replace('Spell scroll', 'A rolled scroll with a red seal').split(' (')[0], 'A small red bottle']
     pages = [
-        wordlock('Lantern House', 'The Gate Lock', 'D1-The-Gate-Lock',
-                 '<div class="riddle">I am fed at dusk and starve at dawn.<br>I climb the wall but have no feet.<br>Give me water and I am gone.</div>'),
-        wordlock('Old Gnarl Treehouse', 'The Trunk Door', 'D2-The-Trunk-Door',
-                 '<div class="riddle">Where the trees step back and the sun comes in,<br>deer step out to feed.<br>What is this place?</div>'),
-        wordlock('Stranded Galleon', 'The Cabin Lock', 'D3-The-Cabin-Lock',
-                 '<div class="riddle">What the shipwright cut to keep the sea honest.</div>', 'The five stones are carved in dwarven script.'),
-        hidden('Thimble Cottage', 'The Hall of Coats', 'C1-Thimble-Cottage-Hall-of-Coats',
-               'The carved door has four animals and four empty brass slots. The seamstress built it as a lock. Find the four brass tiles, one for each animal.',
-               ['A fox tile', 'An owl tile', 'A hare tile', 'A heron tile']),
-        hidden('Cloud-Moored Teahouse', 'The Steam Valve', 'C2-Teahouse-Lounge',
-               'The house is sinking an inch a minute. The spout\'s steam valve has lost six brass fittings, scattered around the lounge. Put them back and the spout will breathe again.',
-               ['A valve wheel', 'A pressure gauge', 'A cork stopper', 'A washer ring', 'A whistle cap', 'A steam knob']),
-        hidden('Bryan\'s Wagon', 'Proof', 'C3-Bryans-Wagon',
-               'Bryan says he is only a salesman. If you can find proof, he cannot talk his way out. Three things in his wagon will tell you more.',
-               ['A big hat with a moth pin on its band', 'A coin stamped with a tiny moth', 'A small leather notebook']),
-        item_cards(), fibbing(), snacks()]
+        wordlock('Lantern House', 'The Gate Lock', 'D1-The-Gate-Lock', R('I am fed at dusk and starve at dawn.<br>I climb the wall but have no feet.<br>Give me water and I am gone.')),
+        wordlock('Thimble Cottage', 'The Thimble Door', 'J1-Thimble-Door-Lock', R('What a seamstress makes from scraps of every colour.')),
+        wordlock('Old Gnarl Treehouse', 'The Trunk Door', 'D2-The-Trunk-Door', R('Where the trees step back and the sun comes in,<br>deer step out to feed.<br>What is this place?')),
+        wordlock('Cloud-Moored Teahouse', 'The Porcelain Door', 'J2-Teahouse-Door-Lock', R('It escapes from a kettle and fogs the window.')),
+        wordlock('Stranded Galleon', 'The Cabin Lock', 'D3-The-Cabin-Lock', R('What the shipwright cut to keep the sea honest.'), 'The five stones are carved in dwarven script.'),
+        hidden('Lantern House', 'The Chart Room', 'I1-Lantern-Chart-Room', 'Eight things are hidden in this room. One of them will help you later.',
+               ['A signal mirror', 'A brass compass', 'A spyglass', 'A ship in a bottle', 'A conch shell', 'A map tied with a red ribbon'] + L('lantern')),
+        hidden('Thimble Cottage', 'The Hall of Coats', 'I2-Thimble-Hall-of-Coats', 'Eight things are hidden in this room. One of them will help you later.',
+               ['A lodestone on a string', 'A brass thimble', 'A tin of buttons', 'A yellow tape measure', 'A tomato pincushion', 'A spool of red thread'] + L('thimble')),
+        hidden('Old Gnarl Treehouse', 'The Great Room', 'I3-Gnarl-Great-Room', 'Eight things are hidden in this room. Two of them will help you later.',
+               ['A bee smoker', 'A wool blanket', "A beekeeper's hat with a veil", 'A honey dipper', 'A jar of honey', 'An acorn-cap teacup'] + L('gnarl')),
+        hidden('Cloud-Moored Teahouse', 'The Lounge', 'I5-Teahouse-Lounge', 'The steam valve has lost six brass fittings, scattered around the lounge. Put them back and the spout will breathe again. Two more things are hidden here too.',
+               ['A valve wheel', 'A pressure gauge', 'A cork stopper', 'A washer ring', 'A whistle cap', 'A steam knob'] + L('teahouse')),
+        hidden('Stranded Galleon', 'The Great Cabin', 'I4-Galleon-Great-Cabin', 'Eight things are hidden in this room. One of them will help you later.',
+               ['A rope with a grappling hook', 'A brass sextant', 'A sand hourglass', 'A pewter tankard', 'A parrot feather', "A brass ship's bell"] + L('galleon')),
+        hidden('Bryan\'s Wagon', 'Proof', 'C3-Bryans-Wagon', 'Bryan says he is only a salesman. If you can find proof, he cannot talk his way out. Six things in his wagon will tell you more.',
+               ['A big hat with a moth pin on its band', 'A coin stamped with a tiny moth', 'A small leather receipt book', 'A luggage tag with a moth stamp', 'A little glass bottle', 'A smoky lantern']),
+        fibbing(), snacks()]
     return doc('Session 3 Puzzle Deck', pages)
 
 

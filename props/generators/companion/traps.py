@@ -18,7 +18,7 @@ TRAPS = {
  'thimble': [
   dict(name='The Pin Volley', ability='DEX', dc=12, before='room 2', img='T3-Thimble-Pin-Volley',
        see='The dining room door stands ajar. A thin red thread is stretched across the doorway at ankle height. On the mantel across the room a fat tomato pincushion sits very still.',
-       spot='Investigation DC 12 notices the thread. Anyone who steps over it carefully is safe.',
+       spot='Investigation DC 12 notices the thread. Anyone who steps over it carefully is safe. This pincushion is the one on the dining-room mantel, not the room 3 one.',
        avoid='Cutting the thread (any blade), stepping over it, or holding a shield up.',
        fail='A volley of pins flies out of the pincushion. 1d6 piercing damage.', ok='They duck and the pins rattle off the wall.'),
   dict(name='The Patchwork Hall', ability='INT', dc=12, before='room 4', img='T4-Thimble-Patchwork-Hall',
@@ -58,7 +58,7 @@ TRAPS = {
        see='A cheerful voice calls from the dark rigging: "Jump overboard, matey! Treasure below!" It sounds a lot like a sea captain. Under the voice, the broken rail is just a step away.',
        spot='Insight DC 12: the voice is a parrot copying a captain.',
        avoid='Covering their ears or tying a rope to the mast.',
-       fail='They step toward the rail and fall 10 feet into the net below. 1d6 bludgeoning damage. A rope helps them up.', ok='They shake it off. Not being tricked is a Wisdom save.')],
+       fail='They step toward the rail and fall 10 feet into the rope net slung under it (the net is in the trap picture, not on the floor plan). 1d6 bludgeoning damage. A rope helps them up.', ok='They shake it off. Not being tricked is a Wisdom save.')],
 }
 
 LOOT = {  # scroll (a first-level cleric spell so Dormir can use it) and a Potion of Healing hidden in every Hidden Objects room

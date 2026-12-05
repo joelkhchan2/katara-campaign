@@ -31,7 +31,7 @@ def use(*prefixes):
     if not k: return None
     if k not in IMG:
         im = Image.open(os.path.join(WEB, k + '.jpg')).convert('RGB')
-        cap = 1400 if k[:2] in ('I1', 'I2', 'I3', 'I4', 'I5') else 960
+        cap = 1400 if k[:2] in ('I1', 'I2', 'I3', 'I4', 'I5') else (640 if im.height >= im.width * 0.9 else 900)
         if im.width > cap: im = im.resize((cap, round(im.height * cap / im.width)), Image.LANCZOS)
         b = io.BytesIO(); im.save(b, 'JPEG', quality=66, optimize=True, progressive=True)
         IMG[k] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
@@ -163,7 +163,7 @@ def trap_page(hid, name, i):
     t = TR.TRAPS[hid][i]
     return dict(type='trap', key='trap-%s-%d' % (hid, i), ch=name, title='Something is not right', cap=t['see'], img=soon('A trap: ' + t['name'], t['img'].split('-')[0]),
                 trap=dict(ability=t['ability'], dc=t['dc'], teach=TR.TEACH, fail=t['fail'], ok=t['ok']),
-                dm='<p><b>%s</b> (%s save, DC %d).</p><ul><li><b>Notice:</b> %s</li><li><b>Avoid:</b> %s</li></ul>' % (t['name'], t['ability'], t['dc'], t['spot'], t['avoid']))
+                dm=('<p><b>Optional.</b> Cut this trap first if the crawl is running long. Just press Next.</p>' if i == 1 else '') + '<p><b>%s</b> (%s save, DC %d).</p><ul><li><b>Notice:</b> %s</li><li><b>Avoid:</b> %s</li></ul>' % (t['name'], t['ability'], t['dc'], t['spot'], t['avoid']))
 
 
 def paper_page(key, ch, cap, imgs, dm='', hide=True):
@@ -189,7 +189,7 @@ LEADS = {
 }
 GIFTS = {
  'lantern': lambda nm: paper_page('thornwhistle', 'Wrap-up', 'A gull drops onto the wagon seat with a letter in its beak. The blue wax seal is pressed with a tiny lighthouse.', [soon('A gull with a letter', 'M6'), soon('The letter', 'P10')], '<p>Only if the Lantern House is the first house cleared. Hand over the listing card as the deed.</p>', hide=False),
- 'galleon': lambda nm: paper_page('quill-tern', 'Wrap-up', 'A tern lands on the wagon seat with a folded letter in its beak and looks very pleased with itself.', [soon('A tern with a letter', 'M6'), soon('The letter', 'P10')], '<p>Only if the Galleon is the first house cleared. Hand over the listing card as the deed.</p>', hide=False),
+ 'galleon': lambda nm: paper_page('quill-tern', 'Wrap-up', 'A tern lands on the wagon seat with a folded letter in its beak and looks very pleased with itself.', soon('A tern with a letter', 'M6'), '<p>Only if the Galleon is the first house cleared. Hand over the listing card as the deed.</p>', hide=False),
  'teahouse': lambda nm: hp('', 'Wrap-up', 'Gran comes home', 'At moonrise a small patchwork balloon bumps against the cloud. A tiny, very old woman climbs out with a carpet bag and a tin of biscuits, looks at the kitchen, then looks at you.', '<p>Gran is too old for the cloud and asks the party to keep the Teahouse "on loan" until she is back. She keeps her old room. Play her; the PCs answer for themselves.</p>', img=soon('Gran arrives by balloon', 'M5')),
  'thimble': lambda nm: hp('', 'Wrap-up', 'Meredith comes to tea', 'There is a knock at the round front door. An old woman with silver hair and a tape measure around her neck stands on the step, holding a cake tin.', '<p>Meredith says the dust and the smithy are too much for one old woman, and the spoons need company more than she needs the house. She keeps one guest room.</p>', img=soon('Meredith Thimble', 'L2')),
  'gnarl': lambda nm: hp('', 'Wrap-up', 'Sorrel decides', 'Sorrel looks you up and down. She looks at the honey. She looks at you again.', '<p>She says, "Mm, you are tenants now," and takes the party in. She keeps her hammock and a share of the honey.</p>', img=use('E6')),

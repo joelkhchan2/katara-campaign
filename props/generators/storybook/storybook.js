@@ -16,20 +16,21 @@ function score(a,g){const r=Array(5).fill('x'),c={};for(let i=0;i<5;i++){if(g[i]
  for(let i=0;i<5;i++){if(r[i]==='g')continue;if(c[g[i]]>0){r[i]='y';c[g[i]]--}}return r}
 const ROWS=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
 const LI=()=>({g:[],h:0,cur:'',rev:0});
+function hintN(t){return Math.max(t.h||0,t.g.length>=5?2:(t.g.length>=3?1:0))}
 function lockHTML(p){const L=D.locks[p.game],t=gs('L'+p.game,LI);
  const won=t.g.includes(L.answer),over=won||t.g.length>=6;let b='';
  for(let r=0;r<6;r++){const w=t.g[r],sc=w?score(L.answer,w):null,cu=!w&&r===t.g.length&&!over;b+='<div class="line">';
   for(let i=0;i<5;i++){const ch=w?w[i]:(cu?(t.cur[i]||''):'');b+='<div class="t '+(sc?sc[i]:(cu&&i===t.cur.length?'cur':''))+'">'+ch+'</div>'}b+='</div>'}
  const km={};t.g.forEach(w=>{const sc=score(L.answer,w);for(let i=0;i<5;i++){const q=km[w[i]],v=sc[i];if(!q||(q==='x'&&v!=='x')||(q==='y'&&v==='g'))km[w[i]]=v}});
  const kb=ROWS.map((row,ri)=>'<div class="kbr">'+(ri===2?'<button class="k wide" data-k="ENTER">Enter</button>':'')+row.split('').map(c=>'<button class="k '+(km[c]||'')+'" data-k="'+c+'">'+c+'</button>').join('')+(ri===2?'<button class="k wide" data-k="BACK" aria-label="Backspace">Del</button>':'')+'</div>').join('');
- const hints=L.hints.slice(0,t.h);
+ const hints=L.hints.slice(0,hintN(t));
  return '<div class="riddle">'+esc(L.riddle)+'</div><div class="board">'+b+'</div><div class="msg" aria-live="polite">'+(won?'':(over?'Out of tries. Ask your DM for a hint.':'Guess '+(t.g.length+1)+' of 6'))+'</div>'
   +(won?'<div class="win">Click! The lock opens. The word was '+L.answer+'.</div>':'')
   +(hints.length?'<div style="border-left:4px solid var(--accent);padding:6px 12px;background:var(--soft);border-radius:0 8px 8px 0">'+hints.map(esc).join('<br>')+'</div>':'')
   +(t.rev&&!won?'<div class="win">The word is '+L.answer+'.</div>':'')+kb
   +'<div class="leg"><span><i style="background:var(--wg)"></i>Right letter, right place</span><span><i style="background:var(--wy)"></i>Right letter, wrong place</span><span><i style="background:var(--wx);opacity:.55"></i>Not in the word</span></div>'}
 function lockDM(p){const L=D.locks[p.game],t=gs('L'+p.game,LI);
- return '<div class="row"><button class="btn" data-a="lh" '+(t.h>=L.hints.length?'disabled':'')+'>Passed the check: give hint '+(t.h+1)+'</button><button class="btn" data-a="lr">Show the word</button><button class="btn warn" data-a="lz">Reset lock</button></div><p class="small muted" style="margin:6px 0 0">Answer: <b>'+L.answer+'</b>. Hints: '+L.hints.map(esc).join(' / ')+'</p><p class="small muted" style="margin:4px 0 0">'+esc(L.reward||'')+'</p>'}
+ return '<div class="row"><button class="btn" data-a="lh" '+(hintN(t)>=L.hints.length?'disabled':'')+'>Passed the check: give hint '+Math.min(L.hints.length,hintN(t)+1)+'</button><button class="btn" data-a="lr">Show the word</button><button class="btn warn" data-a="lz">Reset lock</button></div><p class="small muted" style="margin:6px 0 0">Answer: <b>'+L.answer+'</b>. Hints: '+L.hints.map(esc).join(' / ')+'. They also appear on their own after guess 3 and guess 5.</p><p class="small muted" style="margin:4px 0 0">'+esc(L.reward||'')+'</p>'}
 function lockKey(k){const p=pages()[S.pg];if(!p||p.type!=='lock')return;const L=D.locks[p.game],t=gs('L'+p.game,LI);if(t.g.includes(L.answer))return;
  if(k==='BACK')t.cur=t.cur.slice(0,-1);else if(k==='ENTER'){if(t.cur.length<5){pop('Five letters, please.');return}t.g.push(t.cur);t.cur=''}else if(t.cur.length<5)t.cur+=k;save();render()}
 
@@ -125,7 +126,7 @@ function bind(){const sg=$('stage');if(sg)sg.onpointerdown=huntClick;
  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>act(b.dataset.a,b.dataset.id))}
 function act(a,id){const p=pages()[S.pg];
  if(a==='pick'){if(S.house!==id){S.house=id;S.pack=[];S.g={}}save();render();go(S.pg+1);return}
- if(a==='lh'){const t=gs('L'+p.game,LI);t.h=Math.min(D.locks[p.game].hints.length,(t.h||0)+1)}
+ if(a==='lh'){const t=gs('L'+p.game,LI);t.h=Math.min(D.locks[p.game].hints.length,hintN(t)+1)}
  else if(a==='ps'){S.g['P'+p.key]=1}
  else if(a==='ph'){delete S.g['P'+p.key]}
  else if(a==='lr'){gs('L'+p.game,LI).rev=1}

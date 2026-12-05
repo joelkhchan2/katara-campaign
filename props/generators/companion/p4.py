@@ -46,7 +46,7 @@ NPCS = sec('appB', 'Appendix B: NPC quick cards', '<p>One line each, for glancin
 
 PUZ = sec('appC', 'Appendix C: Puzzle reference', '''
 <h3>Word Lock (the five locks)</h3>
-<p>Five-letter word. Six guesses. No penalty for a miss. Mark each guess: <b>gold</b> = right letter, right spot; <b>silver</b> = right letter, wrong spot; <b>dark</b> = not in the word. Hints after guess 3 and 5. After guess 6, say the answer plainly or let them keep going. Levi is good at Wordle: let him lead, and let Gabrielle coach quietly. Give each guess a "valid word" check: if they guess a non-word, say "the wheels will not turn."</p>''' + table(['Lock', 'Answer', 'Riddle', 'Hint 1 (after guess 3)', 'Hint 2 (after guess 5)'], [
+<p>Five-letter word. Six guesses. No penalty for a miss. Mark each guess: <b>gold</b> = right letter, right spot; <b>silver</b> = right letter, wrong spot; <b>dark</b> = not in the word. Hints after guess 3 and 5, or one hint for each passed Investigation check (DC 10), whichever comes first. After guess 6, say the answer plainly or let them keep going. Levi is good at Wordle: let him lead, and let Gabrielle coach quietly. Give each guess a "valid word" check: if they guess a non-word, say "the wheels will not turn."</p>''' + table(['Lock', 'Answer', 'Riddle', 'Hint 1 (after guess 3)', 'Hint 2 (after guess 5)'], [
     ['Lantern House gate', '<b>FLAME</b>', 'I am fed at dusk and starve at dawn. I climb the wall but have no feet. Give me water and I am gone.', 'What does a lighthouse keeper tend all night?', 'It starts with F.'],
     ['Old Gnarl trunk door', '<b>GLADE</b>', 'Where the trees step back and the sun comes in, deer step out to feed. What is this place?', 'A clearing in the forest.', 'It starts with G.'],
     ['Galleon stern hatch', '<b>RUNES</b>', 'What the shipwright cut to keep the sea honest.', 'What are the marks the dwarves carve called?', 'It starts with R.'],
@@ -100,11 +100,11 @@ PRINT = sec('print', 'Appendix G: Print checklist and Levi\'s sheets', '''
     ['Listing-Cards.pdf', 'Five Listington Properties flyers with the real pictures.', '1 of each', 'Scene 5'],
     ['Bryan-Slips.pdf', 'Bryan\'s five index-card slips (cut apart).', '1 set', 'Scene 5'],
     ['Wonder-Map.pdf', 'Player map, DM map, key (3 pages).', '1 player copy, 1 DM', 'Crawl'],
-    ['Puzzle-Deck.pdf', 'Word Lock sheets and Hidden Objects scenes (see Appendix I), item cards and Gobbet snack cards (8). Needs updating for the five-room set.', '1 of each', 'Crawl rooms'],
+    ['Puzzle-Deck.pdf', 'Paper backup for the Storybook: five Word Lock sheets, five Hidden Objects scenes (eight items each) plus the wagon, Bryan\'s three claims and Gobbet snack cards (8). Print only the chosen house.', '1 of each', 'Crawl rooms'],
     ['Found-Papers.pdf', 'In-world handouts: keeper\'s log, brass plate, Gran\'s note and sign, captain\'s unfinished letter, receipt book, seed packet, shell, anvil mark, the six marks, the Thimble hall table, and the owners\' letters (Thornwhistles, Captain Quill). Cut the two owner letters apart and hand over only the one for the first house cleared.', '1 of each', 'During the crawl'],
     ['Wonder-Lead-Cards.pdf', 'The six Wonder lead cards.', '1 set', 'Closing beat'],
     ['Table-Props.pdf', 'Welcome Home card, creative moves card and tokens.', '1', 'Close and during fights'],
-    ['DM-Table-Card.pdf', 'Three-page DM cheat card.', '1 (yours)', 'Whole session'],
+    ['DM-Table-Card.pdf', 'Three-page DM cheat card: run order with the Trap 2 checkpoint, five houses at a glance, creatures, initiative tracker.', '1 (yours)', 'Whole session'],
     ['Starter-Character-Sheets.pdf', 'How to Play, Creative Moves, Skills in Plain Words, then two pages per class for Levi.', 'Print the one he picks', 'Setup'],
     ['Judy-and-Dormir-Sheets.pdf', 'Level-2 sheets plus the Level 3 card for each.', '1 each', 'Setup'],
     ['Blank-Character-Sheet.pdf', 'A pencil sheet for Katara.', '1', 'Setup']]) + '''

@@ -24,7 +24,7 @@ RUN = sec('run', '0. Run sheet (read this first)', '''
     ['0:35 to 0:45', 'Dormir and the Starsilver, then the crowd.', '<a href="#scene3">Scene 3</a>'],
     ['0:45 to 0:55', 'The family huddle in the back room.', '<a href="#scene4">Scene 4</a>'],
     ['0:55 to 1:05', 'Bryan and the five slips. The party chooses. (Optional: a quick shop.)', '<a href="#scene5">Scene 5</a>'],
-    ['1:05 to 1:45', 'The crawl: rooms 1 to 4 (word lock, encounter, hidden objects, Gobbet), in any order after room 1.', '<a href="#crawls">Crawls</a>'],
+    ['1:05 to 1:45', 'The crawl: rooms 1 to 4 (word lock, encounter, hidden objects, Gobbet), in any order after room 1, with a trap before rooms 2 and 4. Checkpoint: not in room 4 by 1:35? Skip Trap 2.', '<a href="#crawls">Crawls</a>'],
     ['1:45 to 2:00', 'Break (the short rest before the boss).', ''],
     ['2:00 to 2:30', 'Boss fight in the main bedroom (needs the key), then both map pieces.', '<a href="#crawls">Crawls</a>'],
     ['2:30 to 2:50', 'Bryan at the gate: unmask, chase or fight.', '<a href="#bryan">Bryan</a>'],

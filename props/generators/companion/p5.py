@@ -51,12 +51,12 @@ LINKS_SEC = sec('links', 'Appendix I: Links, print files and assets', '''
     ['Wonder Map Reveal', 'The two found pieces and the closing reveal', a(ART + 'KGVRDfo6NX1SmmcaQ5tVt7', 'Open')],
     ['Wonder Map viewer', 'DM view of the map', a(ART + 'WRiFnatufNcXitTdbrc6W2', 'Open')]]) + '''
 <h4>Print files (props/session-3/)</h4>''' + table(['File', 'What it is', 'Who gets it'], [
-    [f('props/session-3/DM-Table-Card.pdf'), 'Run order, house rules, five listings, creatures, initiative tracker', 'DM only'],
-    [f('props/session-3/Crawl-Guide.pdf'), 'The five crawls, puzzle keys, Bryan and the wagon, timing', 'DM only'],
+    [f('props/session-3/DM-Table-Card.pdf'), 'Run order, house rules, five houses at a glance, creatures, initiative tracker', 'DM only'],
+    [f('props/session-3/Crawl-Guide.pdf'), 'The five crawls printed from this companion, with floor plans, traps and flavor rooms', 'DM only'],
     [f('props/session-3/Gate-and-Ledger.pdf'), 'The one-page newspaper', 'Players'],
     [f('props/session-3/Listing-Cards.pdf'), 'Five real estate flyers', 'Players'],
     [f('props/session-3/Bryan-Slips.pdf'), 'Five index card slips', 'Players'],
-    [f('props/session-3/Puzzle-Deck.pdf'), 'Word Locks, Hidden Objects scenes, item cards, Gobbet snack cards (being updated for the five-room set)', 'Players (print only what you need)'],
+    [f('props/session-3/Puzzle-Deck.pdf'), 'Paper backup: five Word Locks, five Hidden Objects scenes plus the wagon, Bryan\'s claims, Gobbet snack cards', 'Players (print only what you need)'],
     [f('props/session-3/Found-Papers.pdf'), 'Keeper\'s log, brass plate, six marks, Gran\'s notes, captain\'s letters, Thimble hall table, Thornwhistle letter, seed packet, shell, anvil mark, moth coins, receipt book', 'Players, when found'],
     [f('props/session-3/Table-Props.pdf'), 'Upgrade menu, home comfort rule, the parents\' crate note, tokens', 'Players and DM'],
     [f('props/session-3/Wonder-Lead-Cards.pdf'), 'Six lead cards with map symbols', 'Players, the closing crate'],

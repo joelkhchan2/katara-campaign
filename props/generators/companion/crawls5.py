@@ -24,12 +24,12 @@ def room(n, title, mins, body):
     return '<h3>Room %s: %s <span class="tag">%s</span></h3>' % (n, title, mins) + body
 
 
-def layout(rows):
-    return '<h4>Layout (numbered rooms)</h4>' + table(['#', 'Room', 'What happens'], rows)
+def layout(plan, rows):
+    return '<h4>Layout (numbered rooms)</h4>' + table(['#', 'Room', 'What happens'], rows) + img(plan, 'Floor plan: rooms 1 to 5 are the way through, A to D are the flavor rooms. Show it on the Storybook.')
 
 
 def flavor(rows):
-    return '<h4>Flavor rooms (optional, no encounter)</h4><p>Let them wander. Each is part of the outfitted base, and some hold a little treasure.</p>' + table(['Room', 'What is there', 'Treasure'], rows)
+    return '<h4>Flavor rooms (optional, no encounter)</h4><p>Let them wander. Each is part of the outfitted base, and some hold a little treasure. <b>Finding it:</b> a quick look finds the treasure with Investigation DC 10. A careful search finds it with no roll but costs a few minutes of the crawl.</p>' + table(['Room', 'What is there', 'Treasure'], rows)
 
 
 def gobbet_room(house, read_aloud, cart_note, extra=''):
@@ -45,11 +45,11 @@ def boss(n_title, read_aloud, body):
 
 INTRO = sec('crawls', '7. The five crawls (the party picks one)', '''
 <p>Only the chosen house is played. The other four are prepped so any pick works. Every house has the <b>same five-room structure</b>, a floor plan with numbered rooms, and four optional flavor rooms.</p>''' + table(['#', 'Room', 'What it is', 'Time'], [
-    ['1', 'Front door', 'A Word Lock. The Word Locks page has FLAME, GLADE, RUNES, QUILT and STEAM.', '5 min'],
+    ['1', 'Front door', 'A Word Lock. The The Storybook room 1 page runs it: FLAME, QUILT, GLADE, STEAM or RUNES.', '5 min'],
     ['2', 'First room', 'The first encounter. Different in every house: a fight, a skirmish or a social scene.', '10 min'],
     ['Trap 1', 'On the way to room 2', 'A saving throw. Each house teaches two different abilities.', '3 min'],
     ['3', 'Hidden Objects room', 'Eight hidden things: six room items (with the <b>helper item</b> for the boss fight), a spell scroll and a Potion of Healing. One hint rung per passed Investigation or Perception check (DC 10).', '8 min'],
-    ['Trap 2', 'On the way to room 4', 'A second saving throw, a different ability.', '3 min'],
+    ['Trap 2', 'On the way to room 4', 'A second saving throw, a different ability. <b>Cut it first</b> if the crawl is running long.', '3 min (optional)'],
     ['4', 'Kitchen: Gobbet', 'Feed Gobbet the right snack and it becomes the key to room 5.', '10 min'],
     ['Short rest', 'Before room 5', 'Lines up with the real break.', 'break'],
     ['5', 'Main bedroom (locked)', 'The boss fight. Needs the key. Afterward: both map pieces, then Bryan.', '25 to 30 min']]) + '''
@@ -60,7 +60,7 @@ INTRO = sec('crawls', '7. The five crawls (the party picks one)', '''
 <p><b>Bryan\'s lie.</b> Every slip carries an "owner says" claim Bryan made up. Each house has plain evidence that contradicts it. Let the players find it. If they do not connect it, the receipt book does later.</p>
 <p><b>Who owns it (only one is theirs).</b> Bryan\'s slips lie in every case: the owners did not "move away". They were driven out or are hiding from the Hawk\'s moths. Clear the <b>first</b> house and its owner reaches them with a gift of the house, for a reason that fits only that house. At every <b>later</b> house the owner comes home and gives a reward instead of the house, plus a <b>guest key</b> (a room for a night and a meal, not a home). The d4 bless only works at the base. If the table clears two houses in one session, the second owner simply returns in the wrap-up.</p>
 <p><b>Outfitted base.</b> Whichever house they clear is fully furnished: four bedrooms, kitchen, dining, parlor, library, baths, a lit forge, storage and outdoor space. Nothing to buy. Ask each player where in the house their wish from Scene 4 lives.</p>
-<p><b>Moth detail.</b> Every house has a small sign the Hawk\'s moths were here. Do not explain it. Ask: "What do you notice?"</p>
+<p><b>Moth detail.</b> Every house has a small sign the Hawk\'s moths were here. Do not explain it. Ask: "What do you notice?" If nobody asks, anyone with a passive Perception of 12 or higher spots it anyway.</p>
 <p><b>Motive format.</b> Every creature has a motive, what it wants, and what ends it by a social, physical or other route. Every fight has 3 or 4 props the players can use.</p>''')
 
 # ---------------------------------------------------------------- 1. Lantern House
@@ -69,14 +69,14 @@ L1 = sec('c1', '7.1 The Lantern House', img('A1-The-Lantern-House', 'The Lantern
     ["Bryan's lie", 'The harbor authority owns it. (The stamp reads "Authroity.")'],
     ['The truth', 'The Thornwhistle family kept the light for generations. They left in a hurry when the moths came.'],
     ['Evidence', 'The brass plate over the mantel ("Kept by the Thornwhistle family. Not for sale.") and the keeper\'s log, both in the kitchen.'],
-    ['Shape', 'A tide race, then a lamp room full of birds and moths.']]) + layout([
+    ['Shape', 'A tide race, then a lamp room full of birds and moths.']]) + layout('H1-Lantern-House', [
     ['1', 'Cliff gate', 'Word Lock FLAME at the top of the forty-step stair.'],
     ['2', 'Dock hall', 'Sir Pinchley and four glow-crabs. Tide clock.'],
     ['3', 'Chart Room', 'Hidden Objects. Helper item: the signal mirror.'],
     ['4', 'Kitchen (Keeper\'s Hall)', 'Gobbet. The plate and the log are here.'],
     ['5', 'Keeper\'s quarters under the lamp (locked)', 'The giant eagle, two raven swarms and the moth cages.'],
     ['A to D', 'Flavor rooms', 'Cellar store, reading nook, bath, oil cellar with a lit forge.']])
- + room(1, 'The Cliff Gate (Word Lock: FLAME)', '5 min', read('A rusted iron gate stands at the top of forty stone steps. A brass padlock with five turning wheels hangs on it. A hanging sign swings beside it. Gulls wheel overhead and a very old fish smell drifts up from the rocks.') + '<p>Open the <a href="' + LOCKS + '" target="_blank" rel="noopener">Word Locks</a> page. The sign (print the Keeper\'s Sign) reads: <i>I am fed at dusk and starve at dawn. I climb the wall but have no feet. Give me water and I am gone.</i> Hints: "What does a lighthouse keeper tend all night?" Then "It starts with F." Then FLAME.</p><p><b>Reward:</b> the gate swings open. A tin box in the gatehouse holds 20 gp and a note that the lamp room is sealed.</p>')
+ + room(1, 'The Cliff Gate (Word Lock: FLAME)', '5 min', read('A rusted iron gate stands at the top of forty stone steps. A brass padlock with five turning wheels hangs on it. A hanging sign swings beside it. Gulls wheel overhead and a very old fish smell drifts up from the rocks.') + '<p>Run it on the Storybook room 1 page. The sign (print the Keeper\'s Sign) reads: <i>I am fed at dusk and starve at dawn. I climb the wall but have no feet. Give me water and I am gone.</i> Hints: "What does a lighthouse keeper tend all night?" Then "It starts with F." Then FLAME.</p><p><b>Reward:</b> the gate swings open. A tin box in the gatehouse holds 20 gp and a note that the lamp room is sealed.</p>')
  + T('lantern', 1) + room(2, 'The Dock Hall: Sir Pinchley and his cousins (a fight with a tide clock)', '10 to 15 min', read('At the bottom of the steps the cave breathes with the tide. A wooden dock runs along one wall, and five dog-sized crabs look up at you with soft blue light in their shells. The biggest one has a chipped claw and a great deal of dignity.')
  + npc('Sir Pinchley and his Four Cousins', 'E5-Sir-Pinchley', '5 giant crabs (glow-crabs)', 'To be left alone. The dock is theirs.', 'A deep, grumpy voice, like a retired colonel. Claws click for emphasis. His cousins echo him.', 'Raises the chipped claw to ask for quiet and holds it there.', 'The Thornwhistles used to feed the crabs scraps. They miss the family.')
  + '''<p>5 giant crabs. 125 XP raw, 250 adjusted: Easy. Stat block in Appendix A (they flash blue when startled).</p>
@@ -92,7 +92,7 @@ L1 = sec('c1', '7.1 The Lantern House', img('A1-The-Lantern-House', 'The Lantern
 <p><b>The six marks.</b> Beneath the lens, six small marks in the dust form a ring with an empty middle: a spiral, a diamond, a triangle, a wavy line, a cross, a circle with a dot. Ask: "What do you think those are?" (Print the Six Marks.)</p>
 <p><b>Moth detail.</b> When the room is calm, the moths drift out through the gallery door and the birds settle at once. Ask Katara what she notices.</p>
 <p><b>The map pieces.</b> The first is under the eagle\'s nest lining. The second is in the ravens\' stash with a foil seal. Reveal both in the Wonder Map Reveal. Then Bryan arrives.</p>''')
- + flavor([['A. Cellar store', 'Barrels of salt fish and a waxed emergency kit under the boat seat.', 'Spell scroll (Cure Wounds, 1st level). Dormir can cast it. Others cannot.'], ['B. Reading nook', 'A spiral stair and a desk of charts.', 'Driftglobe (uncommon) on the desk.'], ['C. Bath', 'A copper tub that stays warm. Nothing hidden.', 'None'], ['D. Oil cellar', 'A lit forge and a lamp-oil still.', '50 gp in the till.']])
+ + flavor([['A. Cellar store', 'Barrels of salt fish and a waxed emergency kit under the boat seat.', 'None. The emergency kit (rope, flint, a tin of biscuits) is useful, not valuable.'], ['B. Reading nook', 'A spiral stair and a desk of charts.', 'Driftglobe (uncommon) on the desk.'], ['C. Bath', 'A copper tub that stays warm. Nothing hidden.', 'None'], ['D. Oil cellar', 'A lit forge and a lamp-oil still.', '50 gp in the till.']])
  + '<h3>Owner and gift</h3><p>The Thornwhistle family. <b>If it is the first house:</b> a gull lands on the wagon with a letter: they cannot return and want the light kept by people who answered. Hand it over as a handout (the text is below, and on the Storybook). <b>If it is a later house:</b> they return by boat, and give a spell scroll of Feather Fall and a guest key to the oil cellar.</p>' + PA.as_handout('thornwhistle')
  + '<p><b>Spotlight.</b> Katara: the log, the plate and the six marks. Gabrielle: Light on a coin and Cure Wounds on the claw. Levi: Grab or Shove a crab, swinging the lens stand, and his book if it is birds or puzzles.</p>'
  + '<p class="small"><b>Bastion note (level 5, check the DMG):</b> Library or Arcane Study, Smithy, Sanctuary or Storehouse.</p>' + branch([
@@ -107,14 +107,14 @@ L2 = sec('c2', '7.2 Thimble Cottage', img('A4-Thimble-Cottage', 'Thimble Cottage
     ["Bryan's lie", 'A retired seamstress moved to the country.'],
     ['The truth', 'Meredith Thimble did not move away. She fled out the back, sneezing dust, when a man in a big hat pushed sugar through the round window for the spoons. She is at her sister\'s across the river.'],
     ['Evidence', 'Unopened letters addressed to her on the hall table. The calendar is crossed out to a Tuesday. Her good scissors still hang on the wall hook. The Teaspoon confesses if asked kindly.'],
-    ['Shape', 'Almost no combat until the boss. The house reacts and the spoons gossip.']]) + layout([
+    ['Shape', 'Almost no combat until the boss. The house reacts and the spoons gossip.']]) + layout('H2-Thimble-Cottage', [
     ['1', 'Front door', 'Word Lock QUILT on a round cottage door.'],
     ['2', 'Dining room', 'The Teaspoon Brigade at a laid tea table.'],
     ['3', 'Hall of Coats and sewing room', 'Hidden Objects. Helper item: the lodestone.'],
     ['4', 'Long Kitchen', 'Gobbet.'],
     ['5', 'Main bedroom (locked)', 'Biscuit the rust monster, nesting in the smith\'s iron bed.'],
     ['A to D', 'Flavor rooms', 'Conservatory, reading loft, bath, smithy.']])
- + room(1, 'The Front Door (Word Lock: QUILT)', '5 min', read('The cottage is the size of a garden shed, wedged between a cobbler and a chandler. A round window with a patchwork curtain looks at you. Across the door, five brass thimbles turn on little spindles. Step inside and the cottage breathes out: the hall lifts and widens into a full-sized home.') + '<p><a href="' + LOCKS + '" target="_blank" rel="noopener">Word Locks</a> page, answer QUILT. A card pinned beside the door: <i>What a seamstress makes from scraps of every colour.</i> Hints: "A blanket made of patches." Then "It starts with Q." Then QUILT.</p><p>Bryan is too tall for the door. He hands over the keys and stays in the lane. "I\'ll mind the lane."</p><p><b>Reward:</b> the door opens, and 20 gp in a tea tin by the door.</p>')
+ + room(1, 'The Front Door (Word Lock: QUILT)', '5 min', read('The cottage is the size of a garden shed, wedged between a cobbler and a chandler. A round window with a patchwork curtain looks at you. Across the door, five brass thimbles turn on little spindles. Step inside and the cottage breathes out: the hall lifts and widens into a full-sized home.') + '<p>Storybook room 1 page, answer QUILT. A card pinned beside the door: <i>What a seamstress makes from scraps of every colour.</i> Hints: "A blanket made of patches." Then "It starts with Q." Then QUILT.</p><p>Bryan is too tall for the door. He hands over the keys and stays in the lane. "I\'ll mind the lane."</p><p><b>Reward:</b> the door opens, and 20 gp in a tea tin by the door.</p>')
  + T('thimble', 1) + room(2, 'The Dining Room: the Teaspoon Brigade', '10 min', read('A long table is laid for tea. Three silver spoons hover over it. When you step in, they all turn to look. One taps the table and another pours.')
  + npc('The Teaspoon Brigade', 'E10-The-Teaspoon-Brigade', '3 flying swords reskinned as spoons', 'Company. They have been lonely and frightened since the owner left.', 'The Teaspoon is prim and fussy. The Dessert Spoon is hearty. The Ladle speaks slowly and warmly. All "talk" by tapping, clinking and pouring. Say what they mean aloud.', 'They tilt toward whoever speaks, like listening heads.', 'A man in a big hat pushed a sugar cube through the round window and told the Teaspoon to say one false thing. It feels awful.')
  + '''<p>3 flying swords. 150 XP raw, 300 adjusted: Easy. They poke the unwelcoming and clink the polite.</p>
@@ -129,7 +129,7 @@ L2 = sec('c2', '7.2 Thimble Cottage', img('A4-Thimble-Cottage', 'Thimble Cottage
 <p><b>Motive.</b> Biscuit has had nothing but old horseshoes since the smith died and Meredith left, and the moth dust in the flue makes it sneeze and panic. <b>What it wants:</b> iron, and someone to feed it. <b>What ends it.</b> <b>Social:</b> Animal Handling DC 13, or its name from the collar. <b>Physical:</b> half HP and it flees to the cellar. <b>Other:</b> the nail bucket, the cellar hatch or the lodestone.</p>
 <h4>Props</h4><ul><li><b>The lodestone</b> (from room 3). Swing it on its string and Biscuit\'s antennae follow it. Disadvantage on its attacks until the end of its next turn.</li><li><b>The bellows.</b> An action to work them: a sooty, heavily obscured 10-ft cloud for a minute.</li><li><b>The quench trough.</b> Biscuit will not step into water. A line of splashed water keeps it back.</li><li><b>The cellar hatch.</b> A readied drop has advantage. A nail bucket in the cellar (Investigation DC 10) lures it in.</li></ul>
 <p><b>Moth detail.</b> Moth dust coats the flue. <b>The map pieces:</b> the first is in the seamstress\'s pattern envelope by the bed. The second is tucked in the quilt where a moth hid it. Then Bryan arrives.</p>''')
- + flavor([['A. Conservatory', 'Glass walls and sleepy ferns.', '2 Potions of Healing in a watering can.'], ['B. Reading loft', 'A ladder and a shelf of pattern books.', 'None'], ['C. Bath', 'A claw-foot tub.', 'None'], ['D. Smithy', 'A forge opening on the garden.', 'Clockwork Amulet (common), 70 gp by the forge.']])
+ + flavor([['A. Conservatory', 'Glass walls and sleepy ferns.', '1 Potion of Healing in a watering can.'], ['B. Reading loft', 'A ladder and a shelf of pattern books.', 'None'], ['C. Bath', 'A claw-foot tub.', 'None'], ['D. Smithy', 'A forge opening on the garden.', 'Clockwork Amulet (common), 70 gp by the forge.']])
  + '<h3>Owner and gift</h3><p>Meredith Thimble. <b>If it is the first house:</b> she comes to tea in the wrap-up. She says the dust and the smithy are too much for one old woman, and the spoons need company more than she needs the house. She keeps one guest room. <b>If it is a later house:</b> she comes home and gives each PC a patched traveling cloak with a hidden pocket and a guest key to her pantry door.</p>'
  + '<p><b>Lead:</b> a clock on the mantel stopped at the same minute as a clock in the attic. Under the attic clock sits an empty glass bottle stamped with a diamond. This points at the Vial.</p>'
  + '<p><b>Spotlight.</b> Katara: the planted evidence and the confession. Gabrielle: the smithy and the armor choice. Levi: tea with the spoons, the nail bucket and the lodestone.</p>'
@@ -144,14 +144,14 @@ L3 = sec('c3', '7.3 Old Gnarl Treehouse', img('A3-Old-Gnarl-Treehouse', 'Old Gna
     ["Bryan's lie", 'A wizard owned it and moved away years ago.'],
     ['The truth', 'Nobody owns Old Gnarl. Sorrel the dryad has lived in it since it was an acorn.'],
     ['Evidence', 'Sorrel: "I have lived here since it was an acorn. No wizard ever signed for it." Her apron holds the only papers: none.'],
-    ['Shape', 'An ally crawl. Sorrel travels with them and helps them make choices.']]) + layout([
+    ['Shape', 'An ally crawl. Sorrel travels with them and helps them make choices.']]) + layout('H3-Old-Gnarl-Treehouse', [
     ['1', 'Trunk door', 'Word Lock GLADE.'],
     ['2', 'Root Hall', 'Sorrel (social) and the shrubs\' skirmish.'],
     ['3', 'Great Room', 'Hidden Objects. Helper items: the bee smoker and the wool blanket.'],
     ['4', 'Hearth Kitchen', 'Gobbet.'],
     ['5', 'Crown bedroom (locked)', 'Two giant wasps and a shrieker in a honey room.'],
     ['A to D', 'Flavor rooms', 'Branch library, workshop, bath, bedroom pod.']])
- + room(1, 'The Trunk Door (Word Lock: GLADE)', '5 min', read('A great oak stands at the end of Mossy Row, wrapped in a spiral stair, with round windows set in its trunk and a glass crown at the top. Bees drift in and out near the top. The door is one wooden leaf carved with leaves, with five turning wooden rings. It smells like rain.') + '<p>Bryan stays at the foot of the tree. "Bees. I have a condition." <a href="' + LOCKS + '" target="_blank" rel="noopener">Word Locks</a>, answer GLADE. A line cut in the frame: <i>Where the trees step back and the sun comes in, deer step out to feed. What is this place?</i> Hints: "A clearing in the forest." Then "It starts with G."</p><p><b>Reward:</b> an acorn-cap pouch in a hollow knot beside the door holds 20 gp.</p>')
+ + room(1, 'The Trunk Door (Word Lock: GLADE)', '5 min', read('A great oak stands at the end of Mossy Row, wrapped in a spiral stair, with round windows set in its trunk and a glass crown at the top. Bees drift in and out near the top. The door is one wooden leaf carved with leaves, with five turning wooden rings. It smells like rain.') + '<p>Bryan stays at the foot of the tree. "Bees. I have a condition." Storybook room 1 page, answer GLADE. A line cut in the frame: <i>Where the trees step back and the sun comes in, deer step out to feed. What is this place?</i> Hints: "A clearing in the forest." Then "It starts with G."</p><p><b>Reward:</b> an acorn-cap pouch in a hollow knot beside the door holds 20 gp.</p>')
  + T('gnarl', 1) + room(2, 'The Root Hall: Sorrel the dryad (social, with a skirmish)', '10 min', read('A woman with bark-brown skin and leaf-green hair looks up from a watering can. "Oh good, tenants. I was starting to think the wasps would win."')
  + npc('Sorrel the dryad', 'E6-Sorrel-the-Dryad', 'Friendly NPC (companion)', 'The wasps out of the honey room, but not hurt. She is worried about the bees.', 'Dry, direct and a little bossy. She says "Mm" before every opinion. She calls the party "tenants" until she likes them.', 'Wipes her hands on her apron, which is full of seed packets.', 'She knows the moths came with the winged stranger. She has a seed packet with a map of a grove. She will show it at the end.', '<p><b>Companion rules.</b> She travels with them and can cast entangle or barkskin if asked politely. She never attacks. If a player wants to play her, say no.</p>')
  + '''<p>Persuasion DC 13 or Nature DC 10 shows the party understands her worry. Two awakened shrubs follow her with rakes and make small grunts. <b>The skirmish:</b> the shrubs "test" the party by rushing at them with rakes. 20 XP, harmless. She asks how they want the wasps out: smoke, honey, or a polite word with the shrieker. Their answer sets their tools for the boss.</p>
@@ -177,14 +177,14 @@ L4 = sec('c4', '7.4 The Cloud-Moored Teahouse', img('A2-The-Cloud-Moored-Teahous
     ["Bryan's lie", 'A tea merchant tired of the wind gave it up.'],
     ['The truth', 'The owner, Gran, left to visit a sick friend and meant to come back. She did not give it up.'],
     ['Evidence', 'A note pinned in the kitchen in Gran\'s hand: "Back at the full moon. Mind the pot. Do not sell!"'],
-    ['Shape', 'Playful. The cloud drifts a little more in each room.']]) + layout([
+    ['Shape', 'Playful. The cloud drifts a little more in each room.']]) + layout('H4-Cloud-Moored-Teahouse', [
     ['1', 'Front door', 'Word Lock STEAM at the top of the rope ladder.'],
     ['2', 'Landing', 'Two blink dogs, reskinned as playful cloud pups.'],
     ['3', 'Lounge', 'Hidden Objects (steam valve parts). Helper item: a spare valve.'],
     ['4', 'Kitchen (belly of the pot)', 'Gobbet. Gran\'s note is pinned here.'],
     ['5', 'Lid bedroom (locked)', 'The pseudodragon on a hoard of sugar cubes and spoons.'],
     ['A to D', 'Flavor rooms', 'Cloud garden, lid loft library, steam bath, spout forge.']])
- + room(1, 'The Front Door (Word Lock: STEAM)', '5 min', read('A giant porcelain teapot floats above Baldur\'s Gate harbor, tied by silver ropes to a berth. Its spout puffs a thick white cloud. A rope ladder hangs from the cloud. At the top, a round white door has five brass dials like little whistles. Wind chimes ring thin and silver.') + '<p>Bryan stays on the pier: "The harbormaster won\'t let wagons out here. And I get dizzy." <a href="' + LOCKS + '" target="_blank" rel="noopener">Word Locks</a>, answer STEAM. A line on the door: <i>It escapes from a kettle and fogs the window.</i> Hints: "What comes out of a kettle?" Then "It starts with S."</p><p><b>Reward:</b> the door opens, and 20 gp in a teapot by the door.</p>')
+ + room(1, 'The Front Door (Word Lock: STEAM)', '5 min', read('A giant porcelain teapot floats above Baldur\'s Gate harbor, tied by silver ropes to a berth. Its spout puffs a thick white cloud. A rope ladder hangs from the cloud. At the top, a round white door has five brass dials like little whistles. Wind chimes ring thin and silver.') + '<p>Bryan stays on the pier: "The harbormaster won\'t let wagons out here. And I get dizzy." Storybook room 1 page, answer STEAM. A line on the door: <i>It escapes from a kettle and fogs the window.</i> Hints: "What comes out of a kettle?" Then "It starts with S."</p><p><b>Reward:</b> the door opens, and 20 gp in a teapot by the door.</p>')
  + T('teahouse', 1) + room(2, 'The Landing: the cloud pups (blink dogs)', '8 to 10 min', read('The landing is a small round hall wrapped in soft cloud. Two blue-grey dogs with long ears stare at you, one winks out in a puff of sparkles and appears on the coat rack.')
  + npc('The cloud pups (blink dogs)', 'E11-The-Blink-Dogs', '2 blink dogs, reskinned', 'To play, and for the cloud to stop making them dizzy.', 'Yips and barks. They "talk" by tilting heads and bamfing. Say what they mean aloud.', 'They bamf and reappear a few feet away, tail wagging.', 'They are Gran\'s pets. The moths scrambled them, so now they hide when they hear a stranger.') + '''
 <p>2 blink dogs. 100 XP raw, 150 adjusted: Easy. They blink away rather than fight hard.</p>
@@ -211,14 +211,14 @@ L5 = sec('c5', '7.5 The Stranded Galleon', img('A5-The-Stranded-Galleon', 'The S
     ["Bryan's lie", 'A retired sea captain. Free if you clear the crew.'],
     ['The truth', 'Captain Hollis Quill never retired. He sailed out in the skiff and is alive, stranded on an island across the sea with a damaged boat. The ship has been waiting for him.'],
     ['Evidence', 'An unfinished letter on the captain\'s desk: "Back by midsummer. Keep the Gull ready." His coat hangs on its hook. The parrots repeat Bryan\'s lines, which proves Bryan has been aboard.'],
-    ['Shape', 'Deck by deck, with a crew that repeats everything it hears.']]) + layout([
+    ['Shape', 'Deck by deck, with a crew that repeats everything it hears.']]) + layout('H5-Stranded-Galleon', [
     ['1', 'Gangplank and stern hatch', 'Word Lock RUNES.'],
     ['2', 'Main deck', 'The parrots (two raven swarms, reskinned).'],
     ['3', 'Great cabin', 'Hidden Objects. Helper item: the rope with a grappling hook.'],
     ['4', 'Galley', 'Gobbet.'],
     ['5', 'Captain\'s cabin (locked, flooded)', 'Old Bilge the giant octopus.'],
     ['A to D', 'Flavor rooms', 'Crow\'s nest, hold, crew bunks, shipwright\'s forge.']])
- + room(1, 'The Gangplank and the Hatch (Word Lock: RUNES)', '5 min', read('A three-masted galleon sits tilted on the cliff top, held by anchor chains driven into the rock. A gangplank runs out over the edge. The sails hang like old laundry, and something up in the rigging screams "PIECES OF EIGHT!" At the stern, a hatch door has five stone slots, each holding a dwarven rune.') + '<p>Bryan stays at the foot of the gangplank with the wagon. "I\'ll mind the horse. Ships make me queasy." <a href="' + LOCKS + '" target="_blank" rel="noopener">Word Locks</a>, answer RUNES. <b>Dormir can read them:</b> each rune is a letter (the Amberspire script, Gabrielle\'s spotlight). A line carved above: <i>What the shipwright cut to keep the sea honest.</i> Hints: "What are the marks the dwarves carve called?" Then "It starts with R."</p><p><b>Reward:</b> the hatch opens, and 20 gp in a boot beside it.</p>')
+ + room(1, 'The Gangplank and the Hatch (Word Lock: RUNES)', '5 min', read('A three-masted galleon sits tilted on the cliff top, held by anchor chains driven into the rock. A gangplank runs out over the edge. The sails hang like old laundry, and something up in the rigging screams "PIECES OF EIGHT!" At the stern, a hatch door has five stone slots, each holding a dwarven rune.') + '<p>Bryan stays at the foot of the gangplank with the wagon. "I\'ll mind the horse. Ships make me queasy." Storybook room 1 page, answer RUNES. <b>Dormir can read them:</b> each rune is a letter (the Amberspire script, Gabrielle\'s spotlight). A line carved above: <i>What the shipwright cut to keep the sea honest.</i> Hints: "What are the marks the dwarves carve called?" Then "It starts with R."</p><p><b>Reward:</b> the hatch opens, and 20 gp in a boot beside it.</p>')
  + T('galleon', 1) + room(2, 'The Main Deck: the parrots', '10 min', read('The main deck is a tangle of rope and sunlight. Bright, loud parrots hang in the rigging. As you step on, one of them says in a man\'s cheerful voice, "I\'ll mind the horse!" Another shrieks, "A real gem!"')
  + npc('The parrots', 'E9-The-Parrots', '2 swarms of ravens (reskinned)', 'Company. They have repeated whatever they hear for months.', 'They mimic the last voice they heard, loudly and badly. A parrot learns a PC\'s catchphrase and repeats it at the worst time.', 'Dive-bomb and flap whenever anyone climbs the rigging.', 'They have heard Bryan many times: "Two pieces! Guarded! SEND THE HEROES!" in his own voice. Let Katara put that together. Hold the third line until the end of the crawl. Early on they say only "I\'ll mind the horse!" and "A real gem!".') + '''
 <p>2 swarms of ravens (as parrots). 100 XP raw, 150 adjusted: Easy. Each swarm has 24 HP.</p>
