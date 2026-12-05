@@ -163,3 +163,110 @@ G4. BALDUR'S GATE (3:2): A busy harbor city on a river near the sea, a great old
 G5. WRAPPED AND READ (3:2): A small shop on a lane, a ribbon-wrapped window, books wrapped in ribbon on every shelf, a long cheerful line of people outside.
 
 G6. POCKET THE BOOK THIEF (3:2): A crowded bookshop in motion, a small kid darting between legs with a book, a glitter tray flying, ribbon streaming, a tall shelf behind.
+
+======================================================================
+H to L. NEW IMAGES FOR THE FIVE-ROOM CRAWLS (added after the 5-room decision)
+======================================================================
+Every house now has 5 numbered rooms plus 4 optional flavor rooms (A to D):
+  1 Front door (Word Lock)   2 First-room encounter   3 Hidden Objects room
+  4 Kitchen (Gobbet)         5 Main bedroom (locked, boss)   A to D flavor rooms (treasure or a magic item)
+SAVE AS: use the file names in brackets, then drop them in props/session-3/illustrations/ (H-Floor-Plans, I-New-Hidden-Objects, J-New-Word-Locks, K-Boss-Rooms, L-New-Characters).
+DO FIRST (they block everything else): the 5 floor plans (H), the 4 new hidden object scenes (I), and the 2 new word locks (J). K and L are optional.
+
+----------------------------------------------------------------------
+H. FLOOR PLANS (3:2, one per house; no text except numbers)
+----------------------------------------------------------------------
+TIPS FOR FLOOR PLANS
+- Use the STYLE LINE, then: "Old parchment fantasy dungeon-map style, painted in watercolor and ink, warm and friendly, no words, no lettering. The ONLY marks allowed are large clear numbered circles 1 to 5 and four smaller lettered circles A, B, C, D, each placed inside its room."
+- ChatGPT often garbles numbers. If so, reply: "Same map, but make the circled numbers 1, 2, 3, 4, 5 and letters A, B, C, D large, plain and correct." If it still fails, tell me the room positions and I will overlay clean numbers.
+- Keep doors visible as small gaps or arched openings, and make the locked room 5 look like it has a small round keyhole door.
+
+H1. LANTERN HOUSE: cutaway side view of a tall lighthouse on a sea cliff, rooms stacked in a cross-section so you can see inside.
+ 1 = the rusted iron cliff gate at the top of a forty-step stone stair (outside, left).
+ 2 = a stone dock hall at the base with a sea cave and a wooden dock open to the water on the left.
+ 3 = a chart room one floor up (map table, shelves of brass instruments).
+ 4 = a round kitchen with a black stove and a pantry.
+ 5 = the keeper's quarters at the top under the lamp: a bedroom with a round door, a nest by the window, the glowing lamp above.
+ A = a cellar store (barrels), B = a reading nook with a spiral stair, C = a small bath, D = an oil cellar with a lit forge.
+
+H2. THIMBLE COTTAGE: top-down floor plan of a cozy cottage that is bigger inside than outside (the front door opens onto a lane at the bottom edge).
+ 1 = the small front door with a round window.
+ 2 = a dining room with a long laid tea table.
+ 3 = a hall of coats and sewing room (coat hooks, a table of spools).
+ 4 = a long kitchen with a big stove and a pantry at the far end.
+ 5 = the main bedroom at the back, an iron bedstead, a round door with a keyhole.
+ A = a conservatory, B = a reading loft with a ladder, C = a bath, D = a smithy with a forge opening onto a back garden.
+
+H3. OLD GNARL TREEHOUSE: cutaway side view of a giant oak, a spiral stair around the trunk, platforms and rooms stacked up through the branches joined by rope bridges.
+ 1 = a round wooden door at the foot of the trunk.
+ 2 = the Root Hall just inside, roots as furniture.
+ 3 = the Great Room on the first platform (round, with a stone hearth).
+ 4 = a hearth kitchen on the second platform.
+ 5 = the crown bedroom at the very top under a glass roof, with a round door, golden honeycomb on the walls.
+ A = a library, B = a workshop with a lit forge, C = a bath with a copper tub in a knothole, D = a bedroom pod on a side platform.
+
+H4. THE CLOUD-MOORED TEAHOUSE: cutaway side view of a giant porcelain teapot floating in a cloud, with a rope ladder to the pier.
+ 1 = a round door at the top of the rope ladder.
+ 2 = the landing (entrance hall) just inside.
+ 3 = a cozy round lounge with low tables.
+ 4 = a kitchen in the belly of the pot, with a little pantry.
+ 5 = a bedroom in the lid of the teapot, a round door with a keyhole.
+ A = a cloud garden on the spout deck, B = a lid loft library with a telescope, C = a bath with a cloud steam room, D = a spout forge.
+
+H5. THE STRANDED GALLEON: cutaway side view of a three-masted ship tilted on a cliff top, showing the decks inside.
+ 1 = the gangplank and a locked hatch door in the stern.
+ 2 = the main deck with ropes and rigging.
+ 3 = the great cabin (a chart table, a curved wall of stern windows).
+ 4 = the galley (a stove, hanging pots).
+ 5 = the captain's cabin at the back, a round door with a keyhole, a broken stern window with seawater coming in.
+ A = the crow's nest, B = the hold with barrels, C = crew bunks, D = a shipwright's forge in the hold with an anvil.
+
+----------------------------------------------------------------------
+I. NEW HIDDEN OBJECTS SCENES (landscape 3:2, busy, cheerful, no text; 6 items each)
+----------------------------------------------------------------------
+The Teahouse lounge (C2) is reused as it is. Check the item list against the picture as before.
+Each scene hides one HELPER ITEM that helps in the boss fight.
+
+I1. LANTERN HOUSE: THE CHART ROOM [I1-Lantern-Chart-Room]
+A round, cozy chart room in a lighthouse: a big map table, shelves of brass instruments, rolled charts in a barrel, a round window with the sea beyond, hanging lanterns, shells, ropes, a model ship, a tin of biscuits. Hidden in the clutter are six things: a small round signal mirror (the helper item) propped in a jar, a brass compass on the table, a brass spyglass half under a chart, a ship in a bottle on a shelf, a spiral conch shell on the windowsill, and a rolled map tied with red ribbon in the barrel.
+ ITEM LIST: signal mirror, brass compass, spyglass, ship in a bottle, conch shell, ribbon-tied map.
+
+I2. THIMBLE COTTAGE: THE HALL OF COATS AND SEWING ROOM [I2-Thimble-Hall-of-Coats]
+A crowded cottage hall and sewing room: coat hooks with many coats, a rug, a shelf of spools, a hall table with a pile of unopened letters, a wall calendar, a pair of good sewing scissors hanging on a hook by the door, boots, hats, baskets, umbrella stand. (Keep the scissors, the letters and the calendar clearly visible but NOT on the item list.) Hidden in the clutter are six things: a horseshoe-shaped lodestone magnet on a red string (the helper item) hanging from a coat pocket, a brass thimble on the table, a tin of buttons, a yellow tape measure, a tomato-shaped pincushion, and a spool of red thread under the rug edge.
+ ITEM LIST: lodestone on a string, brass thimble, button tin, tape measure, tomato pincushion, red thread.
+
+I3. OLD GNARL TREEHOUSE: THE GREAT ROOM [I3-Gnarl-Great-Room]
+A round wooden room inside a tree branch: a stone hearth, soft chairs, a long table, seed packets in jars, hanging herbs, baskets, a watering can, a window full of leaves, a few bees drifting. Hidden in the clutter are six things: a tin bee smoker with a bellows (the helper item) on the hearth, a thick wool blanket folded on a chair (also a helper item), a beekeeper's veiled hat on a hook, a wooden honey dipper in a jar, a jar of golden honey on the shelf, and an acorn-cap teacup on the table.
+ ITEM LIST: bee smoker, wool blanket, beekeeper's hat with veil, honey dipper, jar of honey, acorn-cap teacup.
+
+I4. THE STRANDED GALLEON: THE GREAT CABIN [I4-Galleon-Great-Cabin]
+A ship's stern cabin with a curved wall of windows over the sea, a long chart table, a captain's coat on a hook, an unfinished letter on the desk with a quill (keep the coat and letter visible but NOT on the item list), a swinging lamp, barrels, shelves, a hammock, rope coils. Hidden in the clutter are six things: a coil of rope with a small iron grappling hook (the helper item), a brass sextant on the table, a small sand hourglass, a pewter tankard, a parrot feather sticking out of an inkwell, and a little brass ship's bell on a shelf.
+ ITEM LIST: rope with hook, sextant, hourglass, tankard, parrot feather, brass bell.
+
+----------------------------------------------------------------------
+J. NEW WORD LOCKS AND THE BOSS DOOR (3:2; letters stay blank)
+----------------------------------------------------------------------
+J1. THIMBLE COTTAGE FRONT DOOR LOCK (answer: QUILT) [J1-Thimble-Door-Lock]
+A tiny round wooden cottage door with a brass door knocker and a round window with a patchwork curtain. Across the middle of the door, five rotating brass thimbles in a row, each with a blank band around it for a letter. Cobbled lane, flower box.
+
+J2. TEAHOUSE FRONT DOOR LOCK (answer: STEAM) [J2-Teahouse-Door-Lock]
+A round white porcelain door with blue flowers at the top of a rope ladder in soft cloud, five rotating brass dials in a row on the door like little whistles, each blank for a letter, silver ropes, wind chimes.
+
+J3. THE BOSS DOOR (one picture used for every house; the key door) [J3-Boss-Door]
+A small round wooden bedroom door with a brass keyhole in the middle and key limes and lime leaves carved all around the frame. Soft warm light under the door. Straight-on view, neutral background so it fits any house.
+
+----------------------------------------------------------------------
+K. BOSS ROOMS (optional, 3:2; show on a tablet when the door opens)
+----------------------------------------------------------------------
+K1. LANTERN HOUSE KEEPER'S QUARTERS: a round bedroom under a golden lamp, a big nest by the window with large eggs, ravens in the rafters, hanging glass cages with moths, mirrors. [K1-Lantern-Boss-Room]
+K2. THIMBLE COTTAGE MAIN BEDROOM: a cozy bedroom with an old iron bedstead, a quilt, a smith's tool chest, horseshoes and nails scattered, something rust-colored curled in the corner. [K2-Thimble-Boss-Room]
+K3. OLD GNARL CROWN BEDROOM: a glass-roofed bedroom at the top of a tree, golden honeycomb on every wall, honey dripping, two big wasps, a shriek-bulb on a stalk. [K3-Gnarl-Boss-Room]
+K4. TEAHOUSE LID BEDROOM: a bedroom in the lid of a giant teapot, a pile of sugar cubes and teaspoons, round windows full of cloud, a tiny blue dragon on the pile. [K4-Teahouse-Boss-Room]
+K5. GALLEON CAPTAIN'S CABIN: a flooded captain's cabin, seawater up to the ankles through a broken stern window, a huge orange octopus tentacle curled around the bed post, shiny things everywhere. [K5-Galleon-Boss-Room]
+
+----------------------------------------------------------------------
+L. NEW CHARACTERS (square 1:1, head and shoulders, warm background; optional)
+----------------------------------------------------------------------
+L1. GOBBET: a round, soft, jelly-bellied pantry creature in a bib, big hopeful eyes, a spoon in one little hand, standing in front of a small round door. [L1-Gobbet]
+L2. MEREDITH THIMBLE: an elderly seamstress with silver hair in a bun, round spectacles, a tape measure around her neck, a pincushion on her wrist, a warm tired smile. [L2-Meredith-Thimble]
+L3. CAPTAIN HOLLIS QUILL: a weathered sea captain with a white beard and a patched three-cornered hat, a spyglass under one arm, kind tired eyes, a small island and a damaged skiff behind him. [L3-Captain-Quill]
