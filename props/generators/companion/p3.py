@@ -133,7 +133,7 @@ BRYAN = sec('bryan', '8. Bryan and the wagon', '''
     ['After room 1 or the break', 'Tags name addresses the party has not visited, so Bryan has been inside the outer rooms of all five.', 'Investigation DC 12'],
     ['After the finale', 'A moth-stamped coin in the horse\'s feedbag, dust on the seat, a hatbox of spare hats, a lock stamped with a small moth.', 'Perception or Investigation DC 13']]) + '''
 <h4>The wagon search (Hidden Objects, 6 items of proof)</h4>''' + img('C3-Bryans-Wagon', 'Print this scene. Items: Bryan\'s hat, a moth coin, his receipt book, a moth luggage tag, a little glass bottle, his smoky lantern.')
- + '<p><b>Optional finds (prizes), spoils from a spy:</b> purple amethyst crystals (5 gp), a set of silver spoons in a brass dish (10 gp) and a brass astrolabe on the crate (20 gp), a pair of brass candlesticks (10 gp) and a little glazed rabbit statue (5 gp).</p>'
+ + '<p><b>Optional finds (prizes), spoils from a spy:</b> purple amethyst crystals (5 gp), a set of silver spoons in a brass dish (10 gp) and a brass astrolabe on the crate (20 gp).</p>'
  + table(['Item', 'Where (DM key)', 'What it proves'], [
     ['The big hat with a gold moth pin on its band', 'Under the red rug (upper center).', 'He wears one like it. Inside the lining is a sleeve for antennae. Dust on the brim.'],
     ['A moth-stamped coin', 'On the red rug at the bottom center.', 'Matches the coins Pocket got from the hollow brick, and the horse\'s feedbag.'],
