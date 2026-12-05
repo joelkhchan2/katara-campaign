@@ -28,21 +28,23 @@ L1 = sec('c1', '7.1 The Lantern House (tide race)', img('A1-The-Lantern-House', 
     ['Evidence', 'A brass plate on the Keeper\'s Hall mantel: "Kept by the Thornwhistle family. Not for sale." The keeper\'s log names them. Investigation DC 12 on the slip catches the misspelling.'],
     ['Shape', 'A race: forty cliff steps, a riddle gate, a cave that floods, and a lamp room full of birds.']]) + '''
 <h3>Arriving</h3>''' + read('Forty rough steps cut into the cliff lead up to a rusted gate. A sign hangs from one hinge: KEEPER WANTED, DO NOT APPLY BEFORE BREAKFAST. You hear gulls and wind, and you smell roses that should not still be blooming.')
- + '<p>Bryan stays at the foot of the stair with the wagon. "I\'ll mind the horse." Brinny looks at the sea and does not appear to mind. \"Riveting,\" she says. A small cart is parked here with a calm draft horse (give it a name when someone asks).</p>'
+ + '<p>Bryan stays at the foot of the stair with the wagon. "I\'ll mind the horse." Brinny looks at the sea and does not appear to mind. "Riveting," she says.</p>'
  + '<h3>Room 1: The Gate Lock (Word Lock: FLAME) <span class="tag">10 to 15 min</span></h3>' + img('D1-The-Gate-Lock', 'The gate lock: five brass letter wheels')
  + '''<p>The gate has a padlock of five brass letter wheels. The back of the hanging sign has a riddle scratched into the wood:</p><div class="read"><i>I am fed at dusk and starve at dawn. I climb the wall but have no feet. Give me water and I am gone.</i></div>''' + img('D4-The-Keepers-Sign', 'The back of the sign (add the riddle in your layout)', 'half')
  + hints('"What does a lighthouse keeper tend all night?"', '"It starts with F."', 'FLAME. (Five letters: F, L, A, M, E.)')
- + '<p><b>How it runs:</b> a Word Lock sheet (see Appendix C). Gold, silver, dark feedback. Six guesses. No penalty for a miss.</p>'
+ + '<p><b>How it runs:</b> a Word Lock sheet (see Appendix C). Use the Word Locks player page on the tablet (green is the right letter in the right place, yellow is the right letter in the wrong place, faded grey is not in the word) or the printed sheet. Six guesses. No penalty for a miss.</p>'
  + '<p><b>Reward:</b> the gate swings open. A tin box in the gatehouse holds <b>map piece A</b> and 20 gp. Piece A has a torn jagged edge and a faint moth-dust smear.</p>'
  + '<div class="rules"><b>Rules moment:</b> d20 plus a number against a target (Insight or Investigation on the sign).</div>'
+ + '<h3>Between rooms: the Keeper\'s Hall <span class="tag">3 min</span></h3>' + read('Inside the tower door is a round hall with a table for ten and a cold hearth. A brass plate hangs over the mantel, and a leather logbook lies open on a desk. A cellar door stands ajar, and cold air smells of salt and a very old fish.')
+ + '<p>This is where the evidence lives. Let them read the plate ("Kept by the Thornwhistle family. Not for sale.") and the keeper\'s log (print it, see the Print section). Ask Katara: "Who does that sound like?" It contradicts Bryan\'s "harbor authority." The cellar door leads down to room 2.</p>'
  + '<h3>Room 2: The Sea Cave (a fight with a tide clock) <span class="tag">15 to 20 min</span></h3>' + read('A cellar door opens into a cave that breathes with the tide. A wooden dock runs along one wall, and five dog-sized crabs look up at you from it with soft blue light in their shells. The biggest one has a chipped claw and a great deal of dignity.')
  + npc('Sir Pinchley and his Four Cousins', 'E5-Sir-Pinchley', '5 giant crabs (glow-crabs)', 'To be left alone. The dock is theirs. They guard it because moths dusted the shells blue and made them jumpy.',
        'A deep, grumpy voice, like a retired colonel. Claws click for emphasis. His cousins echo him. He clicks his claw when someone is rude.', 'Raises the chipped claw to ask for quiet and holds it there.',
        'The Thornwhistles used to feed the crabs scraps. They miss the family.')
  + '<p><b>The fight.</b> 5 giant crabs. 125 XP raw, 250 adjusted: Easy. Stat block in Appendix A (reskin: they flash blue when startled).</p>'
- + '''<p><b>Tide clock (6 boxes).</b> Mark one box at the start of each round from round 2.</p>''' + table(['Boxes', 'Effect'], [
-    ['After round 2', 'The dock is wet. Difficult terrain.'], ['After round 4', 'Knee-deep. Athletics DC 10 to move more than 10 ft.'],
-    ['Box 6', 'The water reaches the ledge. Sir Pinchley raises a claw and everyone must stop. A truce until low tide, and a trade. No damage from water.']])
+ + '''<p><b>Tide clock (6 boxes).</b> Mark one box at the start of each round from round 2.</p>''' + table(['When', 'Effect'], [
+    ['Round 2 (box 1)', 'The dock is wet. Difficult terrain.'], ['Round 4 (box 3)', 'Knee-deep. Athletics DC 10 to move more than 10 ft.'],
+    ['Round 7 (box 6)', 'The water reaches the ledge. Sir Pinchley raises a claw and everyone must stop. A truce until low tide, and a trade. No damage from water.']])
  + '''<h4>Creative levers (say yes and set a DC)</h4><ul>
 <li><b>The chipped claw.</b> Fix it (Mending, Cure Wounds, or Medicine DC 10) and Sir Pinchley calls off his cousins. He is grateful and tells them the Thornwhistles left "when the winged one came."</li>
 <li><b>Light cantrip on a coin</b> lures the crabs off the dock.</li>
@@ -60,7 +62,8 @@ L1 = sec('c1', '7.1 The Lantern House (tide race)', img('A1-The-Lantern-House', 
 <p><b>Moth detail (Clue D).</b> When the room is calm, the moths drift out through the gallery door and the birds settle at once. Ask Katara what she notices.</p>
 <p><b>The six marks.</b> Beneath the lens, six small marks in the dust form a ring with an empty middle: a spiral, a diamond, a triangle, a wavy line, a plus sign, a circle with a dot. Do not explain them. Ask: "What do you think those are?"</p>''' + img('F2-The-Six-Marks', 'The six marks (a handout)', 'half') + img('F3-The-Keepers-Log', 'The keeper\'s log (a handout; text in the Print section)', 'half')
  + '''<h3>Rewards</h3><ul><li><b>Map piece B</b> in the ravens\' stash with the stolen shiny things.</li><li><b>Item:</b> Driftglobe (uncommon).</li><li><b>Coins:</b> 90 gp from the stash. Total about 150 gp.</li><li><b>Lead:</b> the six marks and the moths point at the Hawk and the Horn.</li></ul>
-<h3>The base, fully outfitted</h3><p>Keeper\'s Hall (kitchen, dining for ten), four wedge-shaped bedrooms, two baths, Reading Room, Chart Room, Oil Cellar with a lit forge, Sea Cave with dock and boat, Lamp Room. The Keeper\'s Light keeps it warm and looks brighter from outside when someone is home.</p>
+<p><b>Spotlight.</b> Katara: the riddle, the log and the six marks. Gabrielle: Light on a coin, Cure Wounds on Sir Pinchley\'s claw. Levi: Grab or Shove a crab, turning the mirrors, and his book if it is birds or puzzles.</p>
+<h3>The base, fully outfitted</h3><p>Keeper\'s Hall (kitchen, dining for ten), four wedge-shaped bedrooms, two baths, Reading Room, Chart Room, Oil Cellar with a lit forge, Sea Cave with dock and boat, Lamp Room. The Keeper\'s Light keeps it warm and looks brighter from outside when someone is home. Ask each player where in the lighthouse their wish from Scene 4 lives, and let them place it.</p>
 <p class="small"><b>Bastion note (level 5, 2024 rules, check the DMG):</b> Library or Arcane Study (Reading Room and Chart Room), Smithy (Oil Cellar), Sanctuary or Storehouse (Sea Cave).</p>''' + branch([
     ['They skip the riddle and break the gate', 'Strength DC 15, loud. The ravens wake. Start room 2 with the ravens circling overhead (no mechanical effect, just noise).'],
     ['They befriend Sir Pinchley', 'He becomes the base\'s guard. His cousins carry the party\'s boat.'],
