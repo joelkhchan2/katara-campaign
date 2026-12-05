@@ -91,7 +91,35 @@ def build():
             + body + '</main></div><script>' + JS + '</script></body></html>')
 
 
+LINKS = [
+    ('Hidden Objects', 'https://claude.ai/artifact/HwUEy1ByJpzjMPUzJJsi9o', 'Thimble Cottage door, Teahouse valve, Bryan\'s wagon. Hint buttons for region, nudge, reveal.'),
+    ('Word Locks', 'https://claude.ai/artifact/GWVyx1fSig1Vt8uXR4YGnT', 'FLAME, GLADE, RUNES. Wordle-style, with DM hints.'),
+    ("Who's Fibbing", 'https://claude.ai/artifact/8sEEf6ak41dkFt6bi2K5MT', 'Teaspoon Brigade and Bryan statement cards.'),
+    ("Gobbet's Pantry", 'https://claude.ai/artifact/TSMgVAMM9fQhFUjeSkHVVT', 'Round, swipe, rig and key tracker for Teahouse room 2.'),
+    ('Wonder Map viewer', 'https://claude.ai/artifact/WRiFnatufNcXitTdbrc6W2', 'The map pieces, for the end of the session.'),
+]
+
+
+def build_artifact():
+    nav = ''.join('<h2>%s</h2>%s' % (t, ''.join('<a href="#%s">%s</a>' % (i, n) for i, n in items)) for t, items in NAV)
+    opts = '<option value="">Jump to a section...</option>' + ''.join('<option value="%s">%s</option>' % (i, n) for t, items in NAV for i, n in items)
+    links = ''.join('<li><a href="%s" target="_blank" rel="noopener"><b>%s</b></a>: %s</li>' % (u, n, d) for n, u, d in LINKS)
+    css = CSS.replace('body{margin:0;background:var(--bg);', 'body{margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--bg);')
+    dark = '--bg:#1b1812;--ink:#efe6d2;--muted:#b8aa8c;--rule:#3a3427;--card:#241f17;--accent:#e0a064;--accent2:#7cc3ad;--warn:#e48a78;--soft:#2a2418'
+    css += ':root[data-theme="dark"]{' + dark + '}#jump{display:none;width:100%;padding:9px;margin:10px 0;border:1px solid var(--rule);border-radius:6px;background:var(--card);color:var(--ink);font:15px system-ui}@media(max-width:860px){#jump{display:block}}.links{border:1px solid var(--rule);background:var(--soft);border-radius:10px;padding:6px 16px;margin:12px 0;font:14.5px/1.45 system-ui,sans-serif}.links a{color:var(--accent)}.layout{max-width:1280px}aside.nav{height:100vh}'
+    return ('<title>Session 3 Companion</title><meta name="claude:viewport-fit-sides" content="cover"><style>' + css + '</style>'
+            '<div class="layout"><aside class="nav">' + nav + '</aside><main>'
+            '<header class="top"><h1>Session 3: Gawkers and Gables</h1><p class="sub">DM companion for Joel. Level 3, 2014 rules, about 3 hours. Scenes, read-aloud, NPCs, puzzles, stat blocks, branches and the print list.</p></header>'
+            '<div class="links"><p><b>Interactive tools</b> (separate pages, open at the table)</p><ul>' + links + '</ul></div>'
+            '<select id="jump" aria-label="Jump to section">' + opts + '</select>'
+            '<div class="tools"><input id="q" placeholder="Search the whole companion (e.g. Gobbet, Pocket, DC 13)"><button id="expand">Expand all</button><button id="collapse">Collapse all</button></div>'
+            + (p1.PARTS + p2.PARTS + p3.PARTS + p4.PARTS) + '</main></div><script>' + JS + "document.getElementById('jump').onchange=e=>{if(e.target.value){location.hash=e.target.value;openHash();e.target.value=''}};" + '</script>')
+
+
 if __name__ == '__main__':
+    out2 = 'props/session-3/artifacts/companion.html'
+    open(out2, 'w').write(build_artifact())
+    print('wrote', out2, os.path.getsize(out2) // 1024, 'KB')
     out = 'sessions/session-3-companion.html'
     open(out, 'w').write(build())
     print('wrote', out, os.path.getsize(out) // 1024, 'KB')

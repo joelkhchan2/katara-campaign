@@ -1,0 +1,62 @@
+<title>Who's Fibbing</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"><style>
+/* Layout: a working table tool. One column on a phone, side-by-side on a tablet. */
+:root{--bg:#f1f4f3;--panel:#ffffff;--ink:#1a2524;--muted:#5a6967;--line:#d0d9d7;--accent:#1d6f6a;--accent-ink:#ffffff;--brass:#9a6a14;--good:#2b7a4b;--warn:#a3392b;--soft:#e4eeec;
+--gold:#d9a620;--silver:#b8c2c8;--charcoal:#444d52;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-head:"Fraunces",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1514;--panel:#172120;--ink:#e5eeec;--muted:#9eb0ad;--line:#2a3836;--accent:#5ec2b9;--accent-ink:#06201d;--brass:#e0b04c;--good:#6fcf97;--warn:#f08f7f;--soft:#1d2b29;--gold:#e0b030;--silver:#a9b6bd;--charcoal:#3a4448;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1514;--panel:#172120;--ink:#e5eeec;--muted:#9eb0ad;--line:#2a3836;--accent:#5ec2b9;--accent-ink:#06201d;--brass:#e0b04c;--good:#6fcf97;--warn:#f08f7f;--soft:#1d2b29;--gold:#e0b030;--silver:#a9b6bd;--charcoal:#3a4448;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-body);padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);text-wrap:balance;margin:0}
+h1{font-size:1.7rem;line-height:1.15}h2{font-size:1.25rem;margin-bottom:6px}h3{font-size:1.05rem}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:700;margin:0 0 4px}
+.lede{color:var(--muted);max-width:68ch;margin:6px 0 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font:600 .92rem var(--font-body)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tab small{display:block;font-weight:500;opacity:.8;font-size:.72rem}
+button{font:inherit}.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.88rem}
+.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.btn.warn{color:var(--warn)}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}.small{font-size:.82rem}
+.read{border-left:4px solid var(--accent);background:var(--soft);padding:8px 14px;border-radius:0 8px 8px 0;font-style:italic;margin:10px 0}
+.dm{border-left:4px solid var(--warn);background:var(--panel);padding:8px 14px;border-radius:0 8px 8px 0;margin:10px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dm b.l{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--warn);margin-bottom:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:14px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+.who{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);font-weight:700;margin:14px 0 6px}
+.say{display:flex;gap:12px;width:100%;text-align:left;align-items:flex-start;border:2px solid var(--line);background:var(--panel);color:var(--ink);padding:12px 14px;border-radius:10px;margin:6px 0;cursor:pointer;font:italic 1.05rem/1.4 var(--font-head)}
+.say:hover{border-color:var(--accent)}
+.say .c{width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);flex:none;margin-top:3px}
+.say.true{border-color:var(--good);background:var(--soft)}.say.true .c{background:var(--good);border-color:var(--good)}
+.say.false{border-color:var(--warn);background:var(--soft)}.say.false .c{background:var(--warn);border-color:var(--warn)}
+.say .ev{display:block;font:normal .85rem/1.4 var(--font-body);color:var(--muted);margin-top:4px}
+</style>
+<div class="wrap"><p class="eyebrow">Session 3 puzzle</p><h1>Who's Fibbing</h1>
+<p class="lede">Each speaker says things. Exactly one statement is false. Players tap the one they think is a fib. The page tells them if it checks out.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="layout"><div class="panel"><p id="intro" style="margin:0"></p><div id="stm"></div></div>
+<div><div class="panel"><h3>Result</h3><p id="res" class="muted">Pick a statement.</p><div id="conf" class="read" hidden></div></div>
+<div class="panel" style="margin-top:12px"><h3>DM tools</h3><p class="small muted">After a passing Insight or Investigation check, give a hint. Wrong guesses are free.</p><div class="row"><button class="btn" id="hint">Give next hint</button><button class="btn" id="key">Show answer</button><button class="btn warn" id="reset">Reset</button></div><div id="hh" class="dm" hidden><b class="l">Hints given</b><div id="hl"></div></div></div></div></div></div>
+<script>
+const C=[{"id": "spoons", "tab": "The Teaspoon Brigade", "house": "Thimble Cottage", "intro": "Three spoons hover over a laid tea table. Each says two things. Exactly one of the six is false.", "groups": [{"who": "The Teaspoon", "says": [{"t": "\"Madam left on a Tuesday.\"", "ok": true, "ev": "The calendar by the hall door is crossed out up to a Tuesday."}, {"t": "\"She took her good scissors with her.\"", "ok": false, "ev": "The good scissors hang on the hook in the Hall of Coats."}]}, {"who": "The Dessert Spoon", "says": [{"t": "\"The letters on the hall table are all for her.\"", "ok": true, "ev": "Every envelope is addressed to the seamstress."}, {"t": "\"The smithy got too loud, so she left.\"", "ok": true, "ev": "Soot on the walls and a loud old forge. The smithy really is loud."}]}, {"who": "The Ladle", "says": [{"t": "\"Nobody has come to tea in a month.\"", "ok": true, "ev": "Dust on the cups and a stale loaf."}, {"t": "\"She always locks the pantry.\"", "ok": true, "ev": "The pantry has a heavy lock."}]}], "hints": ["Compare what a spoon says to something you actually saw in the hall.", "One statement is about an object. Where did you see that object?"], "confession": "The Teaspoon wobbles. \"A man in a big hat gave me a sugar cube. He said to tell everyone she took her scissors and moved to the country. He never came past the hall. She ran out the back, sneezing dust.\" The spoons now answer questions freely."}, {"id": "bryan", "tab": "Bryan at the gate", "house": "After the finale", "intro": "Bryan arrives to congratulate you and asks for \"the paperwork\". He makes three claims. Exactly one is false.", "groups": [{"who": "Bryan Listington", "says": [{"t": "\"I never set foot inside any of those houses.\"", "ok": false, "ev": "The receipt book lists inner rooms. His boots have moth dust. The parrots and the Teaspoon both quote him."}, {"t": "\"The harbor office gave me the keys.\"", "ok": true, "ev": "They are real harbor-office keys on a tagged ring."}, {"t": "\"I have never met the owners.\"", "ok": true, "ev": "He made the owners up. This is the lie the slips told. It is true that he never met them."}]}], "hints": ["Which claim do the parrots and the Teaspoon contradict?", "Look at the receipt book and his boots."], "confession": "Bryan sweats and fiddles with the hat. \"Fine. Fine. A client pays, I do not ask what for. A winged one, never signs a name. You can have the book. Please do not tell the client.\" (Unmask, chase or fight: see the Bryan section.)"}];let cur=0;const KEY='s3-fb-v1';let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const $=id=>document.getElementById(id);function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function st(id){return S[id]||(S[id]={tried:{},h:0,key:false,won:false})}
+function tabs(){$('tabs').innerHTML=C.map((s,i)=>'<button class="tab" role="tab" aria-selected="'+(i===cur)+'" data-i="'+i+'">'+s.tab+'<small>'+s.house+'</small></button>').join('');document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()})}
+function render(){tabs();const c=C[cur],t=st(c.id);$('intro').textContent=c.intro;let h='',n=0;
+ c.groups.forEach((g,gi)=>{h+='<div class="who">'+g.who+'</div>';g.says.forEach((s,si)=>{const k=gi+'-'+si,tr=t.tried[k];let cl='say';if(tr)cl+=s.ok?' true':' false';else if(t.key&&!s.ok)cl+=' false';
+  h+='<button class="'+cl+'" data-k="'+k+'"><i class="c"></i><span>'+s.t+(tr||t.key?'<span class="ev">'+(s.ok?'Checks out. ':'A fib. ')+s.ev+'</span>':'')+'</span></button>'})});
+ $('stm').innerHTML=h;document.querySelectorAll('.say').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+ $('res').textContent=t.won?'Caught.':(Object.keys(t.tried).length?'Not that one. Try another.':'Pick a statement.');
+ $('conf').hidden=!t.won;$('conf').textContent=c.confession;
+ $('hint').textContent='Give next hint ('+t.h+' of '+c.hints.length+')';$('hint').disabled=t.h>=c.hints.length;
+ $('hh').hidden=t.h<1;$('hl').innerHTML=c.hints.slice(0,t.h).map((x,i)=>'<p style="margin:2px 0"><b>'+(i+1)+'.</b> '+x+'</p>').join('');$('key').textContent=t.key?'Hide answer':'Show answer'}
+function pick(k){const c=C[cur],t=st(c.id),[g,s]=k.split('-').map(Number);t.tried[k]=1;if(!c.groups[g].says[s].ok)t.won=true;save();render()}
+$('hint').onclick=()=>{const t=st(C[cur].id);t.h++;save();render()};$('key').onclick=()=>{const t=st(C[cur].id);t.key=!t.key;save();render()};
+$('reset').onclick=()=>{S[C[cur].id]={tried:{},h:0,key:false,won:false};save();render()};render();
+</script>

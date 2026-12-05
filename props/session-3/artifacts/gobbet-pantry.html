@@ -1,0 +1,89 @@
+<title>Gobbet's Pantry</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"><style>
+/* Layout: a working table tool. One column on a phone, side-by-side on a tablet. */
+:root{--bg:#f1f4f3;--panel:#ffffff;--ink:#1a2524;--muted:#5a6967;--line:#d0d9d7;--accent:#1d6f6a;--accent-ink:#ffffff;--brass:#9a6a14;--good:#2b7a4b;--warn:#a3392b;--soft:#e4eeec;
+--gold:#d9a620;--silver:#b8c2c8;--charcoal:#444d52;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--font-head:"Fraunces",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1514;--panel:#172120;--ink:#e5eeec;--muted:#9eb0ad;--line:#2a3836;--accent:#5ec2b9;--accent-ink:#06201d;--brass:#e0b04c;--good:#6fcf97;--warn:#f08f7f;--soft:#1d2b29;--gold:#e0b030;--silver:#a9b6bd;--charcoal:#3a4448;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1514;--panel:#172120;--ink:#e5eeec;--muted:#9eb0ad;--line:#2a3836;--accent:#5ec2b9;--accent-ink:#06201d;--brass:#e0b04c;--good:#6fcf97;--warn:#f08f7f;--soft:#1d2b29;--gold:#e0b030;--silver:#a9b6bd;--charcoal:#3a4448;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-body);padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-head);text-wrap:balance;margin:0}
+h1{font-size:1.7rem;line-height:1.15}h2{font-size:1.25rem;margin-bottom:6px}h3{font-size:1.05rem}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);font-weight:700;margin:0 0 4px}
+.lede{color:var(--muted);max-width:68ch;margin:6px 0 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer;font:600 .92rem var(--font-body)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tab small{display:block;font-weight:500;opacity:.8;font-size:.72rem}
+button{font:inherit}.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.88rem}
+.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.btn.warn{color:var(--warn)}
+.btn:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}.small{font-size:.82rem}
+.read{border-left:4px solid var(--accent);background:var(--soft);padding:8px 14px;border-radius:0 8px 8px 0;font-style:italic;margin:10px 0}
+.dm{border-left:4px solid var(--warn);background:var(--panel);padding:8px 14px;border-radius:0 8px 8px 0;margin:10px 0;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dm b.l{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--warn);margin-bottom:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+.form{border:2px solid var(--accent)}.form.key{border-color:var(--gold);background:var(--soft)}
+.big{font:700 1.7rem var(--font-head)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.st{background:var(--soft);border-radius:8px;padding:6px 12px;text-align:center}.st b{display:block;font:700 1.3rem var(--font-head)}.st span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hpbar{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin:6px 0}.hpbar i{display:block;height:100%;background:var(--good);transition:width .25s}
+.acts{margin:8px 0 0 18px;padding:0}.acts li{margin:5px 0}
+.pill{display:inline-block;font:700 .7rem var(--font-body);letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
+.pill.warn{color:var(--warn);border-color:var(--warn)}.pill.good{color:var(--good);border-color:var(--good)}
+.cart{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.sn{border:2px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px}
+.sn b{font:700 1.05rem var(--font-head);display:block}.sn i{display:block;font-size:.85rem;color:var(--muted);margin:3px 0 8px}
+.log{max-height:240px;overflow:auto;font-size:.88rem;margin:6px 0 0;padding:0;list-style:none}.log li{padding:4px 0;border-top:1px solid var(--line)}.log li:first-child{border-top:0}
+.win{background:var(--gold);color:#241a00;border-radius:10px;padding:10px 14px;font-weight:700;margin:10px 0}
+</style>
+<div class="wrap"><p class="eyebrow">Session 3 puzzle: Teahouse room 2</p><h1>Gobbet's Pantry</h1>
+<p class="lede">Gobbet turns into whatever it eats. Eight snacks sit on Gran's cart. Seven make a funny or grumpy form. Only one turns Gobbet into the key that opens the round door.</p>
+<div class="layout"><div>
+ <div class="panel form" id="form"></div>
+ <div class="panel" style="margin-top:12px"><h3>Round control</h3>
+  <div class="row" style="margin-top:8px"><span class="pill" id="rd">Round 0</span><button class="btn primary" id="next">Next round</button><button class="btn" id="lull">Lullaby worked</button><button class="btn" id="rigfail">Rig failed: swipe random</button><button class="btn warn" id="reset">Reset</button></div>
+  <p class="small muted" style="margin:8px 0 0">Gobbet swipes a snack every other round (rounds 1, 3, 5). Any change of form restarts the count. Sleeping Gobbet does not swipe.</p>
+  <div class="row" style="margin-top:8px"><span class="small">Damage to the current form:</span><button class="btn" data-d="1">-1</button><button class="btn" data-d="3">-3</button><button class="btn" data-d="5">-5</button><button class="btn" data-d="9">-9</button><button class="btn" data-d="-3">+3</button></div></div>
+ <div class="panel" style="margin-top:12px"><h3>Log</h3><ul class="log" id="log"></ul></div>
+</div>
+<div><div class="panel"><h3>Gran's cart</h3><p class="small muted" style="margin:4px 0 10px"><b>Feed it</b>: a creature next to Gobbet uses its action, no roll. <b>Rig it</b>: Sleight of Hand DC 12 within 10 ft of the cart. On a pass, the chosen snack is Gobbet's next swipe.</p><div class="cart" id="cart"></div></div>
+<div class="panel" style="margin-top:12px"><h3>How to steer it</h3><ul style="margin:6px 0 0 18px;padding:0"><li><b>Feed It.</b> Adjacent, an action, no roll. It changes form at once.</li><li><b>Rig the Snack.</b> Sleight of Hand DC 12, within 10 ft. A second creature can Help for advantage. A failure means a random d8 snack.</li><li><b>Lullaby.</b> Performance, Persuasion or Animal Handling DC 10 puts the current form to sleep.</li><li><b>Nap Time.</b> At 0 HP Gobbet falls asleep. It never dies.</li></ul>
+<div class="dm"><b class="l">Clue ladder</b>1. Lime carvings on the door and a pie tin with lime rind. 2. Gran's sign: "The little door wants a KEY." 3. Match the rind to the carvings (Nature or Investigation DC 10). 4. Mamma Mia's hint. 5. You: "What kind of pie has a door thing in its name?"</div></div></div></div></div>
+<script>
+const F={"base": {"name": "Gobbet (hungry)", "hp": 10, "ac": 10, "spd": 20, "tag": "Base form", "acts": ["<b>Hungry Pat.</b> Pats its belly and nudges the nearest creature holding food. No damage."]}, "soup": {"name": "Weak Baby", "hp": 6, "ac": 8, "spd": 10, "tag": "Weak", "acts": ["<b>Bonk.</b> +1 to hit, 1 bludgeoning (never more than 1).", "<b>Bonus: Wail.</b> One creature within 10 ft, Wis DC 10. On a fail it cannot take reactions until its next turn."]}, "pizza": {"name": "Mamma Mia", "hp": 14, "ac": 12, "spd": 20, "tag": "Medium", "acts": ["<b>Meatball Toss.</b> Ranged +4, 20/40 ft, 1d6+2 bludgeoning.", "<b>Bonus: Scold.</b> One creature within 30 ft, Wis DC 11. On a fail, disadvantage on its next attack.", "<b>Hint (once, on its first turn):</b> \"Eh! Wrong-a food! A door-a wants a KEY. Feed-a me the LIME!\" Big, friendly Italian-style accent."]}, "chicken": {"name": "Chicken", "hp": 12, "ac": 11, "spd": 30, "tag": "Medium", "acts": ["<b>Peck Peck.</b> Two attacks, +4, 1d4+2 piercing each.", "<b>Bonus: Cluck Dash.</b> Dash toward the nearest creature. It must chase. It only clucks."]}, "cheese": {"name": "Mouse", "hp": 6, "ac": 13, "spd": 30, "tag": "Weak", "acts": ["<b>Nibble.</b> +3, 1d4 piercing.", "<b>Bonus: Squeak Scramble.</b> Disengage or Hide.", "<b>Tiny Squeeze.</b> Fits through gaps 3 inches wide."]}, "honey": {"name": "Honey Bear", "hp": 24, "ac": 13, "spd": 25, "tag": "Strong", "acts": ["<b>Claw.</b> +5, <b>2d6+2</b> slashing. The target is sticky (speed -10 until the end of its next turn).", "<b>Bonus: Bear Hug.</b> Grab a creature it hit this turn (escape DC 12). A grabbed creature takes 1d6 bludgeoning at the start of the bear\u2019s turn."]}, "pepper": {"name": "Spark Sneezer", "hp": 14, "ac": 11, "spd": 20, "tag": "Strong", "acts": ["<b>Sneeze.</b> 15-ft cone, Dex DC 12. 2d6 fire on a fail, half on a success. It ignites nothing.", "<b>Bonus: Wind-up.</b> The next Sneeze deals 3d6. The wind-up is obvious, so it is dodgeable."]}, "cake": {"name": "Birthday Bouncer", "hp": 18, "ac": 13, "spd": 25, "tag": "Medium", "acts": ["<b>Slam.</b> +5, 1d8+3 bludgeoning.", "<b>Bonus: Pop Confetti.</b> 10-ft burst, Con DC 12 or blinded until the end of its next turn.", "<b>Bouncy.</b> Leaps 20 ft with no run-up."]}, "pie": {"name": "The Key", "hp": 1, "ac": 15, "spd": 0, "tag": "The answer", "acts": ["A Tiny brass key with a lime-green ribbon. An object, immune to all damage, takes no actions. Picking it up is a free object interaction. It fits the round door."]}};const SN=[["soup", "Barley Soup", "Thin, warm and sleepy. It smells like a nap."], ["pizza", "Pizza", "Cheese, sauce, and a great many opinions."], ["chicken", "Roast Chicken", "Golden and glossy. It looks like it might run."], ["cheese", "Cheese", "A small wedge, full of holes. Somebody has nibbled the corner."], ["honey", "Honey", "A jar of gold, dripping. It will not stay off your fingers."], ["pepper", "Hot Pepper", "One tiny red pepper. A very bad idea."], ["cake", "Cake", "Three layers and one candle. It wants a party."], ["pie", "Key Lime Pie", "A pale green pie with a curl of lime rind on top."]];const $=id=>document.getElementById(id);
+let G={round:0,form:'base',hp:10,asleep:false,next:null,nextSwipe:1,log:[],won:false};
+const KEY='s3-gobbet-v1';try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.form)G=x}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}}
+function log(t){G.log.unshift('R'+G.round+': '+t);G.log=G.log.slice(0,40)}
+const ORDER=SN.map(s=>s[0]);
+function setForm(id,why){G.form=id;G.hp=F[id].hp;G.asleep=false;G.nextSwipe=G.round+2;G.next=null;if(id==='pie'){G.won=true;log(why+' It becomes the key.')}else log(why+' Now: '+F[id].name+'.')}
+function swipe(){const id=G.next||ORDER[Math.floor(Math.random()*8)];const how=G.next?'Rigged swipe':'Random swipe (d8)';setForm(id,how+': '+SN.find(s=>s[0]===id)[1]+'.')}
+function nextRound(){if(G.won)return;G.round++;if(G.asleep){log('Asleep. No swipe.');}else if(G.round>=G.nextSwipe)swipe();else log('No swipe. Acts in '+F[G.form].name+'.');save();render()}
+function feed(id){if(G.won)return;setForm(id,'Fed: '+SN.find(s=>s[0]===id)[1]+'.');save();render()}
+function rig(id){G.next=id;log('Rigged: next swipe is '+SN.find(s=>s[0]===id)[1]+'.');save();render()}
+function dmg(n){if(G.won||G.asleep)return;G.hp=Math.min(F[G.form].hp,G.hp-n);if(G.hp<=0){G.hp=0;G.asleep=true;G.form='base';G.hp=F.base.hp;log('Knocked out. Gobbet falls asleep and returns to base form.')}save();render()}
+function render(){const f=F[G.form];const el=$('form');el.className='panel form'+(G.form==='pie'?' key':'');
+ let h='<div class="row"><span class="pill '+(G.asleep?'warn':(G.won?'good':''))+'">'+(G.won?'Door unlocked':G.asleep?'Asleep':f.tag)+'</span></div><div class="big">'+f.name+'</div>';
+ if(G.won)h+='<div class="win">The key forms. Pick it up (a free object interaction) and turn it in the round door. The door swings open. Gobbet pops back, burps, and falls asleep content.</div>';
+ h+='<div class="stats"><div class="st"><b>'+f.ac+'</b><span>AC</span></div><div class="st"><b>'+(G.asleep?'0':G.hp)+' / '+f.hp+'</b><span>HP</span></div><div class="st"><b>'+f.spd+'</b><span>Speed</span></div></div>'
+ +'<div class="hpbar"><i style="width:'+(f.hp?Math.max(0,G.hp/f.hp*100):0)+'%"></i></div>';
+ h+=G.asleep?'<p>Gobbet is asleep in base form. It does not act or swipe. Feed it to wake it in a new form.</p>':'<ul class="acts">'+f.acts.map(a=>'<li>'+a+'</li>').join('')+'</ul>';
+ if(G.next)h+='<p class="small"><span class="pill good">Rigged</span> The next swipe is '+SN.find(s=>s[0]===G.next)[1]+'.</p>';
+ el.innerHTML=h;
+ $('rd').textContent='Round '+G.round+' (next swipe: round '+G.nextSwipe+')';
+ $('cart').innerHTML=SN.map(s=>'<div class="sn"><b>'+s[1]+'</b><i>'+s[2]+'</i><div class="row"><button class="btn primary" data-f="'+s[0]+'">Feed it</button><button class="btn" data-r="'+s[0]+'">Rig: passed</button></div></div>').join('');
+ document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>feed(b.dataset.f));document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>rig(b.dataset.r));
+ $('log').innerHTML=G.log.map(l=>'<li>'+l+'</li>').join('')||'<li class="muted">Nothing yet. Press Next round.</li>'}
+$('next').onclick=nextRound;
+$('lull').onclick=()=>{if(G.won)return;G.asleep=true;G.form='base';G.hp=F.base.hp;log('Lullaby worked. Gobbet falls asleep.');save();render()};
+$('rigfail').onclick=()=>{if(G.won)return;G.next=null;log('Rig failed. The next swipe is random.');save();render()};
+$('reset').onclick=()=>{G={round:0,form:'base',hp:10,asleep:false,next:null,nextSwipe:1,log:[],won:false};save();render()};
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>dmg(+b.dataset.d));
+render();
+</script>

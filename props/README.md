@@ -22,3 +22,12 @@
 - `Found-Papers.pdf`: keeper's log, brass plate, six marks, Gran's notes, captain's letter, seed packet, shell, anvil mark, moth coins, receipt book.
 - `Listing-Cards.pdf` now uses the real exteriors. Source art is in `props/session-3/illustrations/`; `assets/print` and `assets/web` are generated JPEG copies.
 - Generators: `make_puzzle_deck.py`, `make_companion.py` (content in `props/generators/companion/`).
+
+## Session 3 Claude Artifacts (private, owner-only until shared)
+Sources in `props/session-3/artifacts/`, built by `props/generators/make_artifacts.py` and `make_companion.py`.
+- Companion: https://claude.ai/artifact/PDZMz1Wt7PuB9PTND3EvaC
+- Hidden Objects: https://claude.ai/artifact/HwUEy1ByJpzjMPUzJJsi9o
+- Word Locks: https://claude.ai/artifact/GWVyx1fSig1Vt8uXR4YGnT
+- Who's Fibbing: https://claude.ai/artifact/8sEEf6ak41dkFt6bi2K5MT
+- Gobbet's Pantry: https://claude.ai/artifact/TSMgVAMM9fQhFUjeSkHVVT
+- Wonder Map viewer: https://claude.ai/artifact/WRiFnatufNcXitTdbrc6W2
