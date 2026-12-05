@@ -69,3 +69,18 @@
 .big{display:inline-block;text-decoration:none}
 @keyframes pg{from{opacity:0;transform:translateY(6px)}}
 .book{animation:pg .22s ease-out}
+.paper{--pk:#2c2418;color:var(--pk);background:#f4ead2;border:1px solid #c9b48a;border-radius:6px;padding:16px 20px;font:1.08rem/1.55 Georgia,'Times New Roman',serif;box-shadow:0 2px 0 #0001,0 8px 22px #0002;max-width:560px}
+.paper p{margin:0 0 .6em}.paper p:last-child{margin-bottom:0}
+.paper h3{font:700 1.2rem Georgia,serif;margin:.1em 0 .4em;color:var(--pk)}
+.paper .hand{font-style:italic;font-size:1.15rem}
+.paper .sig{text-align:right;font-style:italic}
+.paper .torn{font:italic .9rem var(--font-body);color:#6b5a3e;border-top:2px dashed #b9a274;padding-top:6px}
+.paper .hd{font:700 .72rem var(--font-body);letter-spacing:.12em;color:#7a5a22}
+.paper .stamp{display:inline-block;border:2px solid #a3352b;color:#a3352b;font:800 .8rem var(--font-body);letter-spacing:.08em;padding:2px 8px;transform:rotate(-3deg)}
+.paper.letter{background:#f7f0dc;border-left:6px double #c9b48a}
+.paper.book{background:#efe3c4;border-left:10px solid #6b4a2b}
+.paper.card{background:#fffaf0;border-top:6px solid #7a5a22}
+.paper.note{background:#fdf7e4;transform:rotate(-.6deg)}
+.paper.sign{background:#f3e7c9;border:6px solid #8a6a3e;text-align:center;border-radius:10px}
+.paper.plate{background:linear-gradient(#e8c96a,#b98f2a);border:4px double #7a5a22;text-align:center;font-weight:800;letter-spacing:.05em;color:#3b2a08}
+.art+.art{margin-top:12px}

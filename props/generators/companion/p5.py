@@ -57,7 +57,7 @@ LINKS_SEC = sec('links', 'Appendix I: Links, print files and assets', '''
     [f('props/session-3/Listing-Cards.pdf'), 'Five real estate flyers', 'Players'],
     [f('props/session-3/Bryan-Slips.pdf'), 'Five index card slips', 'Players'],
     [f('props/session-3/Puzzle-Deck.pdf'), 'Word Locks, Hidden Objects scenes, item cards, Gobbet snack cards (being updated for the five-room set)', 'Players (print only what you need)'],
-    [f('props/session-3/Found-Papers.pdf'), 'Keeper\'s log, brass plate, six marks, Gran\'s notes, captain\'s letter, seed packet, shell, anvil mark, moth coins, receipt book', 'Players, when found'],
+    [f('props/session-3/Found-Papers.pdf'), 'Keeper\'s log, brass plate, six marks, Gran\'s notes, captain\'s letters, Thimble hall table, Thornwhistle letter, seed packet, shell, anvil mark, moth coins, receipt book', 'Players, when found'],
     [f('props/session-3/Table-Props.pdf'), 'Upgrade menu, home comfort rule, the parents\' crate note, tokens', 'Players and DM'],
     [f('props/session-3/Wonder-Lead-Cards.pdf'), 'Six lead cards with map symbols', 'Players, the closing crate'],
     [f('props/session-3/Wonder-Map.pdf'), 'Page 1 player map frame (found pieces taped in), page 2 DM map, page 3 DM key', 'Players (page 1), DM'],
@@ -65,7 +65,8 @@ LINKS_SEC = sec('links', 'Appendix I: Links, print files and assets', '''
     [f('props/session-3/Judy-and-Dormir-Sheets.pdf'), 'Prepared sheets for Judy and Dormir', 'Katara, Gabrielle'],
     [f('props/session-3/Starter-Character-Sheets.pdf'), 'Levi\'s pre-built sheets plus shared pages', 'Levi'],
     [f('props/session-3/Image-Prompts.txt'), 'Prompts for every illustration, including Brinny (E14)', 'DM, if you want more art'],
-    [f('props/session-3/All-New-Image-Prompts.txt'), 'The 31 new pictures for the five-room crawls and traps (H, I, J, K, L, T)', 'DM, for ChatGPT']]) + '''
+    [f('props/session-3/All-New-Image-Prompts.txt'), 'The 31 new pictures for the five-room crawls and traps (H, I, J, K, L, T)', 'DM, for ChatGPT'],
+    [f('props/session-3/Papers-and-Scenes-Image-Prompts.txt'), 'Round 3: 16 pictures. The papers players read (P1 to P10) and story scenes (M1 to M6: Brinny, Bryan unmasked, the map pieces, the crate, Gran, the seabird letter)', 'DM, for ChatGPT']]) + '''
 <h4>Characters and NPCs in the repo</h4>
 <ul><li>''' + f('characters/Judy.md') + ', ' + f('characters/Dormir.md') + ', ' + f('characters/Lyric.md') + '</li><li>' + f('npcs/Bryan Listington.md', 'Bryan Listington.md') + ', ' + f("npcs/Judy's Parents.md", "Judy's Parents.md") + ', ' + f('npcs/Clarence.md') + ', ' + f('npcs/Noelle.md') + ', ' + f('npcs/Princess Dicentra.md', 'Princess Dicentra.md') + ', ' + f('npcs/The North Pole Court.md', 'The North Pole Court.md') + '</li><li>' + f('sessions/Session 1.md') + ', ' + f('sessions/Session 2.md') + ', ' + f('sessions/Session 3 Prep.md', 'Session 3 Prep.md') + '</li><li>' + f('campaign/Name Index.md', 'Name Index.md') + ''' (check before reusing a name)</li></ul>
 <h4>Assets built into this page</h4><p>All illustrations (the five exteriors and interiors, NPCs, handouts, puzzle scenes) are embedded in this file, so it works offline. Source art is in ''' + f('props/session-3/illustrations', 'props/session-3/illustrations') + '.</p>')

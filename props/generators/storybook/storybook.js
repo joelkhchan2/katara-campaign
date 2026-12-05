@@ -4,7 +4,7 @@ try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x==='obje
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function pages(){let p=D.pre.slice();if(S.house&&D.houses[S.house]){p=p.concat(D.houses[S.house].pages,D.post)}return p}
+function pages(){let p=D.pre.slice();if(S.house&&D.houses[S.house]){const H=D.houses[S.house];p=p.concat(H.pages,D.post.map(x=>x.type==='slot'?H[x.slot]:x).filter(Boolean))}return p}
 function gs(id,init){return S.g[id]||(S.g[id]=init())}
 function art(k,alt){const u=D.img[k];if(u)return '<div class="art"><img alt="'+esc(alt||k)+'" src="'+u+'"></div>';
   return '<div class="art soon"><div><b>Picture to come</b>'+esc(alt||k)+'</div></div>'}
@@ -85,6 +85,12 @@ function trapHTML(p){const s=gs('T'+p.key,()=>({call:0,res:''})),T=p.trap;let h=
 function trapDM(p){const s=gs('T'+p.key,()=>({call:0,res:''}));
  return '<div class="row"><button class="btn" data-a="tc">Call for the '+p.trap.ability+' save</button><button class="btn" data-a="tok">Success</button><button class="btn" data-a="tfail">Failed</button><button class="btn warn" data-a="tz">Reset</button></div><p class="small muted" style="margin:6px 0 0">Success shows: '+esc(p.trap.ok)+'<br>Failure shows: '+esc(p.trap.fail)+'</p>'}
 
+/* ---------- papers ---------- */
+function paperHTML(p){const open=!p.hide||S.g['P'+p.key];
+ if(!open)return '<div class="helper">There is something here to read. Your DM shows it when you find it.</div>';
+ return '<div class="paper '+p.paper.kind+'">'+p.paper.html+'</div>'}
+function paperDM(p){const o=!!S.g['P'+p.key];return '<div class="row"><button class="btn" data-a="'+(o?'ph':'ps')+'">'+(o?'Hide the paper':'They found it: show the paper')+'</button></div>'}
+
 /* ---------- pages ---------- */
 function body(p){let h='';
  if(p.type==='choose'){h+='<div class="cards">'+D.order.map(k=>'<button class="hc" data-a="pick" data-id="'+k+'" aria-pressed="'+(S.house===k)+'"><img alt="" src="'+(D.img[D.houses[k].slip]||D.img[D.houses[k].ext]||'')+'"><span>'+esc(D.houses[k].name)+'</span></button>').join('')+'</div>';
@@ -93,10 +99,12 @@ function body(p){let h='';
  else if(p.type==='hunt')h+=huntHTML(p);
  else if(p.type==='trap')h+=trapHTML(p);
  else if(p.type==='link')h+='<a class="btn primary big" href="'+p.url+'" target="_blank" rel="noopener">'+esc(p.label)+'</a>';
+ if(p.paper)h+=paperHTML(p);
  if(p.pack&&S.pack.length)h+='<div><b class="small">The party carries:</b><div class="pack">'+S.pack.map(x=>'<span class="chip">'+esc(x)+'</span>').join('')+'</div></div>';
  return h}
 function dmBlock(p){let h='<div class="dmp"><h3>DM only</h3>';
  if(p.type==='lock')h+=lockDM(p);else if(p.type==='hunt')h+=huntDM(p);else if(p.type==='trap')h+=trapDM(p);
+ if(p.paper&&p.hide)h+=paperDM(p);
  if(p.dm)h+='<details class="dmx"'+(p.type==='story'||p.type==='choose'?' open':'')+'><summary>Notes for this page</summary>'+p.dm+'</details>';
  return h+'</div>'}
 function render(){const P=pages();if(S.pg>=P.length)S.pg=P.length-1;const p=P[S.pg];
@@ -104,7 +112,7 @@ function render(){const P=pages();if(S.pg>=P.length)S.pg=P.length-1;const p=P[S.
  $('prog').style.width=((S.pg+1)/P.length*100)+'%';
  const keys=p.img?(Array.isArray(p.img)?p.img:[p.img]):[];
  const hunt=p.type==='hunt';
- const left=(hunt||p.type==='choose')?'':(keys.length?keys.map(k=>art(k,p.alt||p.title)).join(''):'');
+ const left=(hunt||p.type==='choose')?'':(keys.length?'<div style="min-width:0">'+keys.map(k=>art(k,String(k).startsWith('soon:')?k.slice(5):(p.alt||p.title))).join('')+'</div>':'');
  const single=hunt||p.type==='choose'||!keys.length;
  $('page').innerHTML='<div class="book" style="'+(single?'grid-template-columns:minmax(0,1fr);max-width:'+(hunt?'980':'760')+'px;margin:0 auto':'')+'">'+left
   +'<div class="txt"><div><p class="eyebrow">'+esc(p.ch||'')+'</p><h1>'+esc(p.title)+'</h1></div>'+(p.cap?'<div class="cap'+(!keys.length&&!hunt&&p.type!=='choose'?' bigtext':'')+'">'+p.cap+'</div>':'')+body(p)+'</div></div>'
@@ -118,6 +126,8 @@ function bind(){const sg=$('stage');if(sg)sg.onpointerdown=huntClick;
 function act(a,id){const p=pages()[S.pg];
  if(a==='pick'){if(S.house!==id){S.house=id;S.pack=[];S.g={}}save();render();go(S.pg+1);return}
  if(a==='lh'){const t=gs('L'+p.game,LI);t.h=Math.min(D.locks[p.game].hints.length,(t.h||0)+1)}
+ else if(a==='ps'){S.g['P'+p.key]=1}
+ else if(a==='ph'){delete S.g['P'+p.key]}
  else if(a==='lr'){gs('L'+p.game,LI).rev=1}
  else if(a==='lz'){delete S.g['L'+p.game]}
  else if(a==='tc'||a==='tok'||a==='tfail'||a==='tz'){const s=gs('T'+p.key,()=>({call:0,res:''}));if(a==='tc')s.call=1;else if(a==='tok'){s.call=1;s.res='ok'}else if(a==='tfail'){s.call=1;s.res='fail'}else delete S.g['T'+p.key]}

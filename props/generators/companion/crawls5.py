@@ -2,6 +2,7 @@
 from h import *
 from p2 import listing_head
 import traps as TR
+import papers as PA
 
 
 def T(h, n):
@@ -92,7 +93,7 @@ L1 = sec('c1', '7.1 The Lantern House', img('A1-The-Lantern-House', 'The Lantern
 <p><b>Moth detail.</b> When the room is calm, the moths drift out through the gallery door and the birds settle at once. Ask Katara what she notices.</p>
 <p><b>The map pieces.</b> The first is under the eagle\'s nest lining. The second is in the ravens\' stash with a foil seal. Reveal both in the Wonder Map Reveal. Then Bryan arrives.</p>''')
  + flavor([['A. Cellar store', 'Barrels of salt fish and a waxed emergency kit under the boat seat.', 'Spell scroll (Cure Wounds, 1st level). Dormir can cast it. Others cannot.'], ['B. Reading nook', 'A spiral stair and a desk of charts.', 'Driftglobe (uncommon) on the desk.'], ['C. Bath', 'A copper tub that stays warm. Nothing hidden.', 'None'], ['D. Oil cellar', 'A lit forge and a lamp-oil still.', '50 gp in the till.']])
- + '<h3>Owner and gift</h3><p>The Thornwhistle family. <b>If it is the first house:</b> a gull lands on the wagon with a letter: they cannot return and want the light kept by people who answered. Hand it over as a handout. <b>If it is a later house:</b> they return by boat, and give a spell scroll of Feather Fall and a guest key to the oil cellar.</p>'
+ + '<h3>Owner and gift</h3><p>The Thornwhistle family. <b>If it is the first house:</b> a gull lands on the wagon with a letter: they cannot return and want the light kept by people who answered. Hand it over as a handout (the text is below, and on the Storybook). <b>If it is a later house:</b> they return by boat, and give a spell scroll of Feather Fall and a guest key to the oil cellar.</p>' + PA.as_handout('thornwhistle')
  + '<p><b>Spotlight.</b> Katara: the log, the plate and the six marks. Gabrielle: Light on a coin and Cure Wounds on the claw. Levi: Grab or Shove a crab, swinging the lens stand, and his book if it is birds or puzzles.</p>'
  + '<p class="small"><b>Bastion note (level 5, check the DMG):</b> Library or Arcane Study, Smithy, Sanctuary or Storehouse.</p>' + branch([
     ['They skip the riddle and break the gate', 'Strength DC 15, loud. The ravens wake. Start room 2 with the ravens circling overhead.'],
@@ -232,7 +233,7 @@ L5 = sec('c5', '7.5 The Stranded Galleon', img('A5-The-Stranded-Galleon', 'The S
 <h4>Props</h4><ul><li><b>The rope and hook</b> (from room 3). Hook a bedpost and swing across, or lasso a tentacle (Athletics DC 12) to hold it.</li><li><b>The hatch.</b> Athletics DC 13 shuts it so Bilge cannot reach the party.</li><li><b>A thrown shiny.</b> One tentacle wraps it and Bilge has disadvantage on its next attack.</li><li><b>The lamps.</b> Douse them and the cabin goes dark. Everyone without darkvision has disadvantage on attacks.</li><li><b>Shove or Grab</b> is the lesson here: let Levi try a Grab contest on a tentacle.</li></ul>
 <p><b>Moth detail.</b> Old Bilge clutches a moth-wing scrap. The anvil\'s maker\'s mark is Amberspire, and Dormir recognizes it. <b>The map pieces:</b> the first is in the chart chest in the cabin, the second is in the octopus\'s den among shiny things. Then Bryan arrives.</p>''')
  + flavor([['A. Crow\'s nest', 'A spyglass and a view of the whole cliff.', '20 gp in a tin.'], ['B. The hold', 'Barrels and crates.', 'Cap of Water Breathing (uncommon) in a crate.'], ['C. Crew bunks', 'Hammocks with names carved into the posts.', 'None'], ['D. Shipwright\'s forge', 'A lit forge and a dwarf-made anvil with an Amberspire mark (the lead).', '90 gp in the den by the anvil.']])
- + '<h3>Owner and gift</h3><p>Captain Hollis Quill. <b>If it is the first house:</b> a tern lands with a letter from the captain, who is alive and wants the Gull kept ready by a crew he trusts. <b>If it is a later house:</b> he returns by rowboat and gives a sea chart, passage on the Gull and a hammock key.</p>'
+ + '<h3>Owner and gift</h3><p>Captain Hollis Quill. <b>If it is the first house:</b> a tern lands with a letter from the captain, who is alive and wants the Gull kept ready by a crew he trusts. Hand it over as a handout (the text is below, and on the Storybook). <b>If it is a later house:</b> he returns by rowboat and gives a sea chart, passage on the Gull and a hammock key.</p>' + PA.as_handout('quill-tern')
  + '<p><b>Lead:</b> the Amberspire maker\'s mark on the anvil. This points at the Hammer.</p><p><b>Spotlight.</b> Katara: the parrot clues and the unfinished letter. Gabrielle: the runes and the Amberspire anvil. Levi: the octopus (a Grab on a tentacle) and the crackers.</p>'
  + '<p class="small"><b>Bastion note:</b> Armory or Barrack, Smithy, Storehouse.</p>' + branch([
     ['They solve the lock without Dormir', 'It works. The runes look like letters if you squint. Dormir\'s check gives advantage.'],

@@ -8,6 +8,7 @@ from PIL import Image
 from artifacts_common import page
 from make_artifacts import HO_SCENES
 import crawls5, p3, traps as TR
+from papers import PAPERS
 
 WEB = os.path.abspath(os.path.join(G, '..', 'session-3', 'assets', 'web'))
 OUTF = os.path.abspath(os.path.join(G, '..', 'session-3', 'artifacts', 'storybook.html'))
@@ -154,6 +155,35 @@ def trap_page(hid, name, i):
                 dm='<p><b>%s</b> (%s save, DC %d).</p><ul><li><b>Notice:</b> %s</li><li><b>Avoid:</b> %s</li></ul>' % (t['name'], t['ability'], t['dc'], t['spot'], t['avoid']))
 
 
+def paper_page(key, ch, cap, imgs, dm='', hide=True):
+    P = PAPERS[key]
+    return dict(type='story', key='paper-' + key, ch=ch, title=P['title'], cap=cap, img=imgs, paper=dict(kind=P['kind'], html=P['html']), hide=hide,
+                dm=dm + ('<p>The paper stays hidden until you press the button. Press it when they find or pick it up.</p>' if hide else ''))
+
+
+EXTRA = {  # papers players read inside each house: (insert after page index, [pages])
+ 'lantern': lambda nm: {7: [paper_page('plate', nm, 'A brass plate is screwed to the mantel above the stove.', soon('The brass plate', 'P1'), '<p>The plate contradicts Bryan\'s "harbor authority". Ask Katara: "Who does that sound like?"</p>'),
+                            paper_page('log', nm, 'An old logbook lies open on the kitchen table.', soon('The keeper\'s log', 'P2', 'F3'), '<p>Print copy: Found Papers. The torn pages fit the moth visitor.</p>')]},
+ 'thimble': lambda nm: {5: [paper_page('hall-table', nm, 'A little table by the door, a pile of letters, and a calendar on the wall.', soon('The hall table', 'P3'), '<p>Evidence that Meredith did not move away. Her good scissors still hang on the hook. Let Katara draw the conclusion.</p>')]},
+ 'teahouse': lambda nm: {7: [paper_page('gran-note', nm, 'A note is pinned to the curved kitchen wall.', soon('Gran\'s note', 'P5'), '<p>Gran did not sell. She is coming back at the full moon, which is tonight.</p>'),
+                             paper_page('gobbet-sign', nm, 'A painted board hangs on a string beside the little pantry door.', soon('Gobbet\'s pantry sign', 'P6'), '<p>This is the hint for the Feed Gobbet puzzle: KEY. Key lime pie makes him the key.</p>')]},
+ 'galleon': lambda nm: {5: [paper_page('quill-unfinished', nm, 'On the captain\'s desk lies a letter that was never finished.', soon('The unfinished letter', 'P7'), '<p>The captain never retired. His coat still hangs on its hook.</p>')]},
+}
+LEADS = {
+ 'lantern': ('Six marks in the dust', 'Under the great lens, six small marks sit in a ring of dust around an empty middle. They are scratched, not painted.', ['F2'], '<p>Lead: the six marks match the Wonder symbols. Do not explain. Ask: "What do you think those are?"</p>'),
+ 'thimble': ('Two stopped clocks', 'The clock on the mantel has stopped. Up in the attic another clock has stopped too, at exactly the same minute. Under the attic clock sits an empty glass bottle with a diamond pressed into it.', ['P4'], '<p>Lead: this points at the Vial (the diamond).</p>'),
+ 'gnarl': ('A seed packet', 'Sorrel\'s apron pocket holds a worn seed packet with a hand-drawn map of a leafy grove on it.', ['F4'], '<p>Lead: a grove that regrows overnight. This points at the Seed.</p>'),
+ 'teahouse': ('A shell on the sill', 'A pearly spiral shell sits on the windowsill. Hold it to your ear.', ['F5'], '<p>Lead: the listening shell points at the Song.</p>'),
+ 'galleon': ('The maker\'s mark', 'Down in the hold, an old anvil has a small mark carved on its side: a mountain with a hammer.', ['F6'], '<p>Lead: the Amberspire maker\'s mark. Dormir recognizes it. This points at the Hammer.</p>'),
+}
+GIFTS = {
+ 'lantern': lambda nm: paper_page('thornwhistle', 'Wrap-up', 'A gull drops onto the wagon seat with a letter in its beak. The blue wax seal is pressed with a tiny lighthouse.', [soon('A gull with a letter', 'M6'), soon('The letter', 'P10')], '<p>Only if the Lantern House is the first house cleared. Hand over the listing card as the deed.</p>', hide=False),
+ 'galleon': lambda nm: paper_page('quill-tern', 'Wrap-up', 'A tern lands on the wagon seat with a folded letter in its beak and looks very pleased with itself.', [soon('A tern with a letter', 'M6'), soon('The letter', 'P10')], '<p>Only if the Galleon is the first house cleared. Hand over the listing card as the deed.</p>', hide=False),
+ 'teahouse': lambda nm: hp('', 'Wrap-up', 'Gran comes home', 'At moonrise a small patchwork balloon bumps against the cloud. A tiny, very old woman climbs out with a carpet bag and a tin of biscuits, looks at the kitchen, then looks at you.', '<p>Gran is too old for the cloud and asks the party to keep the Teahouse "on loan" until she is back. She keeps her old room. Play her; the PCs answer for themselves.</p>', img=soon('Gran arrives by balloon', 'M5')),
+ 'thimble': lambda nm: hp('', 'Wrap-up', 'Meredith comes to tea', 'There is a knock at the round front door. An old woman with silver hair and a tape measure around her neck stands on the step, holding a cake tin.', '<p>Meredith says the dust and the smithy are too much for one old woman, and the spoons need company more than she needs the house. She keeps one guest room.</p>', img=soon('Meredith Thimble', 'L2')),
+ 'gnarl': lambda nm: hp('', 'Wrap-up', 'Sorrel decides', 'Sorrel looks you up and down. She looks at the honey. She looks at you again.', '<p>She says, "Mm, you are tenants now," and takes the party in. She keeps her hammock and a share of the honey.</p>', img=use('E6')),
+}
+
 houses = {}
 for hid, name, ext, slip, L, lockimg, encimg, bossimg, planp, rn in H:
     head, R = rooms(L)
@@ -163,7 +193,8 @@ for hid, name, ext, slip, L, lockimg, encimg, bossimg, planp, rn in H:
     c1, d1 = first_read(R[0]); c2, d2 = first_read(R[1]); c4, d4 = first_read(R[3]); c5, d5 = first_read(R[4])
     d3 = R[2]
     pg = []
-    pg.append(hp(hid, name, name, 'One of Bryan\'s five listings. Bryan says it is "a real gem". Let us see how it looks from the inside.', head, img=use(ext)))
+    pg.append(paper_page('slip-' + hid, name, 'One of Bryan\'s five listings. Bryan says it is "a real gem". Let us see how it looks from the inside.', use(ext), head + '<p>Investigation DC 12 on a slip catches anything odd printed on it.</p>', hide=False))
+    pg[-1]['title'] = name
     pg.append(hp(hid, name, 'The floor plan', 'Rooms 1 to 5 are the way through. Rooms A to D are extra rooms to wander into. You can visit rooms 2, 3 and 4 in any order. Room 5 is locked.', planhtml, img=soon('Floor plan of ' + name, planp)))
     pg.append(dict(type='lock', game=hid, ch=name, title='Room 1: ' + rn[0], cap=c1, dm=d1, img=soon('The lock on the door', *lockimg)))
     pg.append(trap_page(hid, name, 0))
@@ -174,7 +205,11 @@ for hid, name, ext, slip, L, lockimg, encimg, bossimg, planp, rn in H:
     pg.append(dict(type='link', url=POT, label='Open Feed Gobbet (new tab)', ch=name, title='Feed Gobbet', cap='Pick a dish, drop it in the pot and feed Gobbet. Watch what it turns into.', dm='<p>Key Lime Pie turns Gobbet into the key to room 5. Same rules in every house. Short mode: Gobbet changes only when fed.</p>', img=soon('Gobbet, the pantry creature', 'L1')))
     pg.append(hp(hid, name, 'The short rest', 'Stop. Take a breath. This is a good moment for a snack. Your wounds close and your tired heroes stand a little straighter. When everyone is ready, the door with the limes is waiting.', '<p>This lines up with the real break. Short rest: spend Hit Dice. Everything else resets in the order you like.</p>', img=soon('The boss door, carved with limes', 'J3'), pack=True))
     pg.append(hp(hid, name, 'Room 5: ' + rn[4], c5, d5, img=soon('The boss room', *bossimg), pack=True))
-    houses[hid] = dict(name=name, ext=use(ext), slip=use(slip) or use(ext), pages=pg)
+    lt = LEADS[hid]
+    pg.append(hp(hid, name, lt[0], lt[1], lt[3], img=soon(lt[0], *lt[2])))
+    for at, extra in sorted(EXTRA.get(hid, lambda n: {})(name).items(), reverse=True):
+        pg[at + 1:at + 1] = extra
+    houses[hid] = dict(name=name, ext=use(ext), slip=use(slip) or use(ext), pages=pg, gift=GIFTS[hid](name))
     houses[hid]['ext'] = use(ext)
 
 pre = []
@@ -204,10 +239,13 @@ head3, _ = rooms(p3.BRYAN) if False else (None, None)
 bry = clean(p3.BRYAN)
 wrap = clean(p3.WRAP)
 post = [
- hp('', 'After the boss', 'Two torn pieces', 'Tucked behind the bed, wrapped in old cloth, are two torn pieces of paper. They are rough on the edges, like pieces of something bigger. Ask Katara what she notices.', '<p>Both map pieces are here, in whichever house they cleared first. Use the Wonder Map Reveal when they lay them in. Do not let anyone draw a partner line in Session 3.</p>', type='link', url=REVEAL, label='Open the Wonder Map Reveal (new tab)', img=None),
- hp('', 'After the boss', 'A knock at the door', '"Paperwork!" calls a cheerful voice from the front step. A very large grey horse sighs.', bry, img=use('E3')),
+ hp('', 'After the boss', 'Two torn pieces', 'Tucked behind the bed, wrapped in old cloth, are two torn pieces of paper. They are rough on the edges, like pieces of something bigger. Ask Katara what she notices.', '<p>Both map pieces are here, in whichever house they cleared first. Use the Wonder Map Reveal when they lay them in. Do not let anyone draw a partner line in Session 3.</p>', type='link', url=REVEAL, label='Open the Wonder Map Reveal (new tab)', img=soon('Two torn map pieces', 'M3')),
+ hp('', 'After the boss', 'A knock at the door', '"Paperwork!" calls a cheerful voice from the front step. A very large grey horse sighs.', bry, img=[use('E3'), soon('Brinny, the wagon horse', 'M1', 'E14')]),
  dict(type='hunt', game='wagon', ch='Bryan', title="Bryan's wagon", cap='Bryan says he is only a salesman. If you can find proof, he cannot talk his way out. Six things in this wagon will tell you more.', dm='<p>Bryan makes three claims. The receipt book contradicts one (Appendix C). Routes: unmask, chase, fight.</p>'),
- hp('', 'Wrap-up', 'A crate from home', "That evening, a crate arrives from Judy's parents. They could not come themselves. It holds old books and maps with handwritten notes tucked inside, and a map frame with ten empty pockets and the Star already inked in. A scrap of paper on top says: \"You have been in the paper. Here is what the Lyceum would say if the Lyceum could agree.\"", wrap, img=use('G5')),
+ hp('', 'Bryan', 'The hat comes off', 'The hat tumbles off. Two thin, feathery antennae spring up out of his hair, and a puff of grey dust drifts down around him. His smile stays exactly where it was.', '<p>Only if they unmask him. Routes after this: bargain (he can be flipped), chase, or fight. See the notes on the knock page.</p>', img=soon('Bryan unmasked', 'M2')),
+ paper_page('receipt', 'Bryan', 'A small leather notebook from the wagon, with a moth-stamped coin tucked in the pages.', [soon('The receipt book', 'P8'), soon('The moth coin and tag', 'P9')], '<p>Contradicts "I never set foot inside any of those houses." Points the party at the other four listings.</p>'),
+ dict(type='slot', slot='gift'),
+ hp('', 'Wrap-up', 'A crate from home', "That evening, a crate arrives from Judy's parents. They could not come themselves. It holds old books and maps with handwritten notes tucked inside, and a map frame with ten empty pockets and the Star already inked in. A scrap of paper sits on top.", wrap, img=soon('A crate from home', 'M4'), paper=dict(kind=PAPERS['crate-note']['kind'], html=PAPERS['crate-note']['html'])),
  hp('', 'Wrap-up', 'Six marks', 'Six small marks, each one a different shape. Which one do you want to follow next?', '<p>Hand out the six lead cards. The table picks Session 4.</p>', img=use('F2')),
 ]
 

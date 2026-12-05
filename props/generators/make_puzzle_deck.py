@@ -191,7 +191,15 @@ def build_found():
                 '<p><b>5. Capstan Point.</b> Outer rooms: swept. Inner: two pieces, hold flooded. Need hands.</p>'
                 '<p style="border-top:1px dashed #6b5630;padding-top:6px;margin-top:8px"><b>Report:</b> leave in the brick on Wobble Lane. Pay in moth coin. Do not look up.</p>')
     p5 = page('<p class="kick">Bryan\'s wagon</p><h1>The receipt book</h1>' + rec)
-    return doc('Session 3 Found Papers', [p1, p2, p3, p4, p5])
+    import sys, os
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'companion'))
+    from papers import PAPERS
+    fix = lambda h: h.replace('class="sig"', 'style="text-align:right"').replace('class="torn"', 'style="color:#8a7a52"').replace('class="hand"', '')
+    p6 = page('<p class="kick">Letters</p><h1>Letters from the owners</h1>'
+              + paper('Lantern House: a letter from the Thornwhistles', fix(PAPERS['thornwhistle']['html']))
+              + paper('Stranded Galleon: a letter from Captain Quill', fix(PAPERS['quill-tern']['html'])))
+    p7 = page('<p class="kick">Thimble Cottage</p><h1>The hall table</h1>' + paper('The hall table', fix(PAPERS['hall-table']['html'])))
+    return doc('Session 3 Found Papers', [p1, p2, p3, p4, p5, p6, p7])
 
 
 if __name__ == '__main__':

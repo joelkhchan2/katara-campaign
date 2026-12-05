@@ -101,7 +101,7 @@ PRINT = sec('print', 'Appendix G: Print checklist and Levi\'s sheets', '''
     ['Bryan-Slips.pdf', 'Bryan\'s five index-card slips (cut apart).', '1 set', 'Scene 5'],
     ['Wonder-Map.pdf', 'Player map, DM map, key (3 pages).', '1 player copy, 1 DM', 'Crawl'],
     ['Puzzle-Deck.pdf', 'Word Lock sheets and Hidden Objects scenes (see Appendix I), item cards and Gobbet snack cards (8). Needs updating for the five-room set.', '1 of each', 'Crawl rooms'],
-    ['Found-Papers.pdf', 'In-world handouts: keeper\'s log, brass plate, Gran\'s note and sign, captain\'s letter, receipt book, seed packet, shell, anvil mark, the six marks.', '1 of each', 'During the crawl'],
+    ['Found-Papers.pdf', 'In-world handouts: keeper\'s log, brass plate, Gran\'s note and sign, captain\'s unfinished letter, receipt book, seed packet, shell, anvil mark, the six marks, the Thimble hall table, and the owners\' letters (Thornwhistles, Captain Quill). Cut the two owner letters apart and hand over only the one for the first house cleared.', '1 of each', 'During the crawl'],
     ['Wonder-Lead-Cards.pdf', 'The six Wonder lead cards.', '1 set', 'Closing beat'],
     ['Table-Props.pdf', 'Welcome Home card, creative moves card and tokens.', '1', 'Close and during fights'],
     ['DM-Table-Card.pdf', 'Three-page DM cheat card.', '1 (yours)', 'Whole session'],

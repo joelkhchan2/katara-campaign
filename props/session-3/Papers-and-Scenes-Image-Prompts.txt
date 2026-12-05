@@ -1,0 +1,80 @@
+PAPERS AND STORY SCENES (16 pictures, for ChatGPT image generation)
+
+This is round 3. It adds to All-New-Image-Prompts.txt (31 pictures) and does not repeat any of them.
+Paste this whole file into one ChatGPT conversation, then say: "Generate these images one at a time, in order, and tell me the ID before each one. Do not skip any."
+
+COUNT: M1-M6 story scenes (6) + P1-P10 papers and finds (10) = 16.
+PRIORITY: P1 to P10 first. They are the clues Katara reads to work out who really owns each house. M1 to M6 are nice to have.
+
+STYLE LINE (apply to every image):
+Warm storybook illustration, painted in watercolor and ink with soft light, friendly fantasy, family-friendly, rich detail, no text, no lettering, no words anywhere in the image.
+
+HOW THE PAPERS WORK
+- Draw every paper BLANK or with faint wavy lines where writing would go. No letters, no numbers, no fake words.
+- The Storybook prints the real words in a paper box beside the picture, so the picture only needs to show the object and where it was found.
+- If ChatGPT puts words on a paper anyway, reply: "Same image, but make the paper blank, with only faint wavy lines where writing would be."
+- Leave some plain space on each paper. It looks better and keeps ChatGPT from inventing text.
+
+RULES
+- One image per reply.
+- Aspect ratios: M scenes are landscape 3:2. P papers are square 1:1 unless marked.
+- Keep the characters on-model with the earlier pictures: Bryan (E3), Brinny (E14 prompt), Gran (new here), the parrots (E9).
+
+SAVE AS: the name in brackets, in props/session-3/illustrations/M-Story-Scenes and props/session-3/illustrations/P-Papers.
+
+======================================================================
+P. PAPERS AND FINDS (1:1 unless marked; blank paper, no writing)
+======================================================================
+
+P1. THE BRASS PLATE (Lantern House, Keeper's Hall) [P1-Brass-Plate]
+A small rectangular brass plate screwed to the front of an old wooden mantel above a black iron stove, polished smooth by years of thumbs. The plate is blank and shiny, with one corner a little green. A copper kettle steams beside it, and a biscuit tin and a row of seashells sit on the mantel.
+
+P2. THE KEEPER'S LOG, TORN PAGES (Lantern House) [P2-Keepers-Log-Torn]
+Close-up of an old leather logbook lying open on a kitchen table. The left page has faint wavy lines of handwriting with no readable words. On the right, three pages are torn out, leaving ragged stubs at the spine. A grey moth wing rests in the fold. Lamplight.
+(Use this only if the older F3 Keeper's Log picture has readable words on it. Otherwise skip P2 and keep F3.)
+
+P3. THE HALL TABLE (Thimble Cottage) [P3-Thimble-Hall-Table]
+A small hall table in a cozy cottage with a tidy stack of unopened envelopes tied with string, all blank on the front with only faint wavy lines. Above it on the wallpaper hangs a paper wall calendar with a grid of small squares: the first row and a half of squares are crossed out with neat red X marks, and the rest are empty. Draw no numbers on the calendar. A pair of good sewing scissors hangs on a hook by the door. Warm afternoon light.
+
+P4. TWO STOPPED CLOCKS AND THE BOTTLE (Thimble Cottage lead; landscape 3:2) [P4-Thimble-Stopped-Clocks]
+A split picture. On the left, a small wooden mantel clock in a cozy room. On the right, a dusty old clock in a low attic under the rafters. Both clocks have their hands stopped at exactly the same position (the hour hand on the four, the minute hand on the nine). Under the attic clock sits a small empty glass bottle with a diamond shape pressed into the glass. Dust motes in a beam of light. Draw the clock faces with plain tick marks, no numbers.
+
+P5. GRAN'S NOTE (Teahouse kitchen) [P5-Gran-Note]
+A small square of paper pinned with a brass tack to the curved white porcelain wall of a kitchen inside a giant teapot, blue flower pattern around it. The paper has three short lines of faint wavy handwriting with no readable words, and a tiny ink doodle of a teapot in the corner. A ladle and a tea tin hang nearby.
+
+P6. GOBBET'S PANTRY SIGN (Teahouse kitchen) [P6-Gobbet-Pantry-Sign]
+A small painted wooden board hanging on a string beside a little round pantry door with limes carved all around the frame. The board is blank cream paint with a painted border of tiny spoons and a tiny painted lime. A bowl and a spoon sit on the floor in front of the little door.
+
+P7. THE CAPTAIN'S UNFINISHED LETTER (Galleon, great cabin) [P7-Captain-Unfinished-Letter]
+A ship captain's wooden desk under a stern window full of sea light. A sheet of paper lies on it with a few lines of faint wavy handwriting that stop halfway down the page, a big round ink blot where the pen stopped, a quill lying in the blot. A blue sea coat hangs on a hook behind the chair. A green parrot feather on the desk.
+
+P8. BRYAN'S RECEIPT BOOK (from the wagon) [P8-Bryans-Receipt-Book]
+A small brown leather notebook lying open on a red rug in the back of a wagon. Five short lines of faint wavy writing on the page, each starting with a small dot, no readable words. A little grey moth dust on the pages. A gold coin stamped with a small moth sits on the open book.
+
+P9. THE MOTH COIN AND TAG (close-up) [P9-Moth-Coin-and-Tag]
+Close-up of a shiny gold coin stamped with a small moth, lying next to a brown paper luggage tag on a string. The tag has the same small moth stamped on it in grey ink and nothing else. Soft grey dust on the wood beneath them.
+
+P10. A LETTER WITH A WAX SEAL (owner's gift letter; used for the Thornwhistles and for Captain Quill) [P10-Sealed-Letter]
+A folded letter of thick cream paper, half opened, lying on a wooden wagon seat. A blue wax seal on the flap pressed with a small lighthouse. The inside shows only faint wavy lines of handwriting with no readable words. A white seabird feather beside it. Morning light.
+
+======================================================================
+M. STORY SCENES (landscape 3:2)
+======================================================================
+
+M1. BRINNY, BRYAN'S WAGON HORSE [M1-Brinny]
+A large dapple-grey draft horse in a worn harness with a small blank brass tag on the bridle, standing in front of a painted wagon, one ear flat, a deeply bored expression, half-closed eyes looking sideways at the viewer as if checking a watch, a nosebag of oats at her hooves. A cobbled lane behind her. (This is the old E14 prompt, which never got made. Landscape this time so it fills a storybook page.)
+
+M2. BRYAN UNMASKED [M2-Bryan-Unmasked]
+The same cheerful real estate agent from before, in a bright waistcoat, but his far-too-big hat has just been knocked off and is tumbling through the air. Two thin feathery grey moth antennae spring up from his hair. A puff of soft grey dust drifts down around him. His salesman's smile is frozen halfway, eyes wide, caught out. A little comic, not scary. Outside a house on a sunny lane.
+
+M3. TWO TORN PIECES [M3-Two-Torn-Map-Pieces]
+Two pieces of old parchment map, torn with rough, jagged edges, lying on a folded bit of old cloth on a bedspread. They are clearly pieces of something bigger and do not quite fit together. One piece shows a tiny painted harbor city with a great wall and ships. The other shows a dark ring drawn on sandy land with a small spiral mark beside it. A faint smear of grey moth dust on one edge. No writing on the map.
+
+M4. A CRATE FROM HOME [M4-Crate-From-Home]
+An open wooden crate on a kitchen table at evening, packed with old books tied with ribbon, rolled maps, and an empty wooden map frame with ten pocket slots, one small silver star already painted in one corner of the frame. A small scrap of paper sits on top of the crate with only faint wavy lines. Straw packing. A warm lamp. Through the window, a city skyline at dusk.
+
+M5. GRAN ARRIVES [M5-Gran-Arrives]
+A tiny, round, very old woman in a flowered shawl and a sturdy hat, climbing out of the basket of a small patchwork hot-air balloon that has just bumped against a cloud. A huge white porcelain teapot with blue flowers floats beside her. A full moon behind. She is carrying a carpet bag and a tin of biscuits and looks pleased with herself.
+
+M6. A SEABIRD WITH A LETTER [M6-Seabird-With-Letter]
+A white seabird with grey wings landing on the front seat of a painted wagon, a folded cream letter with a blue wax seal held in its beak, wings still half open. A large grey draft horse looks up at it, unimpressed. Sea and morning sky behind. (Used for the Thornwhistles' gull and for Captain Quill's tern.)
