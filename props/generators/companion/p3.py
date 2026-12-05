@@ -132,12 +132,15 @@ BRYAN = sec('bryan', '8. Bryan and the wagon', '''
     ['Arrival', 'A cart marked "Listington Properties," a calm horse, crates tied with string and tagged.', 'None'],
     ['After room 1 or the break', 'Tags name addresses the party has not visited, so Bryan has been inside the outer rooms of all five.', 'Investigation DC 12'],
     ['After the finale', 'A moth-stamped coin in the horse\'s feedbag, dust on the seat, a hatbox of spare hats, a lock stamped with a small moth.', 'Perception or Investigation DC 13']]) + '''
-<h4>The wagon search (Hidden Objects, 3 items of proof)</h4>''' + img('C3-Bryans-Wagon', 'Print this scene. Items: Bryan\'s hat, a moth coin, his receipt book.')
- + '<p><b>Optional finds (prizes), spoils from a spy:</b> purple amethyst crystals (5 gp), a set of silver spoons in a brass dish (10 gp) and a brass astrolabe on the crate (20 gp).</p>'
+<h4>The wagon search (Hidden Objects, 6 items of proof)</h4>''' + img('C3-Bryans-Wagon', 'Print this scene. Items: Bryan\'s hat, a moth coin, his receipt book, a moth luggage tag, a little glass bottle, his smoky lantern.')
+ + '<p><b>Optional finds (prizes), spoils from a spy:</b> purple amethyst crystals (5 gp), a set of silver spoons in a brass dish (10 gp) and a brass astrolabe on the crate (20 gp), a pair of brass candlesticks (10 gp) and a little glazed rabbit statue (5 gp).</p>'
  + table(['Item', 'Where (DM key)', 'What it proves'], [
     ['The big hat with a gold moth pin on its band', 'Under the red rug (upper center).', 'He wears one like it. Inside the lining is a sleeve for antennae. Dust on the brim.'],
     ['A moth-stamped coin', 'On the red rug at the bottom center.', 'Matches the coins Pocket got from the hollow brick, and the horse\'s feedbag.'],
-    ['Bryan\'s receipt book', 'On the cream cloth at the right.', 'Lists all five addresses with notes: "inner rooms, two pieces, guarded."']])
+    ['Bryan\'s receipt book', 'On the cream cloth at the right.', 'Lists all five addresses with notes: "inner rooms, two pieces, guarded."'],
+    ['A moth luggage tag', 'Hanging on the big crate (right of center).', 'Stamped with the same tiny moth as the coins. Ties the goods to the Hawk\'s mark.'],
+    ['A little glass bottle', 'Down low, far left, corked.', 'Grey moth powder, the same dust as on the hat brim.'],
+    ['Bryan\'s smoky lantern', 'Hanging from the post (upper right).', 'Scratched with five tally marks, one per house, glass dusty grey. He burns it at night to call moths in.']])
  + '<p><b>The reason for the search:</b> they need proof before he can talk his way out. The receipt book points the party at the other four listings.</p>'
  + '<h4>The confrontation (after the finale)</h4><p>Bryan arrives to "congratulate" them and asks for "the paperwork" (the map pieces). Who\'s Fibbing card 2: he makes three claims, and one contradicts the receipt book. "I never set foot inside any of those houses." "The harbor office gave me the keys." "I have never met the owners." Three outcomes, and more than one may happen:</p>'
  + table(['Route', 'What happens'], [
