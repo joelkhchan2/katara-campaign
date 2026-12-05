@@ -7,7 +7,7 @@ sys.path.insert(0, G); sys.path.insert(0, os.path.join(G, 'companion'))
 from PIL import Image
 from artifacts_common import page
 from make_artifacts import HO_SCENES
-import crawls5, p3
+import crawls5, p3, traps as TR
 
 WEB = os.path.abspath(os.path.join(G, '..', 'session-3', 'assets', 'web'))
 OUTF = os.path.abspath(os.path.join(G, '..', 'session-3', 'artifacts', 'storybook.html'))
@@ -53,8 +53,8 @@ def first_read(h):
 
 
 def rooms(L):
-    parts = re.split(r'(?=<h3>Room \d)', clean(L))
-    head, rest = parts[0], parts[1:]
+    parts = re.split(r'(?=<h3>(?:Room|Trap) \d)', clean(L))
+    head, rest = parts[0], [x for x in parts[1:] if x.startswith('<h3>Room')]
     return head, [re.sub(r'^<h3>.*?</h3>', '', r, count=1, flags=re.S) for r in rest]
 
 
@@ -113,6 +113,18 @@ HUNTS = {
  'wagon': dict(title="Bryan's Wagon", img=use('C3'), reward=HO['c3']['reward'], items=coords(HO['c3']), bonus=bonus(HO['c3'])),
 }
 
+for _h, _hu in HUNTS.items():
+    if _h not in TR.LOOT: continue
+    _L = TR.LOOT[_h]
+    _hu['items'] = _hu['items'] + [dict(id='scroll', name='Rolled scroll with a red seal', nudge=_L['scroll_nudge'], found='A spell scroll with a red wax seal.', pack=_L['scroll']),
+                                   dict(id='potion', name='Small red bottle', nudge=_L['potion_nudge'], found='A small red bottle. It is a potion.', pack=TR.POTION)]
+    _hu['reward'] += ' Also hidden: ' + _L['scroll'] + ' (' + _L['scroll_where'] + ') and a Potion of Healing (' + _L['potion_where'] + ').'
+if find('I5'):
+    HUNTS['teahouse']['img'] = use('I5')
+    for _i in HUNTS['teahouse']['items']:
+        for _k in ('x', 'y', 'r'): _i.pop(_k, None)
+    HUNTS['teahouse']['bonus'] = []
+
 LOCKS = {
  'lantern': dict(answer='FLAME', riddle='I am fed at dusk and starve at dawn.\nI climb the wall but have no feet.\nGive me water and I am gone.', hints=['What does a lighthouse keeper tend all night?', 'It starts with F.'], reward='The gate swings open.'),
  'thimble': dict(answer='QUILT', riddle='What a seamstress makes from scraps of every colour.', hints=['It is a bed covering sewn from patches.', 'It starts with Q.'], reward='The five thimbles stop spinning and the door opens.'),
@@ -135,6 +147,13 @@ def hp(k, ch, title, cap, dm='', **kw):
     d = dict(type='story', ch=ch, title=title, cap=cap, dm=dm); d.update(kw); return d
 
 
+def trap_page(hid, name, i):
+    t = TR.TRAPS[hid][i]
+    return dict(type='trap', key='trap-%s-%d' % (hid, i), ch=name, title='Something is not right', cap=t['see'], img=soon('A trap: ' + t['name'], t['img'].split('-')[0]),
+                trap=dict(ability=t['ability'], dc=t['dc'], teach=TR.TEACH, fail=t['fail'], ok=t['ok']),
+                dm='<p><b>%s</b> (%s save, DC %d).</p><ul><li><b>Notice:</b> %s</li><li><b>Avoid:</b> %s</li></ul>' % (t['name'], t['ability'], t['dc'], t['spot'], t['avoid']))
+
+
 houses = {}
 for hid, name, ext, slip, L, lockimg, encimg, bossimg, planp, rn in H:
     head, R = rooms(L)
@@ -147,8 +166,10 @@ for hid, name, ext, slip, L, lockimg, encimg, bossimg, planp, rn in H:
     pg.append(hp(hid, name, name, 'One of Bryan\'s five listings. Bryan says it is "a real gem". Let us see how it looks from the inside.', head, img=use(ext)))
     pg.append(hp(hid, name, 'The floor plan', 'Rooms 1 to 5 are the way through. Rooms A to D are extra rooms to wander into. You can visit rooms 2, 3 and 4 in any order. Room 5 is locked.', planhtml, img=soon('Floor plan of ' + name, planp)))
     pg.append(dict(type='lock', game=hid, ch=name, title='Room 1: ' + rn[0], cap=c1, dm=d1, img=soon('The lock on the door', *lockimg)))
+    pg.append(trap_page(hid, name, 0))
     pg.append(hp(hid, name, 'Room 2: ' + rn[1], c2, d2, img=soon('The room 2 encounter', *encimg)))
     pg.append(dict(type='hunt', game=hid, ch=name, title='Room 3: ' + rn[2], cap='Six things are hidden in this room. Look carefully.' if False else 'Something in this room will help you later. Look closely.', dm=d3))
+    pg.append(trap_page(hid, name, 1))
     pg.append(hp(hid, name, 'Room 4: ' + rn[3], c4, d4 + '<p>Player page: use the Feed Gobbet button.</p>', img=soon('Gobbet, the pantry creature', 'L1'), pack=True))
     pg.append(dict(type='link', url=POT, label='Open Feed Gobbet (new tab)', ch=name, title='Feed Gobbet', cap='Pick a dish, drop it in the pot and feed Gobbet. Watch what it turns into.', dm='<p>Key Lime Pie turns Gobbet into the key to room 5. Same rules in every house. Short mode: Gobbet changes only when fed.</p>', img=soon('Gobbet, the pantry creature', 'L1')))
     pg.append(hp(hid, name, 'The short rest', 'Stop. Take a breath. This is a good moment for a snack. Your wounds close and your tired heroes stand a little straighter. When everyone is ready, the door with the limes is waiting.', '<p>This lines up with the real break. Short rest: spend Hit Dice. Everything else resets in the order you like.</p>', img=soon('The boss door, carved with limes', 'J3'), pack=True))
@@ -167,19 +188,15 @@ RD = {  # the read-aloud pieces from the run sheet
 }
 S = 'Session 3'
 pre = [
- hp('', S, 'Gawkers and Gables', "A story about a bookshop, a man with a very large hat, and five houses that need heroes.", '<p>Run sheet and every room are in the companion. This page set follows the story in order. Turn on DM mode (top right) for hints and notes.</p>', img=use('G5')),
- hp('', S, 'Previously', RD['prev']),
+ hp('', S, 'Gawkers and Gables', "A story about a bookshop, a man with a very large hat, and five houses that need heroes.", '<p><b>Previously (read aloud):</b> ' + RD['prev'] + '</p><p>Run sheet and every room are in the companion. This page set follows the story in order. Turn on DM mode (top right) for hints and notes.</p>', img=use('G5')),
  hp('', S, 'Faerun', RD['g1'], img=use('G1')),
  hp('', S, 'A sleeping dragon', RD['g2'], img=use('G2')),
  hp('', S, 'The Feywild', RD['g3'], img=use('G3')),
  hp('', S, "Baldur's Gate", RD['g4'] + ' Lately the whole city is talking about one thing. Last winter, a few unlikely heroes saved a very famous man from a very cold place.', img=use('G4')),
- hp('', S, 'Wrapped and Read', RD['g5'] + ' Wrapped and Read smells of paper and too many people. Near the front of the line, someone you have never seen is edging toward the shelves, looking for something.', '<p>Katara describes the shop in a sentence. Then Levi walks in for a book.</p>', img=use('G5')),
- hp('', S, 'A new customer', 'The bell above the door clinks. Someone new reaches the front of the queue, looks at the ribbon and the noise and the two of you, and says, "Is this where I can find a book?"'),
+ hp('', S, 'Wrapped and Read', RD['g5'] + ' Wrapped and Read smells of paper and too many people. Near the front of the line, someone you have never seen is edging toward the shelves, looking for something.', '<p>Katara describes the shop in a sentence. Then Levi walks in for a book. Read: The bell above the door clinks. Someone new reaches the front of the queue, looks at the ribbon and the noise and the two of you, and says, "Is this where I can find a book?"</p>', img=use('G5')),
  hp('', S, 'Squawk delivers the news', "Something fat and grey crash-lands on the windowsill, knocks over a jar of ribbon, and straightens his satchel. He has a rolled newspaper in his beak like a cigar. He drops it on the counter, fluffs up his chest, and says, \"You are welcome. Do I get a crumb, or do I have to editorialize?\"", img=use('E1')),
  hp('', S, 'Stop, thief', "Levi's hand is on the book. Then it is not. A small figure in a patched coat with too many pockets ducks out of the crowd and snatches it. He is already halfway to the door. A glitter tray goes flying. Ribbon streams behind him like a flag.", img=use('G6')),
- hp('', S, 'Starsilver', 'Back inside, the shop smells of paper and spilled glitter. On the counter, a small lump of silver metal is warm to the touch.'),
- hp('', S, 'The back room', "The shop door shuts and the noise drops to a mutter. Judy's parents wave you into the back room, past a counter piled with ribbon and unsold books. One of them sets a kettle on, the other counts heads, and the count comes out one higher than it should."),
- hp('', S, 'A man with a hat', 'A hand holding five slips of paper comes through the back window, followed by a hat, followed by a man who seems to be a little smaller than the hat. "Bryan Listington, Listington Properties. Word is you need a home, and I have five real gems."', "<p>The hat comes off later. Antennae, grey dust, and a rustle under the coat.</p>", img=use('E3')),
+ hp('', S, 'A man with a hat', 'A hand holding five slips of paper comes through the back window, followed by a hat, followed by a man who seems to be a little smaller than the hat. "Bryan Listington, Listington Properties. Word is you need a home, and I have five real gems."', "<p>Before this, read: The shop door shuts and the noise drops to a mutter. Judy's parents wave you into the back room. One of them sets a kettle on, the other counts heads, and the count comes out one higher than it should. The hat comes off later: antennae, grey dust, and a rustle under the coat.</p>", img=use('E3')),
  dict(type='choose', ch=S, title='Five listings', cap='Bryan fans out five slips of paper. Which one calls to you?', dm='<p>Players choose. Say yes to every reason. Do not steer. The first house cleared becomes their base. Count to three and everyone points at their top choice; Levi breaks a tie.</p>'),
 ]
 

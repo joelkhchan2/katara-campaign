@@ -52,15 +52,15 @@ function huntHTML(p){const H=D.hunts[p.game],t=hst(p.game),ck=clickable(H);
  else h+=art('x',H.title+' (the picture arrives soon; the list still works)');
  h+='<div class="list"><b>Find these'+(ck?' (tap the picture)':' (tap a name when you spot it)')+'</b>';
  H.items.forEach(i=>{const d=!!t.f[i.id],hl=t.h[i.id]||0;
-  h+=(ck?'<div class="ci'+(d?' done':'')+'">':'<button class="ci'+(d?' done':'')+'" data-a="tick" data-id="'+i.id+'">')+'<span class="bx">'+(d?'&#10003;':'')+'</span><span><span class="nm">'+esc(d?(i.found||i.name):i.name)+'</span>'
-   +(!d&&hl>=1?'<span class="hn">'+(i.x!=null&&ck?'Look '+REG[cellOf(i)]+'. ':'')+(hl>=2?esc(i.nudge):'')+'</span>':'')+'</span>'+(ck?'</div>':'</button>')});
+  const tp=ck&&i.x!=null;h+=(tp?'<div class="ci'+(d?' done':'')+'">':'<button class="ci'+(d?' done':'')+'" data-a="tick" data-id="'+i.id+'">')+'<span class="bx">'+(d?'&#10003;':'')+'</span><span><span class="nm">'+esc(d?(i.found||i.name):i.name)+'</span>'
+   +(!d&&hl>=1?'<span class="hn">'+(i.x!=null&&ck?'Look '+REG[cellOf(i)]+'. ':'')+(hl>=2?esc(i.nudge):'')+'</span>':'')+'</span>'+(tp?'</div>':'</button>')});
  h+='</div><div class="msg" id="hmsg" aria-live="polite"></div>';
- if(n===H.items.length){h+='<div class="win">Everything found!</div>';const hp=H.items.filter(i=>i.helper).map(i=>i.name);if(H.award)hp.push(H.award);
-  if(hp.length)h+='<div class="helper">Helper item'+(hp.length>1?'s':'')+' for the boss fight: '+hp.map(esc).join(', ')+'</div>'}
+ if(n===H.items.length){h+='<div class="win">Everything found!</div>';const hp=H.items.filter(i=>i.helper||i.pack).map(i=>i.pack||i.name);if(H.award)hp.push(H.award);
+  if(hp.length)h+='<div class="helper">You take: '+hp.map(esc).join(', ')+'</div>'}
  return h}
 function huntDM(p){const H=D.hunts[p.game],t=hst(p.game),ck=clickable(H);let h='';
  H.items.forEach(i=>{if(t.f[i.id])return;const hl=t.h[i.id]||0;
-  h+='<div class="it"><div><b>'+esc(i.name)+(i.helper?' (helper)':'')+'</b><small>'+esc(i.nudge)+'</small></div><div class="row">'
+  h+='<div class="it"><div><b>'+esc(i.name)+(i.helper?' (helper)':(i.pack?' (loot)':''))+'</b><small>'+esc(i.nudge)+'</small></div><div class="row">'
    +(ck?'<button class="btn" data-a="hr" data-id="'+i.id+'" '+(hl>=1?'disabled':'')+'>Region</button>':'')
    +'<button class="btn" data-a="hn" data-id="'+i.id+'" '+(hl>=2?'disabled':'')+'>Nudge</button>'
    +(ck?'<button class="btn" data-a="hs" data-id="'+i.id+'">Show</button>':'')
@@ -74,7 +74,16 @@ function huntClick(e){const p=pages()[S.pg],H=D.hunts[p.game],t=hst(p.game),st=$
  const b=(H.bonus||[]).find(i=>!t.b[i.id]&&Math.hypot(px-i.x,(py-i.y)*ar)<=i.r);
  if(b){t.b[b.id]=1;save();pop(b.name+(b.gp?': '+b.gp+' gp. ':'. ')+(b.found||''));render();return}
  const m=document.createElement('div');m.className='mk miss';m.style.left=px+'%';m.style.top=py+'%';st.appendChild(m);setTimeout(()=>m.remove(),900);$('hmsg').textContent='Not there. Keep looking.'}
-function found(H,t,it){t.f[it.id]=1;if(it.helper&&!S.pack.includes(it.name))S.pack.push(it.name);save();pop((it.found||it.name)+' found!');render()}
+function found(H,t,it){t.f[it.id]=1;const lb=it.pack||it.name;if((it.helper||it.pack)&&!S.pack.includes(lb))S.pack.push(lb);save();pop((it.found||it.name)+' found!');render()}
+
+/* ---------- traps ---------- */
+function trapHTML(p){const s=gs('T'+p.key,()=>({call:0,res:''})),T=p.trap;let h='';
+ if(s.call)h+='<div class="helper">Make a <b>'+T.ability+'</b> saving throw. Roll a d20 and add your '+T.ability+' modifier. Beat <b>DC '+T.dc+'</b> to succeed.<br><span class="small">'+esc(T.teach)+'</span></div>';
+ if(s.res==='ok')h+='<div class="win">Success! '+esc(T.ok)+'</div>';
+ if(s.res==='fail')h+='<div class="win" style="border-color:var(--warn)">Failed. '+esc(T.fail)+'</div>';
+ return h}
+function trapDM(p){const s=gs('T'+p.key,()=>({call:0,res:''}));
+ return '<div class="row"><button class="btn" data-a="tc">Call for the '+p.trap.ability+' save</button><button class="btn" data-a="tok">Success</button><button class="btn" data-a="tfail">Failed</button><button class="btn warn" data-a="tz">Reset</button></div><p class="small muted" style="margin:6px 0 0">Success shows: '+esc(p.trap.ok)+'<br>Failure shows: '+esc(p.trap.fail)+'</p>'}
 
 /* ---------- pages ---------- */
 function body(p){let h='';
@@ -82,11 +91,12 @@ function body(p){let h='';
   if(!S.house)h+='<p class="small muted">Count to three and everyone points at their top choice. Tap the house the table picks.</p>'}
  else if(p.type==='lock')h+=lockHTML(p);
  else if(p.type==='hunt')h+=huntHTML(p);
+ else if(p.type==='trap')h+=trapHTML(p);
  else if(p.type==='link')h+='<a class="btn primary big" href="'+p.url+'" target="_blank" rel="noopener">'+esc(p.label)+'</a>';
  if(p.pack&&S.pack.length)h+='<div><b class="small">The party carries:</b><div class="pack">'+S.pack.map(x=>'<span class="chip">'+esc(x)+'</span>').join('')+'</div></div>';
  return h}
 function dmBlock(p){let h='<div class="dmp"><h3>DM only</h3>';
- if(p.type==='lock')h+=lockDM(p);else if(p.type==='hunt')h+=huntDM(p);
+ if(p.type==='lock')h+=lockDM(p);else if(p.type==='hunt')h+=huntDM(p);else if(p.type==='trap')h+=trapDM(p);
  if(p.dm)h+='<details class="dmx"'+(p.type==='story'||p.type==='choose'?' open':'')+'><summary>Notes for this page</summary>'+p.dm+'</details>';
  return h+'</div>'}
 function render(){const P=pages();if(S.pg>=P.length)S.pg=P.length-1;const p=P[S.pg];
@@ -110,12 +120,13 @@ function act(a,id){const p=pages()[S.pg];
  if(a==='lh'){const t=gs('L'+p.game,LI);t.h=Math.min(D.locks[p.game].hints.length,(t.h||0)+1)}
  else if(a==='lr'){gs('L'+p.game,LI).rev=1}
  else if(a==='lz'){delete S.g['L'+p.game]}
+ else if(a==='tc'||a==='tok'||a==='tfail'||a==='tz'){const s=gs('T'+p.key,()=>({call:0,res:''}));if(a==='tc')s.call=1;else if(a==='tok'){s.call=1;s.res='ok'}else if(a==='tfail'){s.call=1;s.res='fail'}else delete S.g['T'+p.key]}
  else if(p.type==='hunt'){const H=D.hunts[p.game],t=hst(p.game),it=H.items.find(i=>i.id===id);
   if(a==='hr')t.h[id]=Math.max(t.h[id]||0,1);
   else if(a==='hn')t.h[id]=2;
   else if(a==='hs')t.rev[id]=1;
   else if(a==='hf'||a==='tick'){if(it&&!t.f[id]){found(H,t,it);return}}
-  else if(a==='hz'){delete S.g['H'+p.game];S.pack=S.pack.filter(x=>!H.items.some(i=>i.helper&&i.name===x))}}
+  else if(a==='hz'){delete S.g['H'+p.game];S.pack=S.pack.filter(x=>!H.items.some(i=>(i.helper||i.pack)&&(i.pack||i.name)===x))}}
  save();render()}
 $('prev').onclick=()=>go(S.pg-1);$('next').onclick=()=>go(S.pg+1);
 $('dmb').onclick=()=>{S.dm=!S.dm;save();render()};
