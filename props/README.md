@@ -29,7 +29,8 @@ Sources in `props/session-3/artifacts/`, built by `props/generators/make_artifac
 - Hidden Objects: https://claude.ai/artifact/HwUEy1ByJpzjMPUzJJsi9o
 - Word Locks: https://claude.ai/artifact/GWVyx1fSig1Vt8uXR4YGnT
 - Who's Fibbing: https://claude.ai/artifact/8sEEf6ak41dkFt6bi2K5MT
-- Gobbet's Pantry: https://claude.ai/artifact/TSMgVAMM9fQhFUjeSkHVVT
+- Gobbet's Pantry (DM tracker): https://claude.ai/artifact/TSMgVAMM9fQhFUjeSkHVVT
+- Feed Gobbet (players, short mode): https://claude.ai/artifact/SMhV1RkwfjUe134YC7Zqd6
 - Wonder Map viewer: https://claude.ai/artifact/WRiFnatufNcXitTdbrc6W2
 - Wonder Map Reveal (ten fogged pieces, tap to reveal; Session 3 button shows the two Session 3 pieces): https://claude.ai/artifact/KGVRDfo6NX1SmmcaQ5tVt7 (built by `props/generators/make_map_reveal.py`)
 - Listington Properties (player-facing listing flip-through): https://claude.ai/artifact/RneykbzPqTyBB5gzPfFU6q (built by `props/generators/make_listings_artifact.py`)
