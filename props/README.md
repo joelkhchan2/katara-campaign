@@ -5,7 +5,7 @@
 - Art for this campaign (Clarence, Noelle, Santa, Santa's office, Dormir, Judy and more) lives in Joel's Drive, not in this repo.
 
 ## Session 3 print kit (`session-3/`)
-- `Gate-and-Ledger.pdf`, `Wonder-Lead-Cards.pdf`: player handouts.
+- `Gate-and-Ledger.pdf` (one color page, built by `generators/make_gate_ledger.py`), `Wonder-Lead-Cards.pdf`: player handouts.
 - `Starter-Character-Sheets.pdf` (Levi, print the one he picks plus the shared pages), `Judy-and-Dormir-Sheets.pdf`, `Blank-Character-Sheet.pdf` (Katara's pencil sheet, 3 pages, no rules text).
 - `DM-Table-Card.pdf`: DM only (run order, house rules, five listings, creatures, initiative tracker).
 - `Table-Props.pdf`: upgrade menu, home comfort rule, the parents' crate note (write their names in once Katara chooses them), tokens.

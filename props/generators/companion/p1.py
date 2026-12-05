@@ -132,7 +132,7 @@ S2 = sec('scene2', '3. Scene 2: Levi, Squawk and Pocket (0:15 to 0:35)', '''
        'Pompous and breathless, like a man reading out a very important rumor. Calls everyone "my dear." Ends gossip with "you did not hear it from a pigeon."',
        'Fluffs his chest feathers before every big reveal and cocks one eye wide.',
        'He sees everything from the rooftops and misses nothing, but he gets numbers wrong. He does not know Bryan is a spy.')
- + '''<p>He reads the headline in his big voice: "HEROES SEEK HOME! BOOKSHOP BESIEGED!" He slaps the paper into Katara\'s hands (print: Gate-and-Ledger.pdf, one copy). Then he starts on the real news. And that is when the book goes missing.</p>
+ + '''<p>He reads the headline in his big voice: "SANTA SAFE! HEROES MOBBED!" He slaps the paper into Katara\'s hands (print: Gate-and-Ledger.pdf, one color page, one copy; it is general city news with pictures and does not say the heroes need a home). Then he starts on the real news. And that is when the book goes missing.</p>
 <h4>Step 3: Pocket strikes (the chase begins)</h4>''' + read('Levi\'s hand is on the book. Then it is not. A small figure in a patched coat with too many pockets ducks out of the crowd and snatches it. He is already halfway to the door. A glitter tray goes flying. Ribbon streams behind him like a flag.')
  + npc('Pocket', 'E2-Pocket', 'Ten-year-old book thief',
        'Two coppers a book, so the kids in Bread Alley can eat. He does not want trouble.',
