@@ -154,7 +154,7 @@ BRYAN = sec('bryan', '8. Bryan and the wagon', '''
 
 WRAP = sec('wrap', '9. Wrap-up: settling in, the base and the six Wonder leads (2:45 to 3:00)', '''
 <h4>Claiming the base</h4>
-<p>Whichever house they cleared is theirs. It is fully outfitted: four bedrooms, kitchen, dining, parlor, library, baths, a lit forge, storage, outdoor space. Nothing to buy. Read the "base" blurb from that crawl and hand over the listing card as a deed.</p>
+<p>Whichever house they cleared <b>first</b> is theirs, as a gift from its owner (see Section 7, who owns it). For the Lantern House, a gull lands on the wagon with a letter from the Thornwhistles: they cannot come back, and they want the light kept by people who answered. Hand over the listing card as a deed, with the letter as a handout. Any later house goes back to its owner, with a reward and a guest key. It is fully outfitted: four bedrooms, kitchen, dining, parlor, library, baths, a lit forge, storage, outdoor space. Nothing to buy. Read the "base" blurb from that crawl and hand over the listing card as a deed.</p>
 <p><b>Base comfort (house rule).</b> A long rest at the base gives each PC a d4 bless: add 1d4 to one attack roll, ability check or saving throw before the next long rest. Once used, it is gone.</p>
 <h4>"Welcome Home" (the base card)</h4>
 <p>Hand out the card. The players claim a room and fill in "Our home is called ____." Let them name it. (Print: the Welcome Home card in Table Props.)</p>
