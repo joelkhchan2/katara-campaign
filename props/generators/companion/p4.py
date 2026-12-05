@@ -45,14 +45,16 @@ NPCS = sec('appB', 'Appendix B: NPC quick cards', '<p>One line each, for glancin
     ['<b>Old Bilge</b>', 'Giant octopus', 'Fish and company', 'Silent, tentacle taps', 'Curls round shiny things']]))
 
 PUZ = sec('appC', 'Appendix C: Puzzle reference', '''
-<h3>Word Lock (the three locks)</h3>
+<h3>Word Lock (the five locks)</h3>
 <p>Five-letter word. Six guesses. No penalty for a miss. Mark each guess: <b>gold</b> = right letter, right spot; <b>silver</b> = right letter, wrong spot; <b>dark</b> = not in the word. Hints after guess 3 and 5. After guess 6, say the answer plainly or let them keep going. Levi is good at Wordle: let him lead, and let Gabrielle coach quietly. Give each guess a "valid word" check: if they guess a non-word, say "the wheels will not turn."</p>''' + table(['Lock', 'Answer', 'Riddle', 'Hint 1 (after guess 3)', 'Hint 2 (after guess 5)'], [
     ['Lantern House gate', '<b>FLAME</b>', 'I am fed at dusk and starve at dawn. I climb the wall but have no feet. Give me water and I am gone.', 'What does a lighthouse keeper tend all night?', 'It starts with F.'],
     ['Old Gnarl trunk door', '<b>GLADE</b>', 'Where the trees step back and the sun comes in, deer step out to feed. What is this place?', 'A clearing in the forest.', 'It starts with G.'],
-    ['Galleon cabin door', '<b>RUNES</b>', 'What the shipwright cut to keep the sea honest.', 'What are the marks the dwarves carve called?', 'It starts with R.']]) + '''
-<h3>Hidden Objects</h3><p>Print the scene and the item list. Five minutes. They circle what they find. Hints: which part of the room, then a nudge, then point at one. Keys for each scene are in the crawls (Thimble Cottage: four tiles, Teahouse: six valve parts) and the Bryan section (three proof items).</p>
-<h3>Who\'s Fibbing</h3>
-<p>Three NPCs each say two things. Exactly one of the six is false. The players find the liar using clues they already saw. The liar confesses once caught. Card 1 (the Teaspoon Brigade) is in the Thimble Cottage crawl. Card 2 is Bryan, three claims, exactly one false:</p>''' + table(['Bryan says', 'True?', 'Evidence'], [
+    ['Galleon stern hatch', '<b>RUNES</b>', 'What the shipwright cut to keep the sea honest.', 'What are the marks the dwarves carve called?', 'It starts with R.'],
+    ['Thimble Cottage front door', '<b>QUILT</b>', 'What a seamstress makes from scraps of every colour.', 'A blanket made of patches.', 'It starts with Q.'],
+    ['Teahouse front door', '<b>STEAM</b>', 'It escapes from a kettle and fogs the window.', 'What comes out of a kettle?', 'It starts with S.']]) + '''
+<h3>Hidden Objects</h3><p>Show or print the scene and the item list. Eight minutes. They circle what they find. Hints: which part of the room, then a nudge, then point at one. Each scene hides one helper item for the boss fight. Keys for each scene are in the crawls (Lantern chart room, Thimble hall, Gnarl great room, Teahouse lounge, Galleon great cabin) and the Bryan section (three proof items).</p>
+<h3>Bryan\'s three claims (no card needed)</h3>
+<p>After the boss, Bryan makes three claims and exactly one is false. The players find the lie using clues they already saw.</p>''' + table(['Bryan says', 'True?', 'Evidence'], [
     ['"I never set foot inside any of those houses."', '<b>FALSE</b>', 'The receipt book lists inner rooms. His boots have moth dust. The parrots and the Teaspoon quote him.'],
     ['"The harbor office gave me the keys."', 'True', 'They are real harbor-office keys on a tagged ring.'],
     ['"I have never met the owners."', 'True', 'He made the owners up. This is the lie the slips told. It is true that he never met them.']]) + '''
@@ -98,7 +100,7 @@ PRINT = sec('print', 'Appendix G: Print checklist and Levi\'s sheets', '''
     ['Listing-Cards.pdf', 'Five Listington Properties flyers with the real pictures.', '1 of each', 'Scene 5'],
     ['Bryan-Slips.pdf', 'Bryan\'s five index-card slips (cut apart).', '1 set', 'Scene 5'],
     ['Wonder-Map.pdf', 'Player map, DM map, key (3 pages).', '1 player copy, 1 DM', 'Crawl'],
-    ['Puzzle-Deck.pdf', 'Word Lock sheets (3), Hidden Objects scenes (3) and item cards, Who\'s Fibbing cards (2), Gobbet snack cards (8).', '1 of each', 'Crawl rooms 1 and 2'],
+    ['Puzzle-Deck.pdf', 'Word Lock sheets and Hidden Objects scenes (see Appendix I), item cards and Gobbet snack cards (8). Needs updating for the five-room set.', '1 of each', 'Crawl rooms'],
     ['Found-Papers.pdf', 'In-world handouts: keeper\'s log, brass plate, Gran\'s note and sign, captain\'s letter, receipt book, seed packet, shell, anvil mark, the six marks.', '1 of each', 'During the crawl'],
     ['Wonder-Lead-Cards.pdf', 'The six Wonder lead cards.', '1 set', 'Closing beat'],
     ['Table-Props.pdf', 'Welcome Home card, creative moves card and tokens.', '1', 'Close and during fights'],

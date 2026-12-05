@@ -148,7 +148,7 @@ BRYAN = sec('bryan', '8. Bryan and the wagon', '''
     ['A little glass bottle', 'Down low, far left, corked.', 'Grey moth powder, the same dust as on the hat brim.'],
     ['Bryan\'s smoky lantern', 'Hanging from the post (upper right).', 'Scratched with five tally marks, one per house, glass dusty grey. He burns it at night to call moths in.']])
  + '<p><b>The reason for the search:</b> they need proof before he can talk his way out. The receipt book points the party at the other four listings.</p>'
- + '<h4>The confrontation (after the finale)</h4><p>Bryan arrives to "congratulate" them and asks for "the paperwork" (the map pieces). Who\'s Fibbing card 2: he makes three claims, and one contradicts the receipt book. "I never set foot inside any of those houses." "The harbor office gave me the keys." "I have never met the owners." Three outcomes, and more than one may happen:</p>'
+ + '<h4>The confrontation (after the boss and the map pieces)</h4><p>Bryan arrives to "congratulate" them and asks for "the paperwork" (the map pieces). He makes three claims, and one contradicts the receipt book (see Appendix C). "I never set foot inside any of those houses." "The harbor office gave me the keys." "I have never met the owners." Three outcomes, and more than one may happen:</p>'
  + table(['Route', 'What happens'], [
     ['<b>A. Unmask</b>', 'He bargains. Greedy, not cruel, and he can be flipped into a double agent who feeds the Hawk false reports. He sweats and fiddles with the hat.'],
     ['<b>B. Chase</b>', 'He bolts down Wobble Lane. Athletics, Acrobatics or Stealth. Use the same chase steps as Pocket (crowd, tray, ladder). A Grab ends it.'],
@@ -189,4 +189,4 @@ WRAP = sec('wrap', '9. Wrap-up: settling in, the base and the six Wonder leads (
 <h4>The next four houses</h4><p>Bryan\'s receipt book (if recovered) or Squawk\'s gossip points at the four other addresses. They are still there, with the same creatures and the same map pieces. Run them in later sessions as side adventures or when the table asks.</p>
 <h4>After the session (fill in)</h4><ul><li>Which base did they choose?</li><li>What did the table guess about the moths, the six marks, or the clock?</li><li>Which Wonder lead did they pick?</li><li>Did anyone connect that the creatures calmed when the Hawk left?</li><li>What did Katara name Judy\'s parents, and did the table accept their offer to research?</li><li>What did Levi choose, and what did he name his character?</li><li>Judy\'s subclass:</li><li>Anything the players invented that is now canon:</li><li>Previously (for Session 4): "The party cleared ____ and made it home. Its owner, ____, gave it to them because ____. Two pieces of an old map fit together, and a moth watched. The crate from Judy\'s parents offered six leads, and they chose ____."</li></ul>''', open_=False)
 
-PARTS = L4 + L5 + BRYAN + WRAP
+PARTS = BRYAN + WRAP

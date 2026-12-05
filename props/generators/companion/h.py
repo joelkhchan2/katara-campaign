@@ -12,6 +12,8 @@ def uri(name):
 
 
 def img(name, caption='', cls=''):
+    if not os.path.exists(os.path.join(ROOT, name + '.jpg')):
+        return '<figure class="pic %s"><div class="dm" data-l="IMAGE TO COME"><b>%s</b>: this image has not been added yet. %s</div></figure>' % (cls, E_(name), E_(caption))
     cap = '<figcaption>%s</figcaption>' % caption if caption else ''
     return '<figure class="pic %s"><img loading="lazy" alt="%s" src="%s">%s</figure>' % (cls, E_(caption or name), uri(name), cap)
 

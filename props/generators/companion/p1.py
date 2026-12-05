@@ -13,7 +13,7 @@ RUN = sec('run', '0. Run sheet (read this first)', '''
 <li>The Hawk's moths hid or lost pieces of a search map at five odd houses in Baldur's Gate.</li>
 <li>Bryan Listington, a cheerful real estate agent, is a mothkin and the Hawk's paid spy. He cannot enter the houses' inner rooms, so he needs heroes to clear them.</li>
 <li>The party needs a home, so Bryan offers five listings. They pick one and clear it. That is the price.</li>
-<li>Each house has two map pieces, one in room 1 and one in the finale. Only the chosen house's pieces are found this session.</li>
+<li>Each house has two map pieces, found after the boss. Only the chosen house's pieces are found this session.</li>
 <li>The cleared house becomes their fully outfitted permanent base. The other four houses wait for later.</li>
 <li>Judy's parents send a crate of Wonder leads, and the table picks what to chase next.</li></ol></div>
 </div>
@@ -24,11 +24,11 @@ RUN = sec('run', '0. Run sheet (read this first)', '''
     ['0:35 to 0:45', 'Dormir and the Starsilver, then the crowd.', '<a href="#scene3">Scene 3</a>'],
     ['0:45 to 0:55', 'The family huddle in the back room.', '<a href="#scene4">Scene 4</a>'],
     ['0:55 to 1:05', 'Bryan and the five slips. The party chooses. (Optional: a quick shop.)', '<a href="#scene5">Scene 5</a>'],
-    ['1:05 to 1:40', 'The crawl: rooms 1 and 2.', '<a href="#crawls">Crawls</a>'],
-    ['1:40 to 1:55', 'Break (a short rest in the fiction).', ''],
-    ['1:55 to 2:25', 'The finale.', '<a href="#crawls">Crawls</a>'],
-    ['2:25 to 2:45', 'Bryan at the gate: unmask, chase or fight.', '<a href="#bryan">Bryan</a>'],
-    ['2:45 to 3:00', 'Claiming the base, then the parents\' crate and the six Wonder leads.', '<a href="#wrap">Wrap-up</a>']]) + '''
+    ['1:05 to 1:45', 'The crawl: rooms 1 to 4 (word lock, encounter, hidden objects, Gobbet), in any order after room 1.', '<a href="#crawls">Crawls</a>'],
+    ['1:45 to 2:00', 'Break (the short rest before the boss).', ''],
+    ['2:00 to 2:30', 'Boss fight in the main bedroom (needs the key), then both map pieces.', '<a href="#crawls">Crawls</a>'],
+    ['2:30 to 2:50', 'Bryan at the gate: unmask, chase or fight.', '<a href="#bryan">Bryan</a>'],
+    ['2:50 to 3:00', 'Claiming the base, then the parents\' crate and the six Wonder leads.', '<a href="#wrap">Wrap-up</a>']]) + '''
 <div class="dial"><b>If you run long:</b> cut the crowd beat, trim the huddle to the offer alone, make room 2 a quick skirmish, skip the wagon search and let the receipt book do the talking, and skip the shop.</div>
 <h4>Previously (read aloud right after setup, before the opening monologue)</h4>''' + read('Last time you flew to the North Pole, where the reindeer had gone wild and Santa had gone missing. You found him in a bunker, but the moth-winged stranger called the Hawk got away again. Dormir came home with a piece of the Star\'s silver. And now everyone in Baldur\'s Gate knows your names.') + '''
 <h4>Where things stand (DM only)</h4><ul>
@@ -122,7 +122,7 @@ S2 = sec('scene2', '3. Scene 2: Levi, Squawk and Pocket (0:15 to 0:35)', '''
     ['Trees, plants, bugs', '<i>The Honey Wars</i>', 'Treehouse: wasps hate smoke and love honey. Shriekers hate bright light.'],
     ['Knights, weapons, smithing', '<i>Iron and Fire</i>', 'Cottage: the rust monster hates a bucket of nails more than it hates you.'],
     ['Magic, wizards', '<i>Common Tricks of Uncommon Wizards</i>', 'Any crawl: an item or trap is probably magic. Arcana advantage.'],
-    ['Puzzles, riddles, mysteries', '<i>Locks, Lies and Ledgers</i>', 'Any Word Lock or Who\'s Fibbing card: one free hint.'],
+    ['Puzzles, riddles, mysteries', '<i>Locks, Lies and Ledgers</i>', 'Any Word Lock: one free hint.'],
     ['Food, cooking', '<i>The Fussy Cook</i>', 'Teahouse: every food does something odd. One of them opens doors. Gobbet.'],
     ['Maps, treasure', '<i>The Mapmaker\'s Margin</i>', 'The Wonder Map: Levi spots the jagged seam shapes. Advantage on matching map pieces.'],
     ['Anything else', 'You decide', 'Make it fit the first room that matters.']]) + '''
@@ -288,7 +288,7 @@ S5 = sec('scene5', '6. Scene 5: Bryan, the five slips, and the choice (0:55 to 1
 <li>Let each player say which slip calls to them and why. Ask: "What worries you?"</li>
 <li>Say yes to every reason. Do not steer.</li>
 <li>When they are ready, count three and everyone points at their top choice at once. If there is a tie, Levi breaks it.</li>
-<li>Whatever they choose first holds <b>the same two map pieces</b>, one in room 1 and one in the finale. Use the Wonder Map Reveal when they find them.</li></ul>
+<li>Whatever they choose first holds <b>the same two map pieces</b>, found after the boss. Use the Wonder Map Reveal when they find them.</li></ul>
 <h4>If they suspect Bryan already (the sightings, Pocket\'s moth coin, the Starsilver, the moth)</h4>
 <p>Say yes. They can play along ("keep your friends close"), ask pointed questions, or follow him. Bryan stays cheerful and lies cleanly: "Everyone wears a hat." He cannot be caught on anything yet. Proof comes from the wagon and the receipt book (see <a href="#bryan">Bryan</a>). If they noticed the moth in Scene 4, he says, "Moths! The whole city is moths."</p>
 <h4>If the hat comes off, or Bryan cracks early</h4>
