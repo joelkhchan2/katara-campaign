@@ -7,7 +7,13 @@ _cache = {}
 
 def uri(name):
     if name not in _cache:
-        _cache[name] = 'data:image/jpeg;base64,' + base64.b64encode(open(os.path.join(ROOT, name + '.jpg'), 'rb').read()).decode()
+        from PIL import Image
+        import io
+        im = Image.open(os.path.join(ROOT, name + '.jpg')).convert('RGB')
+        cap = 1100 if name[:2] in ('I1', 'I2', 'I3', 'I4', 'I5', 'C3', 'H1', 'H2', 'H3', 'H4', 'H5') else 620
+        if im.width > cap: im = im.resize((cap, round(im.height * cap / im.width)), Image.LANCZOS)
+        b = io.BytesIO(); im.save(b, 'JPEG', quality=68, optimize=True, progressive=True)
+        _cache[name] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
     return _cache[name]
 
 

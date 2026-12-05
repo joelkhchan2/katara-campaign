@@ -8,41 +8,8 @@ from artifacts_common import data_uri, page
 OUT = 'props/session-3/artifacts/'
 
 # ---------------------------------------------------------------- Hidden Objects
-HO_SCENES = [
-    dict(id='c1', tab='Hall of Coats', house='Thimble Cottage', img='C1-Thimble-Cottage-Hall-of-Coats',
-         why='The carved door has four animals and four empty brass slots. The seamstress built it as a lock. Find the four brass tiles, one for each animal.',
-         reward='The tiles click into the slots and the door opens. Map piece A is in the seamstress\'s pattern envelope on the sewing table, with 30 gp in a tea tin.',
-         items=[dict(id='fox', name='Fox tile', x=67.2, y=90.4, r=4, nudge='Something brassy is peeking out from under the rug.', found='A brass fox. It fits the fox slot.'),
-                dict(id='owl', name='Owl tile', x=21.1, y=9.6, r=4, nudge='Look up where the thread lives.', found='A brass owl, tucked in with the spools.'),
-                dict(id='hare', name='Hare tile', x=23.7, y=51.7, r=4, nudge='Somebody left something in a coat pocket.', found='A brass hare, poking out of a purple coat.'),
-                dict(id='heron', name='Heron tile', x=70.5, y=46.9, r=4, nudge='Rainy-day gear. Look where the umbrellas stand.', found='A brass heron, in the umbrella stand.')],
-         bonus=[dict(id='button', name='Gold button', x=96.3, y=61.2, r=3.2, gp=5, found='A gold button. Worth 5 gp.'),
-                dict(id='needles', name='Knitting needles', x=14.6, y=65.4, r=4, gp=10, found='A fine pair of brass-tipped knitting needles, stuck in a ball of yarn. Worth 10 gp.'),
-                dict(id='scissors', name='Good scissors', x=85.8, y=21, r=4, gp=0, found='The seamstress\'s good scissors, hanging on a hook. No coin value. (This matters later: the Teaspoon says she took them.)')]),
-    dict(id='c2', tab='The Steam Valve', house='Cloud-Moored Teahouse', img='C2-Teahouse-Lounge',
-         why='The house is sinking an inch a minute. The spout\'s steam valve has lost six brass fittings, scattered around the lounge. Put them back and the spout will breathe again.',
-         reward='The valve is whole. A torn piece of paper a moth stuffed into the spout pops out on a rush of cloud: map piece A. The house rises an inch and the chimes ring.',
-         items=[dict(id='wheel', name='Valve wheel', x=17.2, y=71.7, r=4.5, nudge='Somebody sat on a cushion with something round and brassy.', found='A brass wheel, under the big red cushion.'),
-                dict(id='gauge', name='Pressure gauge', x=37.8, y=61.8, r=4, nudge='One teacup is holding more than tea.', found='A round pressure gauge, in a teacup.'),
-                dict(id='cork', name='Cork stopper', x=53.8, y=61.5, r=4, nudge='The sugar bowl has an extra lump.', found='A cork, hiding in the sugar bowl.'),
-                dict(id='ring', name='Washer ring', x=77.1, y=22.2, r=4, nudge='Things that hang with the spoons.', found='A flat brass ring on the spoon hooks.'),
-                dict(id='whistle', name='Whistle cap', x=86.7, y=56.2, r=4.5, nudge='Behind a chair, down low.', found='A little domed whistle cap, behind the chair.'),
-                dict(id='knob', name='Steam knob', x=28.4, y=27.3, r=4, nudge='A windowsill with a view of the clouds.', found='A brass knob, on the windowsill.')],
-         bonus=[dict(id='spoon', name='Silver teaspoon', x=41.1, y=72.9, r=4, gp=5, found='A silver teaspoon on a saucer. Worth 5 gp.'),
-                dict(id='lantern', name='Brass lantern', x=69.1, y=62.5, r=6, gp=10, found='A small brass candle lantern, still warm. Worth 10 gp.')]),
-    dict(id='c3', tab="Bryan's Wagon", house='Proof for the confrontation', img='C3-Bryans-Wagon',
-         why='Bryan says he is only a salesman. If you can find proof, he cannot talk his way out. Six things in his wagon will tell you more.',
-         reward='Six proofs in hand. The receipt book lists all five addresses and points the party at the other four houses.',
-         items=[dict(id='hat', name='Big hat', x=36, y=41, r=7, nudge='Something with a wide brim, half under a rug.', found='Bryan\'s hat. Inside the lining is a sleeve for antennae. The brim is dusty with grey moth powder.'),
-                dict(id='coin', name='Moth coin', x=35.7, y=76.8, r=4, nudge='Something shiny on the red rug at the bottom.', found='A gold coin stamped with a tiny moth. It matches the coins Pocket got from the brick on Wobble Lane.'),
-                dict(id='book', name='Leather notebook', x=62.8, y=67.5, r=5, nudge='On the cream cloth, with a clasp.', found='Bryan\'s receipt book. All five addresses, with notes: "inner rooms, two pieces, guarded."'),
-                dict(id='tag', name='Moth luggage tag', x=72.9, y=40.7, r=4, nudge='Paper tags hang off every crate. Only one has a stamp on it.', found='A luggage tag stamped with the same tiny moth as the coins. It is tied to a crate of "Listington Properties" goods.'),
-                dict(id='vial', name='Little glass bottle', x=16.8, y=78.8, r=3.2, nudge='Down low at the left, corked and small.', found='A corked bottle of grey powder. It matches the dust on the hat brim: moth powder.'),
-                dict(id='mothlamp', name='Smoky lantern', x=72.9, y=16.1, r=6, nudge='Something hangs from the post, lit, high on the right.', found='Bryan\'s lantern. The glass is scratched with five tally marks, one for each house, and the smoke stain is grey moth dust.')],
-         bonus=[dict(id='amethyst', name='Purple crystals', x=13.2, y=70.7, r=3.4, gp=5, found='A cluster of amethyst crystals. Worth 5 gp. (Bryan\'s loss: spoils from a spy.)'),
-                dict(id='spoons', name='Silver spoons', x=28.5, y=65.5, r=6, gp=10, found='A set of silver spoons in a brass dish. Worth 10 gp.'),
-                dict(id='astrolabe', name='Brass astrolabe', x=63.4, y=24.7, r=5.5, gp=20, found='A brass astrolabe, a star-finding instrument. Worth 20 gp.')]),
-]
+import s3data
+HO_SCENES = s3data.ALL_SCENES  # five room-3 hunts plus Bryan's wagon, single source in s3data.py
 
 HO_CSS = '''
 .stage{position:relative;line-height:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:crosshair;touch-action:manipulation;user-select:none}
@@ -141,25 +108,12 @@ render();
 
 
 def build_hidden():
-    imgs = {s['id']: data_uri(s['img'], 1200, 74) for s in HO_SCENES}
+    imgs = {s['id']: data_uri(s['img'], 1100, 72) for s in HO_SCENES}
     return page('Hidden Objects', HO_CSS, HO_BODY, HO_JS % (json.dumps(HO_SCENES), json.dumps(imgs)))
 
 
 # ---------------------------------------------------------------- Word Locks
-WL = [
-    dict(id='gate', tab='The Gate Lock', house='Lantern House', img='D1-The-Gate-Lock', answer='FLAME',
-         riddle='I am fed at dusk and starve at dawn.\nI climb the wall but have no feet.\nGive me water and I am gone.',
-         hints=['What does a lighthouse keeper tend all night?', 'It starts with F.'],
-         reward='The gate swings open. A tin box in the gatehouse holds map piece A and 20 gp.'),
-    dict(id='trunk', tab='The Trunk Door', house='Old Gnarl Treehouse', img='D2-The-Trunk-Door', answer='GLADE',
-         riddle='Where the trees step back and the sun comes in,\ndeer step out to feed.\nWhat is this place?',
-         hints=['A clearing in the forest.', 'It starts with G.'],
-         reward='In a hollow knot beside the door, an acorn-cap pouch holds map piece A and 20 gp.'),
-    dict(id='cabin', tab='The Cabin Lock', house='Stranded Galleon', img='D3-The-Cabin-Lock', answer='RUNES',
-         riddle='What the shipwright cut to keep the sea honest.',
-         hints=['What are the marks the dwarves carve called?', 'It starts with R.'],
-         reward='The door opens. The chart chest holds map piece A and 20 gp. The captain\'s coat and unfinished letter are here too. Dormir can read the dwarven runes.'),
-]
+WL = s3data.LOCKS  # the five room-1 word locks
 
 WL_CSS = '''
 .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:start}

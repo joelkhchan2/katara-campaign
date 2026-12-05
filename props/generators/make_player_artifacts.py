@@ -7,24 +7,6 @@ from PIL import Image
 from artifacts_common import data_uri, page, ROOT
 from make_artifacts import HO_SCENES, WL, OUT
 
-WHAT = {
- 'fox': 'A small flat brass tile with a fox on it.', 'owl': 'A small flat brass tile with an owl on it.',
- 'hare': 'A small flat brass tile with a hare (a big rabbit) on it.', 'heron': 'A small flat brass tile with a heron (a tall bird with long legs) on it.',
- 'button': 'A shiny gold button.', 'needles': 'Two long thin sticks with points, used to knit wool into scarves.', 'scissors': 'Sewing scissors.',
- 'spoon': 'A small spoon for stirring tea.', 'lantern': 'A little lamp with a handle and a candle inside.', 'amethyst': 'A cluster of purple crystals.', 'spoons': 'A set of matching spoons.', 'astrolabe': 'A round brass instrument with rings, used to find stars.', 'candles': 'Two tall metal holders for candles.', 'bunny': 'A small glazed statue of a rabbit.', 'tag': 'A small paper tag tied on with string, with a tiny stamp on it.', 'vial': 'A small glass bottle with a cork, with powder inside.', 'mothlamp': 'A lamp that hangs from a post. The glass has scratches on it.',
- 'wheel': 'A round brass wheel you turn, like a tiny steering wheel.', 'gauge': 'A round dial with a needle. It shows how hard the steam is pushing.',
- 'cork': 'A cork. It plugs the neck of a bottle.', 'ring': 'A flat brass ring (called a washer) that seals a pipe joint.',
- 'whistle': 'A little domed cap that sits on top of a steam whistle.', 'knob': 'A brass knob you twist to open or close something.',
- 'hat': 'A big floppy hat.', 'coin': 'A gold coin with a tiny moth stamped on it.', 'book': 'A leather notebook with a clasp.'}
-FOUND = {
- 'fox': 'A brass fox. It fits the fox slot.', 'owl': 'A brass owl, tucked in with the spools.', 'hare': 'A brass hare, poking out of a coat pocket.', 'heron': 'A brass heron, in the umbrella stand.',
- 'button': 'A gold button.', 'needles': 'A fine pair of brass-tipped knitting needles.', 'scissors': 'Good sewing scissors, hanging on a hook.', 'spoon': 'A silver teaspoon on a saucer.', 'lantern': 'A small brass candle lantern.', 'amethyst': 'A cluster of amethyst crystals.', 'spoons': 'A set of silver spoons in a brass dish.', 'astrolabe': 'A brass astrolabe, a star-finding instrument.', 'candles': 'A pair of brass candlesticks.', 'bunny': 'A little glazed rabbit statue.', 'tag': 'A tag stamped with a tiny moth, the same as the coins.', 'vial': 'A bottle of grey moth powder, like the dust on the hat.', 'mothlamp': 'Bryan\'s lantern, scratched with five tally marks.',
- 'wheel': 'A brass wheel, under the big red cushion.', 'gauge': 'A round gauge, in a teacup.', 'cork': 'A cork, hiding in the sugar bowl.',
- 'ring': 'A flat brass ring on the spoon hooks.', 'whistle': 'A little domed cap, behind the chair.', 'knob': 'A brass knob, on the windowsill.',
- 'hat': 'Bryan\'s hat. The brim is dusty with grey powder, and the lining has a strange sleeve in it.', 'coin': 'A gold coin with a tiny moth stamped on it.', 'book': 'Bryan\'s receipt book, full of addresses.'}
-DONE = {'c1': 'All four tiles found. Show your DM.', 'c2': 'All six fittings found. Show your DM.', 'c3': 'All six proofs found. Show your DM.'}
-
-
 def crop(img, x, y, r, size=150):
     im = Image.open(os.path.join(ROOT, img + '.jpg')).convert('RGB')
     half = max(r * 1.8, 4.8) / 100 * im.width
@@ -43,6 +25,7 @@ BR, BD, DK = '#d9a83c', '#7a5412', '#4a3208'
 def _svg(inner): return '<svg viewBox="0 0 64 64" width="76" height="76" role="img" aria-hidden="true">' + inner + '</svg>'
 def _tile(fig): return _svg('<rect x="7" y="7" width="50" height="50" rx="6" fill="%s" stroke="%s" stroke-width="3"/>%s' % (BR, BD, fig))
 ICONS = {
+ '_': _svg('<rect x="7" y="7" width="50" height="50" rx="10" fill="#f3e6c4" stroke="%s" stroke-width="3"/><circle cx="28" cy="28" r="11" fill="none" stroke="%s" stroke-width="4"/><path d="M36 36 L48 48" stroke="%s" stroke-width="5" stroke-linecap="round"/>' % (BD, BD, BD)),
  'fox': _tile('<path d="M18 17 L27 28 L37 28 L46 17 L46 38 L32 52 L18 38 Z" fill="%s"/><circle cx="26" cy="34" r="2.5" fill="%s"/><circle cx="38" cy="34" r="2.5" fill="%s"/><path d="M29 44 L32 48 L35 44 Z" fill="%s"/>' % (DK, BR, BR, BR)),
  'owl': _tile('<path d="M20 16 L25 24 L39 24 L44 16 L46 40 Q32 54 18 40 Z" fill="%s"/><circle cx="26" cy="31" r="5" fill="%s"/><circle cx="38" cy="31" r="5" fill="%s"/><circle cx="26" cy="31" r="2" fill="%s"/><circle cx="38" cy="31" r="2" fill="%s"/><path d="M29 36 L32 42 L35 36 Z" fill="%s"/>' % (DK, BR, BR, DK, DK, BR)),
  'hare': _tile('<ellipse cx="25" cy="19" rx="4" ry="11" fill="%s"/><ellipse cx="39" cy="19" rx="4" ry="11" fill="%s"/><ellipse cx="32" cy="39" rx="13" ry="12" fill="%s"/><circle cx="27" cy="37" r="2" fill="%s"/><circle cx="37" cy="37" r="2" fill="%s"/><circle cx="32" cy="43" r="2" fill="%s"/>' % (DK, DK, DK, BR, BR, BR)),
@@ -141,7 +124,7 @@ function cellOf(it){return Math.min(2,Math.floor(it.y/33.34))*3+Math.min(2,Math.
 function tabs(){$('tabs').innerHTML=SC.map((s,i)=>'<button class="tab" role="tab" aria-selected="'+(i===cur)+'" data-i="'+i+'">'+s.tab+'<small>'+s.house+'</small></button>').join('');
  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;$('toast').textContent='';render()})}
 function card(it,done,opt,t){const hl=(t.hint[it.id]||0);
- return '<div class="card'+(done?' done':'')+(opt?' opt':'')+'">'+(done?'<img alt="" src="'+TH[it.id]+'">':'<div class="ico">'+IC[it.id]+'</div>')+'<div><b>'+it.name+'</b><span>'+(done?it.foundp+(it.gp?' Worth '+it.gp+' gp.':''):it.what)+'</span>'
+ return '<div class="card'+(done?' done':'')+(opt?' opt':'')+'">'+(done?'<img alt="" src="'+TH[it.key]+'">':'<div class="ico">'+(IC[it.id]||IC._)+'</div>')+'<div><b>'+it.name+'</b><span>'+(done?it.foundp+(it.gp?' Worth '+it.gp+' gp.':''):it.what)+'</span>'
   +(!done&&!opt&&hl>=1?'<span><b style="display:inline;font-size:.84rem">Hint:</b> '+(hl>=1?'look '+REG[cellOf(it)]+'.':'')+(hl>=2?' '+it.nudge:'')+'</span>':'')
   +(!done&&!opt&&HU&&hl<2?'<button class="btn hb" data-id="'+it.id+'">'+(hl?'Another hint':'Hint')+'</button>':'')+'</div></div>'}
 function render(){tabs();const s=SC[cur],t=st(s.id);$('house').textContent=s.house;$('why').textContent=s.why;
@@ -237,12 +220,13 @@ def build_hidden_players():
     for s in HO_SCENES:
         s = json.loads(json.dumps(s))
         for it in s['items'] + s['bonus']:
-            it['what'] = WHAT[it['id']]; it['foundp'] = FOUND[it['id']]
-            th[it['id']] = crop(s['img'], it['x'], it['y'], it['r'])
-            for k in ('found', 'nudge'):
-                it.pop(k, None) if k == 'found' else None
-        s['done'] = DONE[s['id']]; s.pop('reward', None); s['bonus'] = s['bonus']
-        im[s['id']] = data_uri(s['img'], 1200, 74)
+            it['key'] = s['id'] + '/' + it['id']
+            it['what'] = it.get('what') or it['name'] + '.'
+            it['foundp'] = it.pop('found')
+            it.pop('pack', None); it.pop('helper', None)
+            th[it['key']] = crop(s['img'], it['x'], it['y'], it['r'], 120)
+        s['done'] = 'All %d found. Show your DM.' % len(s['items']); s.pop('reward', None)
+        im[s['id']] = data_uri(s['img'], 1100, 72)
         sc.append(s)
     return page('Hidden Objects Players', PH_CSS, PH_BODY, PH_JS.replace('__SC__', json.dumps(sc)).replace('__IM__', json.dumps(im)).replace('__TH__', json.dumps(th)).replace('__IC__', json.dumps(ICONS)))
 
