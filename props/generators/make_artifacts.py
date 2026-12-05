@@ -41,7 +41,7 @@ HO_SCENES = [
                 dict(id='mothlamp', name='Smoky lantern', x=72.9, y=16.1, r=6, nudge='Something hangs from the post, lit, high on the right.', found='Bryan\'s lantern. The glass is scratched with five tally marks, one for each house, and the smoke stain is grey moth dust.')],
          bonus=[dict(id='amethyst', name='Purple crystals', x=13.2, y=70.7, r=3.4, gp=5, found='A cluster of amethyst crystals. Worth 5 gp. (Bryan\'s loss: spoils from a spy.)'),
                 dict(id='spoons', name='Silver spoons', x=28.5, y=65.5, r=6, gp=10, found='A set of silver spoons in a brass dish. Worth 10 gp.'),
-                dict(id='astrolabe', name='Brass astrolabe', x=63.4, y=24.7, r=5.5, gp=20, found='A brass astrolabe, a star-finding instrument. Worth 20 gp.'))]),
+                dict(id='astrolabe', name='Brass astrolabe', x=63.4, y=24.7, r=5.5, gp=20, found='A brass astrolabe, a star-finding instrument. Worth 20 gp.')]),
 ]
 
 HO_CSS = '''
