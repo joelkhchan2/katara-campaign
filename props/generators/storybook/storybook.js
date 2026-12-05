@@ -74,7 +74,7 @@ function huntClick(e){const p=pages()[S.pg],H=D.hunts[p.game],t=hst(p.game),st=$
  const b=(H.bonus||[]).find(i=>!t.b[i.id]&&Math.hypot(px-i.x,(py-i.y)*ar)<=i.r);
  if(b){t.b[b.id]=1;save();pop(b.name+(b.gp?': '+b.gp+' gp. ':'. ')+(b.found||''));render();return}
  const m=document.createElement('div');m.className='mk miss';m.style.left=px+'%';m.style.top=py+'%';st.appendChild(m);setTimeout(()=>m.remove(),900);$('hmsg').textContent='Not there. Keep looking.'}
-function found(H,t,it){t.f[it.id]=1;const lb=it.pack||it.name;if((it.helper||it.pack)&&!S.pack.includes(lb))S.pack.push(lb);save();pop((it.found||it.name)+' found!');render()}
+function found(H,t,it){t.f[it.id]=1;const lb=it.pack||it.name;if((it.helper||it.pack)&&!S.pack.includes(lb))S.pack.push(lb);save();pop('Found: '+(it.found||it.name));render()}
 
 /* ---------- traps ---------- */
 function trapHTML(p){const s=gs('T'+p.key,()=>({call:0,res:''})),T=p.trap;let h='';

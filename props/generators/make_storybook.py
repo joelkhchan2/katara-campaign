@@ -31,8 +31,9 @@ def use(*prefixes):
     if not k: return None
     if k not in IMG:
         im = Image.open(os.path.join(WEB, k + '.jpg')).convert('RGB')
-        if im.width > 1100: im = im.resize((1100, round(im.height * 1100 / im.width)), Image.LANCZOS)
-        b = io.BytesIO(); im.save(b, 'JPEG', quality=72, optimize=True)
+        cap = 1400 if k[:2] in ('I1', 'I2', 'I3', 'I4', 'I5') else 960
+        if im.width > cap: im = im.resize((cap, round(im.height * cap / im.width)), Image.LANCZOS)
+        b = io.BytesIO(); im.save(b, 'JPEG', quality=66, optimize=True, progressive=True)
         IMG[k] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
     return k
 
@@ -120,11 +121,21 @@ for _h, _hu in HUNTS.items():
     _hu['items'] = _hu['items'] + [dict(id='scroll', name='Rolled scroll with a red seal', nudge=_L['scroll_nudge'], found='A spell scroll with a red wax seal.', pack=_L['scroll']),
                                    dict(id='potion', name='Small red bottle', nudge=_L['potion_nudge'], found='A small red bottle. It is a potion.', pack=TR.POTION)]
     _hu['reward'] += ' Also hidden: ' + _L['scroll'] + ' (' + _L['scroll_where'] + ') and a Potion of Healing (' + _L['potion_where'] + ').'
+COORDS = {  # x, y, r in percent of the picture width/height (r is percent of width); placed by eye on the delivered art
+ 'lantern': dict(mirror=(42, 41, 3.5), compass=(24, 77, 4), spyglass=(73, 79, 4), bottle=(22, 30, 5), conch=(67, 43, 3.5), map=(90, 43, 5), scroll=(31, 20, 4), potion=(15, 47, 2.5)),
+ 'thimble': dict(lode=(27, 44, 3), thimble=(21, 65, 2.5), buttons=(43, 57, 4), tape=(32, 64, 4), pin=(32, 57, 3), thread=(87, 90, 3), scroll=(78, 44, 3.5), potion=(56, 54, 2.5)),
+ 'gnarl': dict(smoker=(16, 35, 4), blanket=(30, 58, 5), hat=(34, 26, 5), dipper=(81, 66, 3.5), honey=(85, 15, 4), cup=(61, 76, 3.5), scroll=(71, 15, 3.5), potion=(88, 29, 2.5)),
+ 'galleon': dict(rope=(89, 77, 6), sextant=(32, 50, 4.5), glass=(55, 45, 2.5), tankard=(19, 55, 3.5), feather=(41, 49, 3), bell=(73, 21, 3), scroll=(13, 69, 4.5), potion=(86, 42, 3)),
+ 'teahouse': dict(wheel=(18, 71, 4.5), gauge=(38, 62, 3.5), cork=(55, 66, 3.5), ring=(77, 25, 2.5), whistle=(86, 55, 2.5), knob=(29, 29, 3), scroll=(48, 34, 3), potion=(62, 72, 3)),
+}
+HUNTS['lantern']['img'], HUNTS['thimble']['img'], HUNTS['gnarl']['img'], HUNTS['galleon']['img'] = use('I1'), use('I2'), use('I3'), use('I4')
 if find('I5'):
     HUNTS['teahouse']['img'] = use('I5')
-    for _i in HUNTS['teahouse']['items']:
-        for _k in ('x', 'y', 'r'): _i.pop(_k, None)
-    HUNTS['teahouse']['bonus'] = []
+    HUNTS['teahouse']['bonus'] = [dict(b, **dict(zip(('x', 'y', 'r'), {'spoon': (38, 76, 3), 'lantern': (69, 64, 3)}[b['id']]))) for b in bonus(HO['c2'])]
+for _h, _c in COORDS.items():
+    if not HUNTS[_h]['img'] or not HUNTS[_h]['img'].startswith(('I1', 'I2', 'I3', 'I4', 'I5')): continue
+    for _i in HUNTS[_h]['items']:
+        _i['x'], _i['y'], _i['r'] = _c[_i['id']]
 
 LOCKS = {
  'lantern': dict(answer='FLAME', riddle='I am fed at dusk and starve at dawn.\nI climb the wall but have no feet.\nGive me water and I am gone.', hints=['What does a lighthouse keeper tend all night?', 'It starts with F.'], reward='The gate swings open.'),
