@@ -87,7 +87,7 @@ OPENING = sec('opening', '1. Opening monologue (read aloud, about 4 minutes)', '
  + read('And there is magic. In Faerun magic is a little like weather. Some people can call a flame into their palm. Some can ask a tree a question and get a straight answer. Wizards build towers that lean on purpose, and nobody asks them why.')
  + img('G3-The-Feywild-Edge', 'Beat 3: the edge of the Feywild') + read('Walk far enough into the right forest and the colors start to get too bright. Flowers glow and lights follow you. The path forgets where it started. That is the Feywild, the land of the fey. People who go in come out with strange gifts and stranger debts.')
  + img('G4-Baldurs-Gate', 'Beat 4: Baldur\'s Gate') + read('At the edge of the sea, on a wide river, sits a city called Baldur\'s Gate. It has a great old wall and ships from a hundred lands. In the market, one stall will sell you a map, a loaf of bread and a rumor. Everyone here is in a hurry. Nobody can say where to.')
- + read('Lately the whole city is talking about one thing. Last winter, a few unlikely heroes saved a very famous man from a very cold place. Two of them live here, above a small shop on Wobble Lane.')
+ + read('Lately the whole city is talking about one thing. Last winter, a few unlikely heroes saved a very famous man from a very cold place. Two of them have been sleeping in the stockroom of a small shop on Wobble Lane.')
  + img('G5-Wrapped-and-Read', 'Beat 5: Wrapped and Read') + read('The shop is called Wrapped and Read. Every book on every shelf wears a ribbon, because the family that runs it cannot help themselves. It is usually a quiet shop. Today the line to get in runs out the door and halfway down Wobble Lane. Somewhere in it a man is selling glitter off a tray and swearing it is real unicorn.')
  + '<p><b>Then stop and ask Katara:</b> "You walk into your family\'s shop. What is the first thing anyone sees?" One or two sentences is plenty (see <a href="#scene1">Scene 1</a>).</p>'
  + dm('<b>Why this works.</b> Dragons, magic and the Feywild are things this table already likes. The monologue ends on a small, funny, real place so the first decision is Katara\'s, not yours. If anyone fidgets, skip the dragon paragraph and the magic paragraph. Beats 1, 4 and 5 are enough.'), open_=True)
@@ -206,6 +206,7 @@ S3 = sec('scene3', '4. Scene 3: The Starsilver and the crowd (0:35 to 0:45)', ''
 <ul><li><b>The glitter seller.</b> Swears it is real. It is sugar. (If Squawk already said so, he is delighted.)</li>
 <li><b>A reporter</b> with a tiny pencil keeps asking for a quote. This is Nosey Nora, whose byline is on the paper. She is a cameo, not a character: one question, asked twice.</li>
 <li><b>A child</b> holds up a ribbon and asks Judy to sign it.</li>
+<li><b>Favor seekers.</b> A woman asks which of the heroes finds lost things. A man wants them to look at his roof. Plant this lightly. It pays off in Scene 4.</li>
 <li><b>A man</b> asks Dormir if she is "the dwarf with the hammer."</li>
 <li><b>The crowd energy:</b> friendly, curious, a little pushy. Nobody is dangerous.</li></ul>
 <div class="rules"><b>Rules moment:</b> getting the crowd to settle is a Persuasion or Intimidation check (DC 10). "Roll a d20, add the number on your sheet, beat my number." Success: the door closes for a minute. Failure: more glitter in the air.</div>''' + dials(
@@ -215,30 +216,44 @@ S3 = sec('scene3', '4. Scene 3: The Starsilver and the crowd (0:35 to 0:45)', ''
     ['Katara makes the shop a mess', 'Say yes. It makes the Pocket chase funnier in the retelling.'],
     ['They ask what the Starsilver is worth', 'Not for sale. Maybe 100 gp as a raw bar. As item-making metal, much more.']]))
 
-S4 = sec('scene4', '5. Scene 4: The family huddle (0:45 to 0:55)', '''
-<p><b>Goal:</b> catch Levi up, discuss the Wonders, let Judy\'s parents offer to research, and set up the home problem. No new clue. The Breaking, Linden and Elowen stay GM only.</p>
+S4 = sec('scene4', '5. Scene 4: The family huddle and the base (0:45 to 0:55)', '''
+<p><b>Goal:</b> the players brief Levi, the shop gets interrupted again and again so the party feels why it needs a base of operations, each player names one thing a home must have, and Bryan arrives. No new clue. The Breaking, Linden and Elowen stay GM only.</p>
 ''' + read('The shop door shuts and the noise drops to a mutter. Judy\'s parents wave you into the back room, past a counter piled with ribbon and unsold books. One of them sets a kettle on, the other counts heads, and the count comes out one higher than it should.')
- + npc('Judy\'s parents (names set by Katara)', None, 'Ex-Christmas elves, shopkeepers',
+ + npc('Judy\'s parents', None, 'Ex-Christmas elves, shopkeepers',
        'Keep the shop open and keep Judy safe. They are proud of her and will not say so first.',
        'Parent A corrects the newspaper out loud ("Three hundred? It was a hundred and ten."). Parent B answers every question by pulling a book off a shelf. Swap the voices if Katara\'s choices fit better.',
        'Parent A re-ties ribbon on everything within reach. Parent B pushes up their glasses when worried and pretends not to be.',
        'They have every book in Baldur\'s Gate and a cousin at the Lyceum. They know more than they say about the Wonders and have already started asking.',
-       '<p><b>Names:</b> ask Katara, "What do you call your parents? Who runs the till and who runs the shelves?" Until she answers, say "Judy\'s mother" and "Judy\'s father." If she wants one parent only, or other relatives, say yes. Record the names after the session.</p>')
- + '''<h4>Beat 1: the recap, in the players\' words (3 minutes)</h4>
-<p>Ask Katara first: <b>"What do you two know about the Wonders so far?"</b> Then Gabrielle adds her part (the Starsilver, Santa, the Hawk). Levi listens and may ask anything. The parents correct the paper where it got a number wrong.</p>
-<h4>Beat 2: discuss (4 minutes)</h4>
-<p>The parents ask, the players answer. Say yes to every guess.</p><ul>
-<li>"Who has the Horn?" (The Hawk.)</li><li>"Where is the Star?" (Santa keeps it.)</li><li>"What does a moth-winged stranger want?" (Let them guess.)</li><li>"Why are there six, and why now?" (Do not answer. Let the table speculate.)</li></ul>
-<h4>Beat 3: the offer (2 minutes)</h4>
-<p>The parents: <b>"You go be heroes. We will find out what the Six Wonders are and where they might be."</b> The players can accept, haggle, or ask for something specific. The parents research and write. They do not adventure.</p>
-<h4>Beat 4: the problem (1 minute)</h4>
-<p>The parents cannot host anyone while the shop is under siege (four days and counting). The party needs a place of its own. Levi has nowhere to sleep. A hat appears through the window, followed by a man.</p>''' + dials(
-    'The parents make the offer in two lines and skip the discussion.', 'One parent keeps fetching the wrong book.', 'A parent will not let anyone leave until they have eaten something.')
+       '<p><b>Names:</b> ask Katara once, "What does Judy call them?" Whatever she says is what everyone calls them. Until she answers, say "Judy\'s mother" and "Judy\'s father." If she wants one parent only, or other relatives, say yes. Record the names after the session.</p>')
+ + '''<h4>Beat 1: Levi\'s briefing (3 minutes)</h4>
+<p>Ask Levi: <b>"What do you want to know?"</b> Katara and Gabrielle explain in their own words: who the Hawk is, what the Horn and the Star do, what happened at the North Pole. The parents only correct numbers. Levi may ask anything. Say yes to every guess and do not answer "why six, and why now."</p>
+<h4>Beat 2: the knocking (3 minutes)</h4>
+<p>This is the proof that the shop cannot be a base. Every minute or so, someone knocks at the back door or puts a face against the window. Each interruption is thirty seconds. Players can answer or let a parent handle it. Nothing can be solved right now. Use two or three:</p>''' + table(['Who', 'What they want', 'A parent says'], [
+    ['A woman with a goat on a lead', '"Which one of you finds lost rings? Mine is somewhere in the harbor." (It is on her finger.)', 'Parent B hands her a pamphlet. "Wrong shop. Wrong shop. Try the Watch."'],
+    ['A baker in a floury apron', '"A wizard\'s tower walked into my bakery queue and will not leave. Can the heroes talk to it?"', 'Parent A: "That is the fourth tower this week."'],
+    ['A man in a coat of pockets', '"Rumors, one copper each. Pirates, a dragon, a cloud giant\'s lost cat. I will trade for a new one."', 'Parent B: "Everyone wants to sell us gossip or ask for help."'],
+    ['A child at the window', '"Is it true the dwarf has a hammer? Can I hold it?"', 'Parent A: "Not today, sweetheart."']])
+ + '''<p>After the last knock, one parent counts them off: "That is the eleventh today."</p>
+<h4>Beat 3: the parents\' point (2 minutes)</h4>
+<p>The parents say it plainly. <b>"This is a bookshop. We cannot sell a book in this. And you cannot plan anything with a line out the door."</b> Then: <b>"You need a base of operations. Somewhere with a door that locks, a place to sleep, a table for visitors, and room for what you find. We cannot be that and a shop."</b> Levi has nowhere to sleep, and nobody wants to leave him on the floor. They add: <b>"You be the heroes. We will find out what the Six Wonders are and where they might be. We write, you adventure."</b> They mention a cousin at the Lyceum who might know what the scholar meant.</p>
+<p>The players accept, haggle or ask for something specific. Ask Levi directly: <b>"Do you want to go with them?"</b> His choice. If a player says they do not want a base, say yes and ask, "Then where does everyone sleep tonight?"</p>
+<h4>Beat 4: what does a home need? (3 minutes)</h4>
+<p>Ask each player in turn, Levi included: <b>"What is one thing your character needs in a home?"</b> Offer ideas only if someone is stuck: a forge, a library, a lot of beds, a garden, a view, somewhere safe. Say yes to everything. All five houses are fully outfitted, so Bryan can match any wish. Write the answers down and use them in Scene 5 when he pitches.</p>
+<h4>Beat 5: the moth at the window</h4>
+<p>Bryan has been listening through the hat moth. Compare a passive Perception of 13, or an active Perception check at DC 13 if a player says they look at the window.</p>
+<div class="dm"><b class="l">If someone notices</b>A big pale moth sits flat on the window latch, its feelers pointed at the room. When anyone moves, it flits out into the crowd. If Dormir\'s Starsilver warming option is on, the metal warms and hums for a moment. Say yes to any guess. Do not confirm who the moth belongs to.</div>
+<p>Then: a tap on the glass, and a hand holding five slips of paper comes through the window, followed by a hat. (Scene 5 starts here.) The parents object: "We are closed!" Bryan: "The door was open."</p>''' + dials(
+    'Skip the briefing and the knocks beyond the first two, and go straight to the parents\' point.', 'The goat gets in and eats a book. A parent weeps politely.', 'A parent will not let anyone leave until they have eaten something, and the knocking gets louder.')
+ + branch([
+    ['They notice the moth early', 'Say yes. Bryan says later, "Moths! The whole city is moths." They can follow it, but it vanishes in the crowd.'],
+    ['A player wants to help someone at the door', 'Say yes. Thirty seconds, a funny small win, and a parent says "That is how it starts." Log it as a lead for later.'],
+    ['They refuse the idea of a base', 'Say yes. Ask where Levi sleeps, and let the knocking continue until someone gives. Bryan arrives either way.'],
+    ['They ask about the cousin at the Lyceum', 'The cousin is "somewhere in the stacks and rarely answers mail." Katara can name them. No new information now.']])
  + dm('<b>Where it pays off.</b> The crate in the closing beat is the parents\' first research report. They keep researching whichever Wonders the party does not chase, so the shop becomes the standing source of leads in Session 4 and beyond.'))
 
 S5 = sec('scene5', '6. Scene 5: Bryan, the five slips, and the choice (0:55 to 1:05)', '''
 <p><b>Goal:</b> introduce Bryan as a friendly salesman, hand over the five slips, run an Insight moment, and let the party choose a house. Bryan is a spy, but they should like him first.</p>
-''' + read('A hand holding five slips of paper pushes through the crowd, followed by a hat, followed by a man who seems to be a little smaller than the hat. "Bryan Listington, Listington Properties. Everyone has heard you need a home, and I have five real gems."')
+''' + read('A hand holding five slips of paper comes through the back window, followed by a hat, followed by a man who seems to be a little smaller than the hat. "Bryan Listington, Listington Properties. Word is you need a home, and I have five real gems."')
  + npc('Bryan Listington', 'E3-Bryan-Listington', 'Real estate agent (secretly the Hawk\'s spy)',
        'To sell something, anything, to the town\'s most famous heroes. Secretly, to get the party to clear all five houses so he can collect the map pieces for the Hawk.',
        'Bright, fast, a salesman. Calls everything "a real gem" and every problem "a small complication." Never answers a hard question with a plain answer.',
