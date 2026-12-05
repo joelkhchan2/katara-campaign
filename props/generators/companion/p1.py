@@ -4,7 +4,7 @@ from h import *
 RUN = sec('run', '0. Run sheet (read this first)', '''
 <div class="grid2">
 <div class="box"><h4>The table</h4><ul>
-<li>Level 3. 2014 rules. About 3 hours with a 15-minute break.</li>
+<li>Level 3. 2014 rules. About 3 hours with a 15-minute break. Katara and Gabrielle choose their level 3 options before the session.</li>
 <li><b>Katara</b> plays Judy (elven fighter, Christmas elf). <b>Gabrielle</b> plays Dormir (mountain dwarf Light cleric). <b>Levi</b> (9, new) plays a new character picked from a sheet. Lyric and Priscilla sit this one out.</li>
 <li>Nobody dies. At 0 HP a character falls asleep ("unconscious saves"). Keep fights short and clever.</li>
 <li>Gabrielle coaches Levi quietly without taking his turn. Ask her before you start.</li>
@@ -18,10 +18,10 @@ RUN = sec('run', '0. Run sheet (read this first)', '''
 <li>Judy's parents send a crate of Wonder leads, and the table picks what to chase next.</li></ol></div>
 </div>
 <h4>Timeline (3 hours)</h4>''' + table(['Time', 'Beat', 'Section'], [
-    ['0:00 to 0:10', 'Sheets and setup. Levi picks a sheet, Katara picks Judy\'s path, Gabrielle sets Dormir\'s spells.', '<a href="#scene1">Scene 1</a>'],
-    ['0:10 to 0:20', 'Opening monologue, then Squawk and the Gate &amp; Ledger.', '<a href="#opening">Opening</a>, <a href="#scene1">Scene 1</a>'],
-    ['0:20 to 0:30', 'Wrapped and Read. Katara describes the shop. Dormir and the Starsilver.', '<a href="#scene2">Scene 2</a>'],
-    ['0:30 to 0:45', 'Levi\'s entrance, his book, and Pocket the book thief.', '<a href="#scene3">Scene 3</a>'],
+    ['0:00 to 0:10', 'Setup. Levi picks a sheet. (Katara and Gabrielle choose their level 3 options before the session.)', '<a href="#scene1">Scene 1</a>'],
+    ['0:10 to 0:15', 'Previously, opening monologue, then Katara describes the shop in a sentence.', '<a href="#opening">Opening</a>, <a href="#scene1">Scene 1</a>'],
+    ['0:15 to 0:35', 'Levi walks in for a book. Squawk delivers the Gate &amp; Ledger and the news while Pocket steals the book and the chase runs.', '<a href="#scene2">Scene 2</a>'],
+    ['0:35 to 0:45', 'Dormir and the Starsilver, then the crowd.', '<a href="#scene3">Scene 3</a>'],
     ['0:45 to 0:55', 'The family huddle in the back room.', '<a href="#scene4">Scene 4</a>'],
     ['0:55 to 1:05', 'Bryan and the five slips. The party chooses. (Optional: a quick shop.)', '<a href="#scene5">Scene 5</a>'],
     ['1:05 to 1:40', 'The crawl: rooms 1 and 2.', '<a href="#crawls">Crawls</a>'],
@@ -30,7 +30,7 @@ RUN = sec('run', '0. Run sheet (read this first)', '''
     ['2:25 to 2:45', 'Bryan at the gate: unmask, chase or fight.', '<a href="#bryan">Bryan</a>'],
     ['2:45 to 3:00', 'Claiming the base, then the parents\' crate and the six Wonder leads.', '<a href="#wrap">Wrap-up</a>']]) + '''
 <div class="dial"><b>If you run long:</b> cut the crowd beat, trim the huddle to the offer alone, make room 2 a quick skirmish, skip the wagon search and let the receipt book do the talking, and skip the shop.</div>
-<h4>Previously (read aloud while the Gate &amp; Ledger goes around)</h4>''' + read('Last time you flew to the North Pole, where the reindeer had gone wild and Santa had gone missing. You found him in a bunker, but the moth-winged stranger called the Hawk got away again. Dormir came home with a piece of the Star\'s silver. And now everyone in Baldur\'s Gate knows your names.') + '''
+<h4>Previously (read aloud right after setup, before the opening monologue)</h4>''' + read('Last time you flew to the North Pole, where the reindeer had gone wild and Santa had gone missing. You found him in a bunker, but the moth-winged stranger called the Hawk got away again. Dormir came home with a piece of the Star\'s silver. And now everyone in Baldur\'s Gate knows your names.') + '''
 <h4>Where things stand (DM only)</h4><ul>
 <li>The Hawk holds the Horn and the Vial. Santa keeps the Star. Dormir has some Starsilver. Noelle is in Christmas jail.</li>
 <li>The players know there are six Wonders and what the Horn and the Star do. This session adds rumors and leads.</li>
@@ -89,87 +89,33 @@ OPENING = sec('opening', '1. Opening monologue (read aloud, about 4 minutes)', '
  + img('G4-Baldurs-Gate', 'Beat 4: Baldur\'s Gate') + read('At the edge of the sea, on a wide river, sits a city called Baldur\'s Gate. It has a great old wall and ships from a hundred lands. In the market, one stall will sell you a map, a loaf of bread and a rumor. Everyone here is in a hurry. Nobody can say where to.')
  + read('Lately the whole city is talking about one thing. Last winter, a few unlikely heroes saved a very famous man from a very cold place. Two of them live here, above a small shop on Wobble Lane.')
  + img('G5-Wrapped-and-Read', 'Beat 5: Wrapped and Read') + read('The shop is called Wrapped and Read. Every book on every shelf wears a ribbon, because the family that runs it cannot help themselves. It is usually a quiet shop. Today the line to get in runs out the door and halfway down Wobble Lane. Somewhere in it a man is selling glitter off a tray and swearing it is real unicorn.')
- + '<p><b>Then stop and ask Katara:</b> "You are standing in your family\'s shop. Describe it to us. What is the first thing anyone sees when they walk in?" That hands the shop to her (see <a href="#scene2">Scene 2</a>).</p>'
+ + '<p><b>Then stop and ask Katara:</b> "You walk into your family\'s shop. What is the first thing anyone sees?" One or two sentences is plenty (see <a href="#scene1">Scene 1</a>).</p>'
  + dm('<b>Why this works.</b> Dragons, magic and the Feywild are things this table already likes. The monologue ends on a small, funny, real place so the first decision is Katara\'s, not yours. If anyone fidgets, skip the dragon paragraph and the magic paragraph. Beats 1, 4 and 5 are enough.'), open_=True)
 
-S1 = sec('scene1', '2. Scene 1: Setup, Squawk and the Gate &amp; Ledger (0:00 to 0:20)', '''
-<h4>Before the scene</h4><ul>
-<li><b>Levi</b> picks a pre-built sheet (see the Print section). Walk him through the one-page card. He answers: what is your name, what do you look like, and what are you hoping to find in Baldur\'s Gate? Do not decide for him.</li>
-<li><b>Katara</b> picks Judy\'s path at level 3: Champion (simple and strong), Battle Master (tricks and maneuvers), or Eldritch Knight (a little magic).</li>
-<li><b>Gabrielle</b> sets Dormir\'s level-3 spells (second-level slots).</li>
-<li>Print or open: the Gate &amp; Ledger. Have the Wonder Map and the five listing cards ready but face down.</li></ul>
-<h4>Squawk the pigeon arrives</h4>''' + read('Something fat and grey crash-lands on the windowsill, knocks over a jar of ribbon, and straightens his satchel. He is holding a rolled newspaper in his beak like a cigar. He drops it on the counter, fluffs up his chest, and says, "You are welcome. Do I get a crumb, or do I have to editorialize?"')
- + npc('Squawk, the gossip pigeon', 'E1-Squawk-the-Pigeon', 'Delivers the Gate &amp; Ledger',
-       'Crumbs, credit, and the first word on everything. He thinks he is a journalist.',
-       'Pompous and breathless, like a man reading out a very important rumor. Calls everyone "my dear." Ends gossip with "you did not hear it from a pigeon."',
-       'Fluffs his chest feathers before every big reveal and cocks one eye wide.',
-       'He sees everything from the rooftops and misses nothing, but he gets numbers wrong. He does not know Bryan is a spy.')
- + '<h4>What Squawk knows (give the highlights as a recap for the table)</h4><p>Squawk talks as long as someone feeds him a crumb or a compliment. Use as many or as few as the table enjoys. Items marked <span class="tag">CLUE</span> are true and matter later.</p>'
- + table(['Squawk says', 'Truth', 'Use'], [
-    ['"Four days of queue. They sold out of ribbon on day two. Day two! The ribbon man wept."', 'Color', 'Shows how big the fuss is.'],
-    ['"The glitter is sugar. I would know. I ate some. You did not hear it from a pigeon."', 'True, funny', 'Comic beat for Levi.'],
-    ['"The Lyceum is at it again. Two professors threw a teapot over the Wonders. Nobody agrees on anything up there."', 'Color', 'Sets up the Lyceum cousin and the scholar line.'],
-    ['"A young one has been asking after a place to sleep that is not a barrel. Not from here. Walks like they are about to be useful."', '<span class="tag">CLUE</span> true', 'Sets up Levi\'s arrival. Do not say who.'],
-    ['"A fellow in a hat three sizes too big has been all over the harbor this month, looking at buildings. Never takes the hat off. Tips badly."', '<span class="tag">CLUE</span> true', 'Plants Bryan. Do not name him. If asked: "Sells houses. Has a cart."'],
-    ['"Moths, my dears. Big ones. Hanging round that lighthouse and a few other places. Moths do not come to cliffs in winter. I have eyes."', '<span class="tag">CLUE</span> true', 'The Hawk\'s moths at the five addresses.'],
-    ['"The odd houses are the talk of the rooftops: the lighthouse somebody lights at night, the teapot sinking an inch a day, the galleon that swears in a man\'s voice."', '<span class="tag">CLUE</span> true', 'Pre-echoes three listings. The man\'s voice is Bryan\'s, repeated by the parrots.'],
-    ['"The unicorns went calm the moment the winged one left. Nobody is saying that part loudly."', '<span class="tag">CLUE</span> true', 'Clue D (also in the paper).'],
-    ['"Did you hear Santa kept the Star? In a bunker? Behind a door? Pigeons do not do bunkers."', 'Color', 'Session 2 recap hook.']])
- + '''<p><b>If Levi\'s character is not in the room yet:</b> Squawk addresses the table. Levi\'s character walks in at Scene 3, so give Levi the recap right here as the player. Squawk\'s last line is: "So that is what you missed. Mostly. You did not hear it from a pigeon."</p>
-<p><b>The tip.</b> Squawk wants a crumb. Whoever gives him one (any food, any coin) gets the next gossip item free. If they ignore him, he leaves in a huff and returns later at the base door with a bigger rumor. Do not let it take more than five minutes.</p>
-<h4>Hand out the Gate &amp; Ledger (about 5 minutes)</h4>
-<p>Give it to Katara and ask her to read the headline and the sightings box aloud. Do not explain anything. Then ask the table: <b>"What do you notice?"</b> Wait. Silence is fine.</p>''' + table(['What they might catch', 'What to do'], [
-    ['The Sightings box lists five addresses that match the five classifieds.', '"Good eyes." Say yes. They may suspect Bryan before he arrives. That is fine: see Scene 5.'],
-    ['The unicorns calmed when the stranger left (Clue D).', 'Say yes. The Hawk\'s creatures settle when he leaves. This pays off in every finale.'],
-    ['The scholar says the six "may once have been one powerful artifact."', 'Say "the Lyceum rarely agrees." Do not confirm. This is the only hint toward the Breaking.'],
-    ['The hydra correction.', 'Comic. The horse wore a coat. Let Katara enjoy it.'],
-    ['Nobody notices anything.', 'Ask: "Where is that lighthouse?" Or: "What kind of stranger trails moths?"']])
- + '<p><b>If they ask who the moth-winged stranger is:</b> they already know: the Hawk. Say yes.</p>' + img('F1-The-Gate-and-Ledger-Engraving', 'The Wobble Lane queue (the engraving in the paper)')
- + '<div class="dial"><b>Shorter:</b> skip the gossip table, give two items, hand over the paper. <b>Sillier:</b> Squawk reads the glitter ad out in a dramatic voice. <b>Hotter:</b> he refuses to give up the paper until someone says he is a real journalist.</div>', open_=False)
+S1 = sec('scene1', '2. Scene 1: Setup and the shop (0:00 to 0:15)', '''
+<h4>Before the session (send these a few days ahead)</h4><ul>
+<li><b>Katara</b> picks Judy\'s level 3 path: Champion (simple and strong), Battle Master (tricks and maneuvers) or Eldritch Knight (a little magic).</li>
+<li><b>Gabrielle</b> sets Dormir\'s level 3 spells (second-level slots).</li>
+<li>That leaves Levi\'s sheet as the only live setup.</li></ul>
+<h4>Setup at the table (0:00 to 0:10)</h4><ul>
+<li><b>Levi</b> picks a pre-built sheet (see the Print section). Walk him through the one-page card. He answers three things: what is your name, what do you look like, and what are you hoping to find in Baldur\'s Gate? Do not decide for him.</li>
+<li>Ask Gabrielle to coach Levi quietly without taking his turn.</li>
+<li>Print or open: the Gate &amp; Ledger (one copy). Keep the Wonder Map and the five listing cards face down.</li>
+<li>Then read "Previously" (in the run sheet) and the opening monologue.</li></ul>
+<h4>The shop, in a sentence (0:10 to 0:15)</h4>
+<p>The monologue ends on one question to Katara: <b>"You walk into your family\'s shop. What is the first thing anyone sees?"</b> One or two sentences is plenty. Whatever she says is true. If she is keen, one optional follow-up: "Who is behind the counter?" Then move on. This is not a questionnaire.</p>''' + read('Wrapped and Read smells of paper and too many people. The queue runs out the door and halfway down Wobble Lane. Near the front, someone you have never seen is edging toward the shelves, looking for something.') + dials(
+    'Skip the follow-up and go straight to Levi.', 'Whatever Katara describes, a ribbon is stuck to it.', 'A customer asks Judy where the "good stuff" is and will not accept "shelves."'), open_=False)
 
-S2 = sec('scene2', '3. Scene 2: Wrapped and Read, and the Starsilver (0:20 to 0:30)', '''
-<p><b>Goal:</b> hand the shop to Katara, give Gabrielle a Starsilver moment, and let the crowd feel real. The players describe the space, so the shop becomes theirs.</p>
-<h4>Katara describes the shop</h4><ul>
-<li>"You are standing in your family\'s shop. What is the first thing anyone sees when they walk in?"</li>
-<li>"What do the ribbons look like? Are there colors that mean something?"</li>
-<li>"Where is the one corner of the shop that is yours?"</li>
-<li>"What is the strangest book on the shelves?"</li>
-<li>"Who is behind the counter right now, and what are they saying to the crowd?"</li></ul>
-<p>Whatever she says is true. Write it down. Use it later in the base description and when the shop appears again. If she wants a parent or a cousin or a cat behind the counter, say yes.</p>
-''' + read('Wrapped and Read smells of paper and too many people. Every book on the shelves has a ribbon around it, and the queue runs out the door and halfway down Wobble Lane. Someone is selling "authentic unicorn glitter" off a tray, and a reporter has pinned a customer against the poetry shelf. On the counter, a small lump of silver metal is warm to the touch.')
- + '''<h4>Gabrielle and the Starsilver</h4>
-<p>Ask: <b>"What did Dormir do with the Starsilver since you got back from the North Pole?"</b> Let her answer fully. Offer hooks, never assumptions: Did she carry it? Try to shape it? Keep it from anyone? Show it to her family? Whatever she says is true.</p>
-<p>Then offer: <b>"Do you want to look at it closely?"</b> She can roll any of these:</p>''' + table(['Check', 'DC', 'What Dormir learns'], [
-    ['Arcana', '10', 'Starsilver is magical metal. It holds an enchantment well, so it can be <b>used to craft magic items</b>. A smith with the right tools could build something that carries the Star\'s wonder.'],
-    ['Arcana', '15', 'Item-making with it is slow and needs a proper forge. It reacts to strong magic nearby: it warms, and it hums faintly.'],
-    ['Investigation', '12', 'The warmth is not even. It is a little warmer when she turns toward the shop door. (The hat moth is in the street. See below.)'],
-    ['Insight', '13', 'She trusts the metal. It does not feel hostile. It feels like it is waiting for something.'],
-    ['Any check, failure', '', 'She learns it is warm and interesting. A smith at the Amberspire would know more.']])
- + dm('<b>DM option: Starsilver warms near moth magic and wonder.</b> It is warm now because the Hawk\'s hat moth is outside in the queue (Bryan has not come in yet). It warms again at each map piece and whenever Bryan is close. This is a fair clue Gabrielle can find if she asks "Does it change?" Use it only if the table is stuck on who the spy is. This is a default, not canon. Cancel it if it makes Bryan too easy.')
- + '''<h4>The crowd (a few minutes)</h4>''' + img('E4-Nosey-Nora-Notebook', 'Nosey Nora Notebook') + npc('Nosey Nora Notebook', None, 'Gate &amp; Ledger reporter',
-    'A quote, any quote. Her editor wants a story about the heroes\' new home.', 'Loud, brisk, asks everyone the same question twice.', 'Licks the tip of a tiny pencil and keeps losing it in her hair.', 'She is the one who wrote the Sightings box. She knows five addresses and nobody believes her.')
+S2 = sec('scene2', '3. Scene 2: Levi, Squawk and Pocket (0:15 to 0:35)', '''
+<p><b>Goal:</b> three things happen at once. Levi shops for a book. Squawk delivers the Gate &amp; Ledger and the news. Pocket steals Levi\'s book and a chase starts. Judy and Dormir are in the shop and can join the chase or stay and listen. Squawk flies alongside shouting gossip, so everyone hears it either way.</p>
+<h4>Step 1: Levi\'s entrance (2 minutes)</h4>''' + read('The bell above the door clinks. Someone new reaches the front of the queue, looks at the ribbon and the noise and the two of you, and says, "Is this where I can find a book?"')
  + '''<ul>
-<li><b>The glitter seller.</b> Swears it is real. It is sugar.</li>
-<li><b>A child</b> holds up a ribbon and asks Judy to sign it.</li>
-<li><b>A man</b> asks Dormir if she is "the dwarf with the hammer."</li>
-<li><b>The crowd energy:</b> friendly, curious, a little pushy. Nobody is dangerous.</li></ul>
-<div class="rules"><b>Rules moment:</b> getting the crowd to settle is a Persuasion or Intimidation check (DC 10). "Roll a d20, add the number on your sheet, beat my number." Success: the door closes for a minute. Failure: more glitter in the air.</div>''' + dials(
-    'Skip the crowd and go straight to Starsilver.', 'Glitter falls on everyone like snow.', 'Nora will not leave without a quote and follows Judy to the back room.')
- + branch([
-    ['Dormir tries to work the Starsilver now', 'No forge here. She can inspect it, not shape it. Let her feel the need for one. That is why a forge in the base matters.'],
-    ['Katara makes the shop a mess', 'Say yes. It makes the Pocket chase better.'],
-    ['They ask what the Starsilver is worth', 'Not for sale. Maybe 100 gp as a raw bar. As item-making metal, much more.']]))
-
-S3 = sec('scene3', '4. Scene 3: Levi arrives, the book, and Pocket the thief (0:30 to 0:45)', '''
-<p><b>Goal:</b> introduce Levi through a scene where he does something useful, and give him a reason to belong in the party. Levi\'s character arrives looking for a book. A small thief snatches it. Levi helps catch him. The parents then pull him into the huddle.</p>
-''' + read('The bell above the door clinks. Someone new edges through the crowd, looks at the noise and the ribbon and the three of you, and says, "Is this where I can find a book?"')
- + '''<h4>Levi\'s entrance (stimulus, not script)</h4><ul>
-<li>"What does your character look like? What do you say first?"</li>
-<li><b>"What kind of book are you looking for? Pick any topic you like."</b> (This is Levi\'s topic. See the table below.)</li>
-<li>"Why are you in Baldur\'s Gate?" Offer ideas if he wants them: looking for something he lost, following a rumor, looking for a job, new in town and needs a place to stay. Let him choose or make something up.</li></ul>
-<p>Judy\'s parents see a young stranger and wave him over to the shelf. A parent pulls a book. Let Levi hold the book and read the title aloud (you decide the title to match his topic).</p>
+<li>"What does your character say first?" (Stimulus, not script.)</li>
+<li><b>"What kind of book are you looking for? Pick any topic you like."</b> His topic sets his book (table below).</li>
+<li>Optional: "Why are you in Baldur\'s Gate?" Offer ideas only if he wants them: looking for something he lost, following a rumor, looking for work, new in town and needs a place to sleep. He chooses or invents.</li></ul>
+<p>Judy\'s parents wave him to a shelf and pull a book. Levi holds it and reads the title aloud (you choose the title to match his topic).</p>
 <h4>Levi\'s topic and his book</h4>
-<p>Whatever topic Levi picks, the shop has a book on it. The book is a small tool: <b>once during the crawl, Levi can recall one fact from his book</b> and take advantage on one check. Let him tell you when. Possible topics:</p>''' + table(['Topic Levi picks', 'The book', 'Where it helps'], [
+<p>Whatever topic Levi picks, the shop has a book on it. The book is a small tool: <b>once during the crawl, Levi can recall one fact from his book</b> and take advantage on one check. Let him tell you when.</p>''' + table(['Topic Levi picks', 'The book', 'Where it helps'], [
     ['Dragons', '<i>A Gentle Guide to Small Dragons</i>', 'Teahouse finale: the pseudodragon is lonely and loves sugar. Persuasion or Animal Handling.'],
     ['Sea monsters, ships', '<i>Tentacles and Tides</i>', 'Galleon: Old Bilge is gentle. Fish is a gift.'],
     ['Birds or animals', '<i>Feathers of the Coast</i>', 'Lantern House: the giant eagle guards a nest and understands Common. Raven swarms like shiny things.'],
@@ -180,18 +126,38 @@ S3 = sec('scene3', '4. Scene 3: Levi arrives, the book, and Pocket the thief (0:
     ['Food, cooking', '<i>The Fussy Cook</i>', 'Teahouse: every food does something odd. One of them opens doors. Gobbet.'],
     ['Maps, treasure', '<i>The Mapmaker\'s Margin</i>', 'The Wonder Map: Levi spots the jagged seam shapes. Advantage on matching map pieces.'],
     ['Anything else', 'You decide', 'Make it fit the first room that matters.']]) + '''
-<h4>Pocket (the book thief)</h4>''' + read('Levi\'s hand is on the book. Then it is not. A small figure in a patched coat with too many pockets ducks out of the crowd and snatches it. He is already halfway to the door. A glitter tray goes flying. Ribbon streams behind him like a flag.')
+<h4>Step 2: Squawk lands (1 minute)</h4>''' + read('Something fat and grey crash-lands on the windowsill, knocks over a jar of ribbon, and straightens his satchel. He has a rolled newspaper in his beak like a cigar. He drops it on the counter, fluffs up his chest, and says, "You are welcome. Do I get a crumb, or do I have to editorialize?"')
+ + npc('Squawk, the gossip pigeon', 'E1-Squawk-the-Pigeon', 'Delivers the Gate &amp; Ledger',
+       'Crumbs, credit, and the first word on everything. He thinks he is a journalist.',
+       'Pompous and breathless, like a man reading out a very important rumor. Calls everyone "my dear." Ends gossip with "you did not hear it from a pigeon."',
+       'Fluffs his chest feathers before every big reveal and cocks one eye wide.',
+       'He sees everything from the rooftops and misses nothing, but he gets numbers wrong. He does not know Bryan is a spy.')
+ + '''<p>He reads the headline in his big voice: "HEROES SEEK HOME! BOOKSHOP BESIEGED!" He slaps the paper into Katara\'s hands (print: Gate-and-Ledger.pdf, one copy). Then he starts on the real news. And that is when the book goes missing.</p>
+<h4>Step 3: Pocket strikes (the chase begins)</h4>''' + read('Levi\'s hand is on the book. Then it is not. A small figure in a patched coat with too many pockets ducks out of the crowd and snatches it. He is already halfway to the door. A glitter tray goes flying. Ribbon streams behind him like a flag.')
  + npc('Pocket', 'E2-Pocket', 'Ten-year-old book thief',
        'Two coppers a book, so the kids in Bread Alley can eat. He does not want trouble.',
        'Quick and defensive. Says "Not me" even when he is holding the book. Talks fast when scared, slow when he starts to trust someone.',
        'Pats his pockets whenever he is lying. All of them.',
        'Someone he never saw leaves coins in a hollow brick on Wobble Lane, with a little moth stamped on each coin and a note asking for books about the Six Wonders or the Lyceum. He does not know why. If treated kindly, he will tell: "Coins. With a bug on them. Left in the wall." This is a fair clue to Bryan: the wagon holds coins with the same stamp.')
- + '''<h4>The chase (about 5 to 8 minutes)</h4>
-<p>It is a scene, not a fight. Pocket moves through three obstacles. Each success is one step closer; two successes end the chase. A failure adds a funny complication but does not hurt.</p>''' + table(['Obstacle', 'Ways through', 'Check', 'If it goes wrong'], [
-    ['The crowd by the door', 'Squeeze through, jump the counter, call out "Stop that kid!", climb the shelf', 'Athletics, Acrobatics or Persuasion DC 10', 'A customer in the way. Pocket gains a step.'],
-    ['The glitter tray', 'Leap it, catch it, slide on the glitter, trip him with the tray', 'Dexterity DC 10, or Sleight of Hand to catch the tray', 'You are covered in glitter (advantage on Stealth: nobody, ever, will lose you).'],
-    ['The ladder and the high shelf', 'Climb, cut him off, call the owl (Ranger bird), hurry the other way', 'Athletics DC 12, or Stealth to get above him', 'Pocket reaches the window. One more try in the lane.']]) + '''
+ + '''<h4>The chase with Squawk\'s news (about 10 to 12 minutes)</h4>
+<p>It is a scene, not a fight. Pocket moves through three obstacles. Each success is one step closer, and two successes end the chase. A failure adds a funny complication and never hurts. <b>Levi leads.</b> Judy and Dormir can chase, use the Help action, or stay and listen. Squawk flies above the crowd and shouts one burst of news at each obstacle. Whatever Levi\'s topic is, give Squawk a rumor about it.</p>''' + table(['Obstacle', 'Ways through', 'Check', 'If it goes wrong', 'Squawk\'s burst (see the news table)'], [
+    ['The crowd by the door', 'Squeeze through, jump the counter, call out "Stop that kid!", climb the shelf', 'Athletics, Acrobatics or Persuasion DC 10', 'A customer in the way. Pocket gains a step.', 'Burst 1: the dragon (fun) and the moths (<b>must say</b>).'],
+    ['The glitter tray', 'Leap it, catch it, slide on the glitter, trip him with the tray', 'Dexterity DC 10, or Sleight of Hand to catch the tray', 'You are covered in glitter (advantage on Stealth: nobody, ever, will lose you).', 'Burst 2: the odd houses (<b>must say</b>) and the pirates (fun).'],
+    ['The ladder and the high shelf', 'Climb, cut him off, call the owl (Ranger bird), hurry the other way', 'Athletics DC 12, or Stealth to get above him', 'Pocket reaches the window. One more try in the lane.', 'Burst 3 (only if the chase goes on): the glitter and the cloud giant\'s cat.']]) + '''
 <div class="rules"><b>Rules moment:</b> Shove or Grab Pocket (Athletics contest). He is Medium, so it works. A Grab ends the chase.</div>
+<h4>Squawk\'s news</h4>
+<p>None of the fun items are planned. They give the world some size for players who are new to it. If the table bites on one, say "maybe someday" and add it to the lead list. Do not stat anything. <span class="tag">MUST</span> items are the clues. Deliver them by Burst 2, or right after the catch if the chase ends early.</p>''' + table(['Squawk says', 'Type', 'Use'], [
+    ['"My dears, the mountains yonder! A dragon as long as a river barge, asleep on a hill of gold. Three knights went up. They came back with sunburn and opinions."', 'Fun', 'Echoes the monologue. A dragon with a hoard is the dream for new players.'],
+    ['"And moths! Big ones, round the lighthouse and four other places. Moths do not come to cliffs in winter. I have eyes."', '<span class="tag">MUST</span> clue', 'The Hawk\'s moths at the five addresses.'],
+    ['"The odd houses are the talk of the rooftops: the lighthouse somebody lights at night, the teapot sinking an inch a minute, the galleon that swears in a man\'s voice."', '<span class="tag">MUST</span> clue', 'Pre-echoes three listings. The man\'s voice is Bryan\'s, repeated by the parrots.'],
+    ['"Pirates have taken the elven isles to the south! The elves are furious, but politely."', 'Fun', 'A far-off adventure hook.'],
+    ['"The glitter is sugar. I would know. I ate some. You did not hear it from a pigeon."', 'Comic', 'A beat for Levi.'],
+    ['"A cloud giant parked his castle over the river and is asking if anyone has seen his cat. It is the size of a barn."', 'Fun', 'Wonder with a joke in it.'],
+    ['"A wizard\'s tower got up in the night and walked three streets. It is standing in the bakery queue. The baker is thrilled."', 'Fun', 'Extra, after the catch or for a crumb.'],
+    ['"The island in the bay blinked. Three fishermen planted a flag on it and it sneezed."', 'Fun', 'Extra, after the catch or for a crumb.'],
+    ['"The unicorns went calm the moment the winged one left. Nobody is saying that part loudly."', 'Clue D', 'Also in the paper. Say it if no one reads that line.'],
+    ['"Did you hear Santa kept the Star? In a bunker? Behind a door? Pigeons do not do bunkers."', 'Recap', 'A Session 2 hook.']])
+ + '''<p><b>The crumb.</b> Squawk gives one burst per obstacle for free. Anyone who tosses him a crumb or a compliment gets one extra rumor from the "extra" items, and Squawk likes that person from then on. If nobody does, nothing breaks.</p>
 <h4>When they catch him</h4>
 <p>Pocket drops the book. His eyes are wet, his hands are shaking. Ask Levi: <b>"What do you do?"</b> Let him decide. Then offer options through the table.</p>''' + table(['They...', 'Pocket...'], [
     ['Are kind, give him food or a coin, ask why', 'Tells the truth: two coppers a book, a coin with a moth on it, a brick in the wall. Offers to run errands. He returns later as the base\'s errand runner and a friend.'],
@@ -200,17 +166,54 @@ S3 = sec('scene3', '4. Scene 3: Levi arrives, the book, and Pocket the thief (0:
     ['Intimidate him', 'He gives the book back and runs. He comes back later, wary, or as a rival. Say yes to a second chance if someone earns it.'],
     ['Let him go with the book', 'Squawk finds him later and Pocket returns it himself, embarrassed. He becomes a fan.'],
     ['Haul him to the City Watch', 'The Watch is too busy with the queue. A Watchman waves them off: "Not today."']]) + '''
-<p><b>Handing Levi the thread.</b> Judy\'s mother (or father) says, "He has nowhere to sleep, that one. Come into the back." That is how Levi gets pulled into the huddle. Ask Katara and Gabrielle: <b>"Does Judy or Dormir invite him along?"</b> Their choice. If they hesitate, a parent speaks for the kid: "A young person with quick hands and a kind face. We have a spare corner and a lot of questions."</p>
+<h4>Back to the Gate &amp; Ledger (about 5 minutes)</h4>
+<p>Back in the shop, ask Katara to read the Sightings box and the scholar\'s answer aloud. Then ask the table: <b>"What do you notice?"</b> Wait. Silence is fine.</p>''' + table(['What they might catch', 'What to do'], [
+    ['The Sightings box lists five addresses that match the five classifieds.', '"Good eyes." Say yes. They may suspect Bryan before he arrives. That is fine: see Scene 5.'],
+    ['The unicorns calmed when the stranger left (Clue D).', 'Say yes. The Hawk\'s creatures settle when he leaves. This pays off in every finale.'],
+    ['The scholar says the six "may once have been one powerful artifact."', 'Say "the Lyceum rarely agrees." Do not confirm. This is the only hint toward the Breaking.'],
+    ['The hydra correction.', 'Comic. The horse wore a coat. Let Katara enjoy it.'],
+    ['Nobody notices anything.', 'Ask: "Where is that lighthouse?" Or: "What kind of stranger trails moths?"']])
+ + '<p><b>If they ask who the moth-winged stranger is:</b> they already know: the Hawk. Say yes.</p>' + img('F1-The-Gate-and-Ledger-Engraving', 'The Wobble Lane queue (the engraving in the paper)') + '''
+<h4>Handing Levi the thread</h4>
+<p>Judy\'s mother (or father) says, "He has nowhere to sleep, that one. Come into the back." That is how Levi gets pulled into the huddle. Ask Katara and Gabrielle: <b>"Does Judy or Dormir invite him along?"</b> Their choice. If they hesitate, a parent speaks for the kid: "A young person with quick hands and a kind face. We have a spare corner and a lot of questions."</p>
 <h4>Why Levi stays (reasons the party can give, never scripted)</h4><ul>
 <li>He caught the thief and the book. He is brave and useful.</li>
 <li>He is on his own and has no place to sleep, and the party is about to have a big place.</li>
 <li>He is good at the thing the party needs: whatever his class is. Say it out loud: "That is what we need."</li>
 <li>The Hawk\'s coin clue is something he brought into the story. It is his lead.</li></ul>'''
- + img('G6-Pocket-the-Book-Thief', 'Pocket in motion (the shop chase)') + branch([
-    ['Levi does nothing and watches', 'Judy or Dormir can chase. Pocket comes back to Levi on his own later. Do not punish a shy kid.'],
-    ['They catch him immediately', 'Skip the obstacles. Go to "When they catch him."'],
+ + img('G6-Pocket-the-Book-Thief', 'Pocket in motion (the shop chase)') + dials(
+    'Two bursts of news, then the chase ends on the second success. Read the Sightings box and move on.', 'Squawk commentates the chase like a sports announcer and awards points for style.', 'Pocket doubles back and takes the Ledger too. Squawk is outraged.')
+ + branch([
+    ['Judy and Dormir stay behind', 'Squawk follows Levi and shouts the news at him. The two at the shop get the Ledger and the bursts second-hand when Levi returns. Do not punish a shy kid.'],
+    ['Levi does nothing and watches', 'Judy or Dormir can chase. Pocket comes back to Levi on his own later.'],
+    ['They catch him immediately', 'Skip the obstacles. Deliver the two MUST items, then go to "When they catch him."'],
     ['Pocket gets away', 'Squawk drops by the base door later with Pocket in tow.'],
     ['They ask what the book is worth', 'Two silver. The ribbon is worth more.']]), open_=False)
+
+S3 = sec('scene3', '4. Scene 3: The Starsilver and the crowd (0:35 to 0:45)', '''
+<p><b>Goal:</b> give Gabrielle a Starsilver moment, let the crowd feel real, and give the chase time to settle into a shared memory. Keep it quick.</p>
+''' + read('Back inside, the shop smells of paper and spilled glitter. On the counter, a small lump of silver metal is warm to the touch.')
+ + '''<h4>Gabrielle and the Starsilver</h4>
+<p>Ask: <b>"What did Dormir do with the Starsilver since you got back from the North Pole?"</b> Let her answer fully. Offer hooks, never assumptions: Did she carry it? Try to shape it? Keep it from anyone? Show it to her family? Whatever she says is true.</p>
+<p>Then offer: <b>"Do you want to look at it closely?"</b> She can roll any of these:</p>''' + table(['Check', 'DC', 'What Dormir learns'], [
+    ['Arcana', '10', 'Starsilver is magical metal. It holds an enchantment well, so it can be <b>used to craft magic items</b>. A smith with the right tools could build something that carries the Star\'s wonder.'],
+    ['Arcana', '15', 'Item-making with it is slow and needs a proper forge. It reacts to strong magic nearby: it warms, and it hums faintly.'],
+    ['Investigation', '12', 'The warmth is not even. It is a little warmer when she turns toward the shop door. (The hat moth is in the street. See below.)'],
+    ['Insight', '13', 'She trusts the metal. It does not feel hostile. It feels like it is waiting for something.'],
+    ['Any check, failure', '', 'She learns it is warm and interesting. A smith at the Amberspire would know more.']])
+ + dm('<b>DM option: Starsilver warms near moth magic and wonder.</b> It is warm now because the Hawk\'s hat moth is outside in the queue (Bryan has not come in yet). It warms again at each map piece and whenever Bryan is close. This is a fair clue Gabrielle can find if she asks "Does it change?" Use it only if the table is stuck on who the spy is. This is a default, not canon. Cancel it if it makes Bryan too easy.')
+ + '''<h4>The crowd (a few minutes)</h4>
+<ul><li><b>The glitter seller.</b> Swears it is real. It is sugar. (If Squawk already said so, he is delighted.)</li>
+<li><b>A reporter</b> with a tiny pencil keeps asking for a quote. This is Nosey Nora, whose byline is on the paper. She is a cameo, not a character: one question, asked twice.</li>
+<li><b>A child</b> holds up a ribbon and asks Judy to sign it.</li>
+<li><b>A man</b> asks Dormir if she is "the dwarf with the hammer."</li>
+<li><b>The crowd energy:</b> friendly, curious, a little pushy. Nobody is dangerous.</li></ul>
+<div class="rules"><b>Rules moment:</b> getting the crowd to settle is a Persuasion or Intimidation check (DC 10). "Roll a d20, add the number on your sheet, beat my number." Success: the door closes for a minute. Failure: more glitter in the air.</div>''' + dials(
+    'Skip the crowd and go straight to Starsilver.', 'Glitter falls on everyone like snow.', 'The reporter will not leave without a quote and follows Judy to the back room.')
+ + branch([
+    ['Dormir tries to work the Starsilver now', 'No forge here. She can inspect it, not shape it. Let her feel the need for one. That is why a forge in the base matters.'],
+    ['Katara makes the shop a mess', 'Say yes. It makes the Pocket chase funnier in the retelling.'],
+    ['They ask what the Starsilver is worth', 'Not for sale. Maybe 100 gp as a raw bar. As item-making metal, much more.']]))
 
 S4 = sec('scene4', '5. Scene 4: The family huddle (0:45 to 0:55)', '''
 <p><b>Goal:</b> catch Levi up, discuss the Wonders, let Judy\'s parents offer to research, and set up the home problem. No new clue. The Breaking, Linden and Elowen stay GM only.</p>

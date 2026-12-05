@@ -73,7 +73,7 @@ window.addEventListener('hashchange',openHash);openHash();
 
 NAV = [
     ('Before the session', [('run', 'Run sheet'), ('teach', 'Teaching map and creative moves')]),
-    ('The session', [('opening', 'Opening monologue'), ('scene1', 'Scene 1: Squawk and the paper'), ('scene2', 'Scene 2: the shop'), ('scene3', 'Scene 3: Levi and Pocket'),
+    ('The session', [('opening', 'Opening monologue'), ('scene1', 'Scene 1: Setup and the shop'), ('scene2', 'Scene 2: Levi, Squawk and Pocket'), ('scene3', 'Scene 3: Starsilver and the crowd'),
                      ('scene4', 'Scene 4: the huddle'), ('scene5', 'Scene 5: Bryan and the slips')]),
     ('The crawls', [('crawls', 'Crawl overview'), ('c1', '1. Lantern House'), ('c2', '2. Thimble Cottage'), ('c3', '3. Old Gnarl Treehouse'), ('c4', '4. Cloud-Moored Teahouse (Gobbet)'), ('c5', '5. Stranded Galleon')]),
     ('After the crawl', [('bryan', 'Bryan and the wagon'), ('wrap', 'Wrap-up and Wonder leads')]),

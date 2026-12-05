@@ -237,8 +237,8 @@ BRYAN = '''<div class="pg"><h1>Bryan and the Wagon</h1>
 
 TIME = '''<div class="pg"><h1>Table timing and spotlight</h1>
 <table><tr><th>Time</th><th>Beat</th></tr>
-<tr><td>0:00 to 0:10</td><td>Sheets and setup</td></tr><tr><td>0:10 to 0:20</td><td>Opening monologue, Squawk and the Gate &amp; Ledger</td></tr>
-<tr><td>0:20 to 0:30</td><td>The shop: Katara describes it, Dormir and the Starsilver</td></tr><tr><td>0:30 to 0:45</td><td>Levi's entrance, the book and Pocket</td></tr>
+<tr><td>0:00 to 0:10</td><td>Sheets and setup</td></tr><tr><td>0:10 to 0:15</td><td>Previously, opening monologue, Katara describes the shop</td></tr>
+<tr><td>0:15 to 0:35</td><td>Levi's entrance, Squawk's news and the Ledger, Pocket and the chase</td></tr><tr><td>0:35 to 0:45</td><td>Dormir and the Starsilver, the crowd</td></tr>
 <tr><td>0:45 to 0:55</td><td>The family huddle</td></tr><tr><td>0:55 to 1:05</td><td>Bryan and the slips</td></tr>
 <tr><td>1:05 to 1:40</td><td>Crawl: rooms 1 and 2</td></tr><tr><td>1:40 to 1:55</td><td>Break (short rest in the fiction)</td></tr>
 <tr><td>1:55 to 2:25</td><td>Finale</td></tr><tr><td>2:25 to 2:45</td><td>Bryan at the gate</td></tr><tr><td>2:45 to 3:00</td><td>Claiming the base and the parents' crate</td></tr></table>
