@@ -92,8 +92,10 @@ def build():
 
 
 LINKS = [
-    ('Hidden Objects', 'https://claude.ai/artifact/HwUEy1ByJpzjMPUzJJsi9o', 'Thimble Cottage door, Teahouse valve, Bryan\'s wagon. Hint buttons for region, nudge, reveal.'),
-    ('Word Locks', 'https://claude.ai/artifact/GWVyx1fSig1Vt8uXR4YGnT', 'FLAME, GLADE, RUNES. Wordle-style, with DM hints.'),
+    ('Hidden Objects (DM)', 'https://claude.ai/artifact/HwUEy1ByJpzjMPUzJJsi9o', 'Answer key and hint buttons: region, nudge, reveal.'),
+    ('Hidden Objects (players)', 'https://claude.ai/artifact/TAiAUgJajDsgyizfnjZnBu', 'Picture checklist and optional extras. Tick "Hints unlocked" after a successful roll.'),
+    ('Word Locks (DM)', 'https://claude.ai/artifact/GWVyx1fSig1Vt8uXR4YGnT', 'FLAME, GLADE, RUNES, with answers and hints.'),
+    ('Word Locks (players)', 'https://claude.ai/artifact/7fBHUHP7mxPRHot6iCEqNM', 'Green, yellow and grey tiles, on-screen keyboard. Hints unlock with a tick box.'),
     ("Who's Fibbing", 'https://claude.ai/artifact/8sEEf6ak41dkFt6bi2K5MT', 'Teaspoon Brigade and Bryan statement cards.'),
     ("Gobbet's Pantry", 'https://claude.ai/artifact/TSMgVAMM9fQhFUjeSkHVVT', 'Round, swipe, rig and key tracker for Teahouse room 2.'),
     ('Wonder Map viewer', 'https://claude.ai/artifact/WRiFnatufNcXitTdbrc6W2', 'The map pieces, for the end of the session.'),

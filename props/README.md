@@ -31,3 +31,6 @@ Sources in `props/session-3/artifacts/`, built by `props/generators/make_artifac
 - Who's Fibbing: https://claude.ai/artifact/8sEEf6ak41dkFt6bi2K5MT
 - Gobbet's Pantry: https://claude.ai/artifact/TSMgVAMM9fQhFUjeSkHVVT
 - Wonder Map viewer: https://claude.ai/artifact/WRiFnatufNcXitTdbrc6W2
+- Hidden Objects, player version: https://claude.ai/artifact/TAiAUgJajDsgyizfnjZnBu
+- Word Locks, player version: https://claude.ai/artifact/7fBHUHP7mxPRHot6iCEqNM
+(Built by `props/generators/make_player_artifacts.py`.)
