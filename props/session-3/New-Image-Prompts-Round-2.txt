@@ -1,0 +1,76 @@
+NEW IMAGES, ROUND 2 (everything new or changed after the first batch)
+
+Paste this whole file into the same ChatGPT conversation as the first batch, then say: "Do these one at a time, in order, and tell me the ID before each one. Do not skip any."
+
+STYLE LINE (apply to every image):
+Warm storybook illustration, painted in watercolor and ink with soft light, friendly fantasy, family-friendly, rich detail, no text, no lettering, no words anywhere in the image. Landscape 3:2.
+
+RULES
+- One image per reply. If an image has words or letters, reply: "Same image, but remove all text and lettering."
+- Hidden object pictures: after generating, check every item on the ITEM LIST is visible. If one is missing, reply: "Add a small [item] hidden in [place], keep everything else the same."
+- Do not regenerate anything from the first batch except where it says CHANGED below.
+
+SAVE AS: the name in brackets, then drop the files in props/session-3/illustrations/ (I-New-Hidden-Objects for I1 to I5, T-Traps for T1 to T10).
+
+======================================================================
+PART A. CHANGED: HIDDEN OBJECTS NOW HAVE 8 ITEMS (a scroll and a potion added)
+======================================================================
+If you already have I1 to I4 from the first batch, use the short EDIT reply on each (it keeps the picture you already like). If you would rather start fresh, paste the full prompt instead.
+
+----------------------------------------------------------------------
+EDIT REPLY for I1: "Same picture, but add a small rolled scroll sealed with red wax tucked between the brass instruments on the top shelf, and a small red potion bottle with a cork among the jars on the biscuit shelf. Keep everything else the same."
+FULL PROMPT (only if starting fresh):
+I1. LANTERN HOUSE: THE CHART ROOM [I1-Lantern-Chart-Room]
+A round, cozy chart room in a lighthouse: a big map table, shelves of brass instruments, rolled charts in a barrel, a round window with the sea beyond, hanging lanterns, shells, ropes, a model ship, a tin of biscuits. Hidden in the clutter are eight things: a small round signal mirror (the helper item) propped in a jar, a brass compass on the table, a brass spyglass half under a chart, a ship in a bottle on a shelf, a spiral conch shell on the windowsill, and a rolled map tied with red ribbon in the barrel. The last two of the eight: a rolled scroll sealed with red wax, tucked between the brass instruments on the top shelf, and a small red potion bottle with a cork, among the jars on the biscuit shelf. Keep them small but clearly visible when you look closely.
+ ITEM LIST: signal mirror, brass compass, spyglass, ship in a bottle, conch shell, ribbon-tied map, rolled scroll with a red seal, small red potion bottle.
+
+----------------------------------------------------------------------
+EDIT REPLY for I2: "Same picture, but add a small rolled scroll sealed with red wax sticking out of the umbrella stand, and a small red potion bottle with a cork tucked into a boot. Keep everything else the same."
+FULL PROMPT (only if starting fresh):
+I2. THIMBLE COTTAGE: THE HALL OF COATS AND SEWING ROOM [I2-Thimble-Hall-of-Coats]
+A crowded cottage hall and sewing room: coat hooks with many coats, a rug, a shelf of spools, a hall table with a pile of unopened letters, a wall calendar, a pair of good sewing scissors hanging on a hook by the door, boots, hats, baskets, umbrella stand. (Keep the scissors, the letters and the calendar clearly visible but NOT on the item list.) Hidden in the clutter are eight things: a horseshoe-shaped lodestone magnet on a red string (the helper item) hanging from a coat pocket, a brass thimble on the table, a tin of buttons, a yellow tape measure, a tomato-shaped pincushion, and a spool of red thread under the rug edge. The last two of the eight: a rolled scroll sealed with red wax, sticking out of the umbrella stand, and a small red potion bottle with a cork, tucked into a boot. Keep them small but clearly visible when you look closely.
+ ITEM LIST: lodestone on a string, brass thimble, button tin, tape measure, tomato pincushion, red thread, rolled scroll with a red seal, small red potion bottle.
+
+----------------------------------------------------------------------
+EDIT REPLY for I3: "Same picture, but add a small rolled scroll sealed with red wax tied to a bundle of hanging herbs, and a small red potion bottle with a cork in the row of seed jars on the shelf. Keep everything else the same."
+FULL PROMPT (only if starting fresh):
+I3. OLD GNARL TREEHOUSE: THE GREAT ROOM [I3-Gnarl-Great-Room]
+A round wooden room inside a tree branch: a stone hearth, soft chairs, a long table, seed packets in jars, hanging herbs, baskets, a watering can, a window full of leaves, a few bees drifting. Hidden in the clutter are eight things: a tin bee smoker with a bellows (the helper item) on the hearth, a thick wool blanket folded on a chair (also a helper item), a beekeeper's veiled hat on a hook, a wooden honey dipper in a jar, a jar of golden honey on the shelf, and an acorn-cap teacup on the table. The last two of the eight: a rolled scroll sealed with red wax, tied to a bundle of hanging herbs, and a small red potion bottle with a cork, in the row of seed jars on the shelf. Keep them small but clearly visible when you look closely.
+ ITEM LIST: bee smoker, wool blanket, beekeeper's hat with veil, honey dipper, jar of honey, acorn-cap teacup, rolled scroll with a red seal, small red potion bottle.
+
+----------------------------------------------------------------------
+EDIT REPLY for I4: "Same picture, but add a small rolled scroll sealed with red wax in a leather chart case in the barrel, and a small red potion bottle with a cork in the hammock. Keep everything else the same."
+FULL PROMPT (only if starting fresh):
+I4. THE STRANDED GALLEON: THE GREAT CABIN [I4-Galleon-Great-Cabin]
+A ship's stern cabin with a curved wall of windows over the sea, a long chart table, a captain's coat on a hook, an unfinished letter on the desk with a quill (keep the coat and letter visible but NOT on the item list), a swinging lamp, barrels, shelves, a hammock, rope coils. Hidden in the clutter are eight things: a coil of rope with a small iron grappling hook (the helper item), a brass sextant on the table, a small sand hourglass, a pewter tankard, a parrot feather sticking out of an inkwell, and a little brass ship's bell on a shelf. The last two of the eight: a rolled scroll sealed with red wax, in a leather chart case in the barrel, and a small red potion bottle with a cork, in the hammock. Keep them small but clearly visible when you look closely.
+ ITEM LIST: rope with hook, sextant, hourglass, tankard, parrot feather, brass bell, rolled scroll with a red seal, small red potion bottle.
+
+----------------------------------------------------------------------
+I5 is NEW and replaces the old Teahouse lounge (C2).
+EDIT REPLY for I5: "Same picture, but add a small rolled scroll sealed with red wax tucked inside a teapot, and a small red potion bottle with a cork among the sugar bowls. Keep everything else the same."
+FULL PROMPT (only if starting fresh):
+I5. TEAHOUSE LOUNGE, VERSION 2 WITH SCROLL AND POTION [I5-Teahouse-Lounge]
+REPLACES C2. The same cozy cloud-lounge as before (round portholes with cloud views, a wood stove with a kettle, big floor cushions, a round tea table, spoon hooks on the wall, shelves of tea tins, lace doilies). Hidden in the clutter are eight things: a brass valve wheel under a big red cushion, a round pressure gauge in a teacup, a cork in the sugar bowl, a flat brass washer ring on the spoon hooks, a little domed whistle cap behind a chair, a brass steam knob on the windowsill, a rolled scroll sealed with red wax, tucked inside a teapot, and a small red potion bottle with a cork, among the sugar bowls. Keep the scroll and bottle small but clearly visible when you look closely. (If you already have C2 you can instead reply: "Same picture, but add a small rolled scroll sealed with red wax tucked inside a teapot, and a small red potion bottle with a cork among the sugar bowls, keep everything else the same.")
+ ITEM LIST: valve wheel, pressure gauge, cork, washer ring, whistle cap, steam knob, rolled scroll with a red seal, small red potion bottle.
+
+======================================================================
+PART B. NEW: TRAP SCENES (10 pictures, two per house)
+======================================================================
+Each shows an ordinary-looking scene with the danger quietly visible if you look closely. Never gory, never scary. No people, no text.
+
+T1. Stone steps going down into a sea cave under a lighthouse, shiny with spray, green weed on every step, a faint blue glow from the water below, a rusty iron handrail missing in the middle. [T1-Lantern-Slick-Steps]
+T2. A narrow cellar passage with barrels, one cracked clay oil jar leaking a shiny puddle, a faint pale haze in the air, a tiny window with the sea outside, a lantern hung on a hook. [T2-Lantern-Oil-Fumes]
+T3. A cozy dining-room doorway with a thin red thread stretched across it at ankle height, and across the room on the mantel a fat tomato pincushion bristling with pins, teacups on the table beyond. [T3-Thimble-Pin-Volley]
+T4. A narrow hall full of hanging patchwork curtains in every colour, row after row, the far end fading into more curtains as if the hall goes on forever, a red thread on the floor winding through. [T4-Thimble-Patchwork-Hall]
+T5. A round wooden doorway inside a giant tree, hung with pale flowers dripping gold pollen like snow, tiny gold sparkles in the air, a faint curl of sleepy mist. [T5-Gnarl-Sleepy-Blossoms]
+T6. A hearth passage inside a tree, floor thick with roots and soft green vines, one vine lifted slightly like a waking snake, a bare stone path winding between them, warm firelight beyond. [T6-Gnarl-Grabby-Vines]
+T7. The top of a rope ladder reaching a round white door in a cloud, silver wind chimes of all sizes hanging across the doorway, little ripples of sound drawn as faint silver rings in the air. [T7-Teahouse-Echo-Chimes]
+T8. A pantry corridor inside a giant porcelain teapot, small brass floor grilles, one puffing a growing white cloud of steam, blue-flowered jars on shelves, a brass valve wheel on the wall. [T8-Teahouse-Steam-Vent]
+T9. A tilted ship deck on a cliff top, three heavy barrels tied at the high end with one frayed old rope, sunlight on the planks, a mast to hold onto, the sea far below. [T9-Galleon-Rolling-Barrels]
+T10. A dark ship rigging corner at dusk, a bright parrot half hidden in the ropes with its beak open, a broken deck rail beside a rope net hanging below, a faint glimmer in the water. [T10-Galleon-Parrot-Lure]
+
+======================================================================
+ORDER
+======================================================================
+1. I1 to I5 (edits or fresh)   2. T1 to T10
+Total: 5 changed or new hidden-object pictures and 10 new trap pictures.
