@@ -57,3 +57,7 @@ The Horn, the Star, the Vial, Starsilver. See `Six Wonders.md`.
 "Wren" (not a PC), "Zone of Sleuth", "Queen Aurora Hooves" (use Dicentra), and "Katara" as an in-game name (she is the player).
 
 **Bryan Listington** is the real estate agent in Session 3 and secretly the Hawk's paid spy (GM only, see `npcs/Bryan Listington.md`).
+
+## Session 3 additions
+- **Meredith Thimble**: elderly seamstress, owner of Thimble Cottage, hiding at her sister's across the river.
+- **Biscuit**: the rust monster in the Thimble Cottage smithy, a pet of Meredith's late husband the smith.

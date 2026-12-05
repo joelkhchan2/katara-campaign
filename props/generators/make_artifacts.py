@@ -237,7 +237,7 @@ FIB = [
                  dict(who='The Ladle', says=[dict(t='"Nobody has come to tea in a month."', ok=True, ev='Dust on the cups and a stale loaf.'),
                                              dict(t='"She always locks the pantry."', ok=True, ev='The pantry has a heavy lock.')])],
          hints=['Compare what a spoon says to something you actually saw in the hall.', 'One statement is about an object. Where did you see that object?'],
-         confession='The Teaspoon wobbles. "A man in a big hat gave me a sugar cube. He said to tell everyone she took her scissors and moved to the country. He never came past the hall. She ran out the back, sneezing dust." The spoons now answer questions freely.'),
+         confession='The Teaspoon wobbles. "A man in a big hat pushed a sugar cube through the round window. He said to tell everyone she took her scissors and moved to the country. He never came in. She ran out the back, sneezing dust." The spoons now answer questions freely.'),
     dict(id='bryan', tab='Bryan at the gate', house='After the finale', intro='Bryan arrives to congratulate you and asks for "the paperwork". He makes three claims. Exactly one is false.',
          groups=[dict(who='Bryan Listington', says=[dict(t='"I never set foot inside any of those houses."', ok=False, ev='The receipt book lists inner rooms. His boots have moth dust. The parrots and the Teaspoon both quote him.'),
                                                     dict(t='"The harbor office gave me the keys."', ok=True, ev='They are real harbor-office keys on a tagged ring.'),
