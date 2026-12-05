@@ -61,3 +61,5 @@ The Horn, the Star, the Vial, Starsilver. See `Six Wonders.md`.
 ## Session 3 additions
 - **Meredith Thimble**: elderly seamstress, owner of Thimble Cottage, hiding at her sister's across the river.
 - **Biscuit**: the rust monster in the Thimble Cottage smithy, a pet of Meredith's late husband the smith.
+- **Captain Hollis Quill**: master of the Stranded Galleon (the Gull). Alive, stranded on an island across the sea.
+- **Gran**: owner of the Cloud-Moored Teahouse, away with a sick friend, back at the full moon.
