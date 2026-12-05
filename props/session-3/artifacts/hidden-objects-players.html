@@ -54,6 +54,9 @@ button{font:inherit}.btn{border:1px solid var(--line);background:var(--panel);co
 @keyframes popin{from{transform:translateX(-50%) scale(.6);opacity:0}}
 .coin{position:fixed;top:-30px;z-index:49;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3a8,#e0b030 60%,#9a6a14);box-shadow:0 0 0 1px #7a5412;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.cf{position:fixed;z-index:49;pointer-events:none;will-change:transform,opacity;animation:cf var(--d) cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes cf{0%{transform:translate(0,0) rotate(0);opacity:1}70%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.sp{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .gold{font-weight:700;color:var(--brass)}
 .win{background:var(--soft);border:2px solid var(--good);border-radius:12px;padding:10px 14px;font-weight:700;margin-top:10px}
 </style>
@@ -76,6 +79,12 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function st(id){return S[id]||(S[id]={found:{},bonus:{},hint:{}})}
 const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function shower(n){if(RM)return;for(let i=0;i<n;i++){const c=document.createElement('div');c.className='coin';c.style.left=Math.random()*100+'vw';c.style.animationDuration=(1.2+Math.random()*1.4)+'s';c.style.animationDelay=(Math.random()*.5)+'s';c.style.width=c.style.height=(10+Math.random()*10)+'px';document.body.appendChild(c);setTimeout(()=>c.remove(),3400)}}
+function confetti(x,y,n){if(RM)return;const cols=['#ff5a7a','#ffd34d','#4cc9f0','#7bd88f','#b388ff','#ff9f43','#ffffff'];
+ for(let i=0;i<n;i++){const c=document.createElement('div');const a=Math.random()*Math.PI*2,v=90+Math.random()*260;const spark=i%4===0;
+  c.className='cf'+(spark?' sp':'');const sz=spark?12+Math.random()*12:6+Math.random()*7;c.style.width=sz+'px';c.style.height=(spark?sz:sz*(.5+Math.random()*.9))+'px';
+  if(!spark&&i%3===0)c.style.borderRadius='50%';c.style.background=cols[i%cols.length];c.style.left=x+'px';c.style.top=y+'px';
+  c.style.setProperty('--dx',Math.cos(a)*v+'px');c.style.setProperty('--dy',(Math.sin(a)*v*.8+160+Math.random()*220)+'px');c.style.setProperty('--r',(Math.random()*900-450)+'deg');c.style.setProperty('--d',(1.3+Math.random()*1.3)+'s');
+  document.body.appendChild(c);setTimeout(()=>c.remove(),2800)}}
 let popT;function pop(title,sub,coins){document.querySelectorAll('.pop').forEach(x=>x.remove());const d=document.createElement('div');d.className='pop';d.setAttribute('role','status');d.innerHTML=title+(sub?'<small>'+sub+'</small>':'');document.body.appendChild(d);clearTimeout(popT);popT=setTimeout(()=>d.remove(),2600);shower(coins)}
 function total(){let g=0;SC.forEach(s=>{const t=S[s.id];if(t)s.bonus.forEach(b=>{if(t.bonus[b.id])g+=b.gp||0})});return g}
 const $=id=>document.getElementById(id);
@@ -102,9 +111,9 @@ function render(){tabs();const s=SC[cur],t=st(s.id);$('house').textContent=s.hou
 function click(e){const s=SC[cur],t=st(s.id),r=$('stage').getBoundingClientRect();
  const px=(e.clientX-r.left)/r.width*100,py=(e.clientY-r.top)/r.height*100,ar=r.height/r.width;
  const it=s.items.find(i=>!t.found[i.id]&&Math.hypot(px-i.x,(py-i.y)*ar)<=i.r);
- if(it){t.found[it.id]=1;save();$('toast').textContent='';pop(it.name+' found!','',22);render();return}
+ if(it){t.found[it.id]=1;save();$('toast').textContent='';pop(it.name+' found!','Tada!',0);confetti(e.clientX,e.clientY,60);setTimeout(()=>confetti(innerWidth/2,innerHeight*.3,40),180);render();return}
  const b=s.bonus.find(i=>!t.bonus[i.id]&&Math.hypot(px-i.x,(py-i.y)*ar)<=i.r);
- if(b){t.bonus[b.id]=1;save();$('toast').textContent='';pop(b.name+' found!',b.gp?'+'+b.gp+' gp':'A story clue, not for sale',b.gp?70:22);render();return}
+ if(b){t.bonus[b.id]=1;save();$('toast').textContent='';pop(b.name+' found!',b.gp?'+'+b.gp+' gp':'A story clue, not for sale',b.gp?70:0);if(!b.gp)confetti(e.clientX,e.clientY,40);render();return}
  const m=document.createElement('div');m.className='mk miss';m.style.left=px+'%';m.style.top=py+'%';$('stage').appendChild(m);setTimeout(()=>m.remove(),900);
  $('toast').textContent='Not there. Keep looking.'}
 $('hu').onchange=e=>{HU=e.target.checked;render()};
