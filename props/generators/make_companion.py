@@ -98,6 +98,7 @@ LINKS = [
     ('Word Locks (players)', 'https://claude.ai/artifact/7fBHUHP7mxPRHot6iCEqNM', 'Green, yellow and grey tiles, on-screen keyboard. Hints unlock with a tick box.'),
     ("Who's Fibbing", 'https://claude.ai/artifact/8sEEf6ak41dkFt6bi2K5MT', 'Teaspoon Brigade and Bryan statement cards.'),
     ("Gobbet's Pantry", 'https://claude.ai/artifact/TSMgVAMM9fQhFUjeSkHVVT', 'Round, swipe, rig and key tracker for Teahouse room 2.'),
+    ('Listington Properties (the five listings)', 'https://claude.ai/artifact/RneykbzPqTyBB5gzPfFU6q', 'Player-facing flip-through of the five houses: outside and inside pictures, rooms, Bryan\'s pitch. Use it on a tablet beside the printed cards.'),
     ('Wonder Map viewer', 'https://claude.ai/artifact/WRiFnatufNcXitTdbrc6W2', 'The map pieces, for the end of the session.'),
 ]
 
