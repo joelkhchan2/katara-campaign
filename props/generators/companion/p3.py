@@ -120,7 +120,7 @@ L5 = sec('c5', '7.5 The Stranded Galleon (a ship that talks back)', img('A5-The-
     ['They ask what the captain looked like', 'The parrots, in the captain\'s voice: "Fair winds!" Cryptic and warm.']]))
 
 BRYAN = sec('bryan', '8. Bryan and the wagon', '''
-<p>Bryan is one of the Hawk\'s moths and a paid spy. He never enters a listing, which is why he needs the party. He is greedy, not cruel, and he can be flipped. He knows his "client" only as a winged stranger who pays well and never signs a name. He does not know who the Hawk was, so nothing about the Breaking is at risk.</p>
+<p>Bryan is one of the Hawk\'s moths and a paid spy. If the hat comes off early or he cracks before the finale, use the unmasking ladder in Scene 5 (bluster, a little truth, all of it). He never enters a listing, which is why he needs the party. He is greedy, not cruel, and he can be flipped. He knows his "client" only as a winged stranger who pays well and never signs a name. He does not know who the Hawk was, so nothing about the Breaking is at risk.</p>
 <h4>His slips and lies</h4>''' + table(['Listing', 'What the slip says', 'What exposes it'], [
     ['Lantern House', 'The harbor authority owns it. The stamp is misspelled "Authroity."', 'Brass plate, the keeper\'s log, Investigation on the slip.'],
     ['Thimble Cottage', 'A retired seamstress moved to the country.', 'Letters, calendar, scissors, the Teaspoon.'],
@@ -129,7 +129,7 @@ BRYAN = sec('bryan', '8. Bryan and the wagon', '''
     ['Stranded Galleon', 'A retired sea captain.', 'The unfinished letter, the coat and the parrots.']]) + '''
 <h4>Bryan\'s cover lines</h4><ul><li>"The deed passed through the harbor office. I only deal with the agent."</li><li>"Paperwork mix-up. It happens. A real gem still."</li><li>"I will have the owner send a note. Tomorrow. First thing."</li><li>If challenged by a kid: "Families. They change their minds."</li></ul>
 <h4>The wagon: three visits</h4>''' + table(['Visit', 'What they see', 'Check'], [
-    ['Arrival', 'A cart marked "Listington Properties," a calm horse, crates tied with string and tagged.', 'None'],
+    ['Arrival', 'A cart marked "Listington Properties," Brinny the sarcastic horse, crates tied with string and tagged.', 'None'],
     ['After room 1 or the break', 'Tags name addresses the party has not visited, so Bryan has been inside the outer rooms of all five.', 'Investigation DC 12'],
     ['After the finale', 'A moth-stamped coin in the horse\'s feedbag, dust on the seat, a hatbox of spare hats, a lock stamped with a small moth.', 'Perception or Investigation DC 13']]) + '''
 <h4>The wagon search (Hidden Objects, 6 items of proof)</h4>''' + img('C3-Bryans-Wagon', 'Print this scene. Items: Bryan\'s hat, a moth coin, his receipt book, a moth luggage tag, a little glass bottle, his smoky lantern.')
@@ -148,7 +148,7 @@ BRYAN = sec('bryan', '8. Bryan and the wagon', '''
     ['<b>B. Chase</b>', 'He bolts down Wobble Lane. Athletics, Acrobatics or Stealth. Use the same chase steps as Pocket (crowd, tray, ladder). A Grab ends it.'],
     ['<b>C. Fight</b>', 'A Spy (CR 1, 200 XP) plus one swarm of insects reskinned as moths (CR 1/2, 100 XP): 300 raw, 450 adjusted, Medium. He flees at half HP. The moths are scenery.']])
  + '<p>If he escapes, the Hawk learns what the party knows. If flipped, he feeds false reports.</p>'
- + '<h4>The wagon hoard (finale reward)</h4><p>Tagged goods from all five listings (about 36 gp each), 120 gp of moth-stamped coins, a Bag of Holding, 2 Potions of Healing, a 1st-level scroll (Feather Fall) and the receipt book. About 300 gp plus the items. The draft horse needs a name (let a player pick). The receipt book points the party at the other four listings.</p>'
+ + '<h4>The wagon hoard (finale reward)</h4><p>Tagged goods from all five listings (about 36 gp each), 120 gp of moth-stamped coins, a Bag of Holding, 2 Potions of Healing, a 1st-level scroll (Feather Fall) and the receipt book. About 300 gp plus the items. The receipt book points the party at the other four listings.</p>'
  + npc('Bryan Listington (stat reference)', None, 'Spy + swarm', 'To keep the party working.', 'Bright. "Real gem." Never plain.', 'The hat.', 'See Appendix A for stat blocks.'), open_=False)
 
 WRAP = sec('wrap', '9. Wrap-up: settling in, the base and the six Wonder leads (2:45 to 3:00)', '''

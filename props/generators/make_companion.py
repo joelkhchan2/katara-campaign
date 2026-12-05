@@ -99,6 +99,7 @@ LINKS = [
     ("Who's Fibbing", 'https://claude.ai/artifact/8sEEf6ak41dkFt6bi2K5MT', 'Teaspoon Brigade and Bryan statement cards.'),
     ("Gobbet's Pantry", 'https://claude.ai/artifact/TSMgVAMM9fQhFUjeSkHVVT', 'Round, swipe, rig and key tracker for Teahouse room 2.'),
     ('Listington Properties (the five listings)', 'https://claude.ai/artifact/RneykbzPqTyBB5gzPfFU6q', 'Player-facing flip-through of the five houses: outside and inside pictures, rooms, Bryan\'s pitch. Use it on a tablet beside the printed cards.'),
+    ('Wonder Map Reveal', 'https://claude.ai/artifact/KGVRDfo6NX1SmmcaQ5tVt7', 'Ten fogged map pieces. Tap one to turn it over, or press the Session 3 button when the party finds its two (3A and 3B).'),
     ('Wonder Map viewer', 'https://claude.ai/artifact/WRiFnatufNcXitTdbrc6W2', 'The map pieces, for the end of the session.'),
 ]
 

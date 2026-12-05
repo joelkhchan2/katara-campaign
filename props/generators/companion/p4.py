@@ -28,6 +28,7 @@ NPCS = sec('appB', 'Appendix B: NPC quick cards', '<p>One line each, for glancin
     ['<b>Judy\'s parents</b> (Katara names them)', 'Shopkeepers, researchers', 'Shop open, Judy safe', 'A corrects the paper; B pulls a book', 'A re-ties ribbon; B pushes up glasses'],
     ['<b>Pocket</b>', 'Book thief, ten', 'Two coppers a book', 'Quick, defensive, "Not me"', 'Pats all his pockets when lying'],
     ['<b>Bryan Listington</b>', 'Agent, the Hawk\'s spy', 'Sell the heroes a house', 'Bright. "A real gem."', 'Adjusts a hat too big'],
+    ['<b>Brinny</b>', 'Bryan\'s talking wagon horse', 'Oats, an apple, to be done by dinner', 'Flat and sarcastic. "Wonderful."', 'Sighs, checks the sun like a watch'],
     ['<b>Sir Pinchley</b>', 'Crab leader', 'To be left alone', 'Gruff colonel', 'Raises the chipped claw'],
     ['<b>The giant eagle</b>', 'Nest guardian', 'Her eggs safe', 'Silent', 'Fans a wing'],
     ['<b>The Teaspoon Brigade</b>', 'Gossiping spoons', 'Company', 'Prim, hearty, warm', 'Tilt toward the speaker'],

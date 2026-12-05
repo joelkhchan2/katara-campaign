@@ -252,39 +252,75 @@ S4 = sec('scene4', '5. Scene 4: The family huddle and the base (0:45 to 0:55)', 
  + dm('<b>Where it pays off.</b> The crate in the closing beat is the parents\' first research report. They keep researching whichever Wonders the party does not chase, so the shop becomes the standing source of leads in Session 4 and beyond.'))
 
 S5 = sec('scene5', '6. Scene 5: Bryan, the five slips, and the choice (0:55 to 1:05)', '''
-<p><b>Goal:</b> introduce Bryan as a friendly salesman, hand over the five slips, run an Insight moment, and let the party choose a house. Bryan is a spy, but they should like him first.</p>
+<p><b>Goal:</b> introduce Bryan as a friendly salesman, pitch five houses quickly, match the pitch to the wishes from Scene 4, let the party choose, and get them into the wagon with Brinny. Bryan is a spy, but they should like him first. Plan the time as: entrance and pitches 4 minutes, Insight 1, the choice 3, the ride 1. If the hat comes off, see the table below.</p>
 ''' + read('A hand holding five slips of paper comes through the back window, followed by a hat, followed by a man who seems to be a little smaller than the hat. "Bryan Listington, Listington Properties. Word is you need a home, and I have five real gems."')
  + npc('Bryan Listington', 'E3-Bryan-Listington', 'Real estate agent (secretly the Hawk\'s spy)',
-       'To sell something, anything, to the town\'s most famous heroes. Secretly, to get the party to clear all five houses so he can collect the map pieces for the Hawk.',
+       'To sell something, anything, to the town\'s most famous heroes. Secretly, to get the party to clear all five houses so he can collect the map pieces for his client.',
        'Bright, fast, a salesman. Calls everything "a real gem" and every problem "a small complication." Never answers a hard question with a plain answer.',
        'Keeps adjusting a hat that is far too big. A little grey dust on the brim.',
-       'He is a mothkin. The hat hides his antennae. A moth hidden in the hat listens for him. He never enters a listing: "I\'ll mind the horse," "I\'m allergic to perspective." He overheard the huddle through the hat moth.')
- + '''<h4>The slips (hand over after the pitch)</h4>
-<p>Each slip is an index card with a small picture, the address, a one-line pitch and a line that reads "Owner says: ..." (these are Bryan\'s lies). Hand them over one at a time. See the Print section for the cards, or open the Listington Properties flip-through (the Interactive tools box) on a tablet so they can swipe the five houses, outside and inside. Bryan\'s pitch and the "small complication" for each:</p>''' + table(['Listing', 'Bryan\'s pitch', 'The small complication', 'The slip\'s "Owner says"'], [
-    ['<b>The Lantern House</b>', '"A lighthouse! Light! Heat! Very romantic. The birds come at no extra charge."', 'A flock of ravens and a hungry eagle. The harbor authority wants them gone.', '"Owner: the harbor authority."'],
-    ['<b>Thimble Cottage</b>', '"Cozy. Tiny. Roomy. Pick two."', 'The pantry is full of enchanted tea things, and something is eating the smithy.', '"Owner: a retired seamstress, moved to the country."'],
-    ['<b>Old Gnarl Treehouse</b>', '"Natural light! Natural everything! The plants are included. The wasps are a feature."', 'Wasps in the honey room. A dryad has views on this.', '"Owner: a wizard who moved away years ago."'],
-    ['<b>The Cloud-Moored Teahouse</b>', '"Views! Floats! No neighbors! The kettle whistles all by itself."', 'A very hungry pantry and one proud pseudodragon.', '"Owner: a tea merchant tired of the wind."'],
-    ['<b>The Stranded Galleon</b>', '"Own a ship. Skip the sea. I get seasick even on land."', 'The parrots repeat everything, and there is something in the hold.', '"Owner: a retired sea captain. Free if you clear the crew."']])
+       'He is a mothkin. The hat hides his antennae. A moth hidden in the hat listens for him. He never enters a listing: "I\'ll mind the horse," "I\'m allergic to perspective." The truth is the inner rooms will not open for him, and he does not know why. He overheard the huddle through the hat moth. He knows his client only as a winged stranger and has never heard the name Hawk.')
+ + '''<h4>The pitch (about 4 minutes)</h4>
+<p>Hand Levi the five slips to deal out, or open the Listington Properties flip-through (the Interactive tools box) on a tablet so everyone can swipe. Bryan gives each house a one-liner. The slips carry the words the players hold. The right-hand column is what is actually there, and Bryan never says it aloud.</p>''' + table(['House', 'Bryan\'s pitch', 'The slip says', 'What is really there (DM)'], [
+    ['<b>The Lantern House</b>', '"A lighthouse! Light! Heat! Very romantic. The birds come at no extra charge."', 'Small complication: some birds. Owner: the harbor authority.', 'Five giant crabs, then ravens and a protective giant eagle. The six marks and the keeper\'s log.'],
+    ['<b>Thimble Cottage</b>', '"Cozy. Tiny. Roomy. Pick two."', 'Small complication: the pantry is full of tea things. Owner: a retired seamstress.', 'Flying swords (the Teaspoon Brigade), then a rust monster in the smithy.'],
+    ['<b>Old Gnarl Treehouse</b>', '"Natural light! Natural everything! The plants are included. The wasps are a feature."', 'Small complication: wasps. A dryad has views. Owner: a wizard who moved away.', 'Awakened shrubs, giant wasps and a shrieker. Sorrel the dryad has been there since it was an acorn.'],
+    ['<b>The Cloud-Moored Teahouse</b>', '"Views! Floats! No neighbors! The kettle whistles all by itself."', 'Small complication: a hungry pantry and a small dragon. Owner: a tea merchant.', 'Gobbet, the shape-changing pantry. A lonely pseudodragon. The house is sinking an inch a minute.'],
+    ['<b>The Stranded Galleon</b>', '"Own a ship. Skip the sea. I get seasick even on land."', 'Small complication: the parrots talk. Owner: a retired sea captain.', 'Parrots that repeat Bryan\'s own lines, then Old Bilge the octopus in the flooded hold.']])
+ + '''<h4>Use the wishes from Scene 4</h4>
+<p>Each player named one thing a home needs. Bryan answers each one out loud, and every wish can be met because all five houses are fully outfitted. Pitch the house that fits it best, and say "I am sure it can do that" to anything odd. After the choice, work their exact words into the room descriptions and the base description.</p>''' + table(['If they asked for', 'Bryan points at'], [
+    ['A forge or workshop', 'All five have one, lit and ready.'],
+    ['Books or a library', 'Reading Room (Lantern), Reading Loft with rolling steps (Cottage), Crown Library (Treehouse), Lid Loft (Teahouse), Chart Room (Galleon).'],
+    ['Lots of beds or room', 'Four bedrooms in every house. The Cottage is bigger inside than out.'],
+    ['A garden or plants', 'The Treehouse (everywhere), the Cloud Garden (Teahouse), the Conservatory (Cottage), the herb deck (Galleon).'],
+    ['A view', 'Lantern lamp room, the Teahouse lounge, the Galleon\'s crow\'s nest.'],
+    ['A boat or water', 'The Lantern\'s private dock and sea cave, or the Galleon.'],
+    ['Animals or company', 'Birds at the Lantern, the dryad at the Treehouse, a small shy resident at the Teahouse.'],
+    ['Safe, cozy or hidden', 'The Cottage (tiny outside, huge inside) or the Treehouse rope bridges.'],
+    ['Food or a big kitchen', 'The Kettle Kitchen (Teahouse), the long kitchen (Cottage), the galley (Galleon).']])
  + '''<h4>Insight and Investigation</h4><ul>
 <li><b>Insight DC 10:</b> Bryan is selling hard. He is nervous when asked about owners.</li>
 <li><b>Insight DC 13:</b> he is hiding a "small complication" he calls small because it is not.</li>
 <li><b>Investigation DC 12 on the Lantern House slip:</b> the harbor authority stamp is misspelled "Authroity."</li>
-<li><b>Dormir\'s Starsilver:</b> if you use the warming rule, it warms as he comes close and the warmth centers on his hat. (A moth hides in the hat.)</li></ul>
+<li><b>Dormir\'s Starsilver:</b> if you use the warming rule, it warms as he comes close and the warmth centers on his hat.</li></ul>
 <h4>The deal</h4>
-<p>"Whatever you choose, the owner will give it away free if the creatures are cleared. That is the price." If they ask to pay, a fair price is about 250 gp, and they do not have it. If they ask why Bryan does not clear them himself: "Insurance. And allergies."</p>
-<h4>Choosing</h4><ul>
-<li>Let each player say which slip calls to them. Ask: "What do you like about it?" Then ask: "What worries you?"</li>
-<li>They may argue. Say yes to every reason. Do not steer.</li>
-<li>If the table cannot decide after two minutes, ask Levi to pick: he is the guest.</li>
-<li><b>To see the outsides:</b> if they want to look at every house, give each a one-sentence exterior and flash the listing card. Do not spend more than a minute on each. Then choose.</li></ul>
-<h4>If they suspect Bryan already (the sightings, Pocket\'s moth coin, the Starsilver)</h4>
-<p>Say yes. They can play along ("keep your friends close"), ask pointed questions, or follow him. Bryan stays cheerful and lies cleanly: "Everyone wears a hat." He cannot be caught on anything yet. Proof comes from the wagon and the receipt book (see <a href="#bryan">Bryan</a>). Do not block clever play.</p>
+<p>"Whatever you choose, the owner will give it away free if the creatures are cleared. That is the price." <b>"One at a time. The rest will keep."</b> Bryan wants all five cleared eventually, so he plans to offer them again. If they ask to pay, a fair price is about 250 gp, and they do not have it. If they ask why Bryan does not clear them himself: "Insurance. And allergies."</p>
+<h4>Choosing (about 3 minutes)</h4><ul>
+<li>Let each player say which slip calls to them and why. Ask: "What worries you?"</li>
+<li>Say yes to every reason. Do not steer.</li>
+<li>When they are ready, count three and everyone points at their top choice at once. If there is a tie, Levi breaks it.</li>
+<li>Whatever they choose first holds <b>the same two map pieces</b>, 3A in room 1 and 3B in the finale. Use the Wonder Map Reveal when they find them.</li></ul>
+<h4>If they suspect Bryan already (the sightings, Pocket\'s moth coin, the Starsilver, the moth)</h4>
+<p>Say yes. They can play along ("keep your friends close"), ask pointed questions, or follow him. Bryan stays cheerful and lies cleanly: "Everyone wears a hat." He cannot be caught on anything yet. Proof comes from the wagon and the receipt book (see <a href="#bryan">Bryan</a>). If they noticed the moth in Scene 4, he says, "Moths! The whole city is moths."</p>
+<h4>If the hat comes off, or Bryan cracks early</h4>
+<p>Any of these can expose him: Sleight of Hand DC 13 to flick the hat off (DC 11 if someone Helps or distracts), a Grab, Mage Hand, a gust, or Levi simply asking to try it on. Brinny can knock it off with her tail for an apple, no roll. A failed try is funny, not punished: "A family heirloom!" and the hat slips a little lower.</p>''' + read('The hat comes off. Two long feathery antennae spring up like startled eyebrows, and a puff of grey dust drifts off his hair. Under his coat something pale and papery rustles and goes still.')
+ + '''<p><b>Being a mothkin is not the crime. Being paid to lie is.</b> Keep that clear for the kids. Bryan goes down a ladder as pressure builds. Move him one rung per good argument, one clue, or one successful check.</p>''' + table(['Rung', 'What Bryan does and says', 'Opens with'], [
+    ['1. Bluster', 'Panics, then spins it: "Mothkin! Yes! Do you know how hard it is to get a loan with antennae? This changes nothing about my houses." He cups the hat over the moth: "If you must shout, shout quietly."', 'The hat coming off.'],
+    ['2. A little truth', '"Fine. I have a client. A winged one. Never signs a name. Pays in coin with a moth on it. The client wants two pieces of an old map from every address, and the inner rooms will not open for me. I do not know why. I have tried."', 'Insight, Persuasion or Intimidation DC 12, or any piece of evidence.'],
+    ['3. All of it', 'Hands over the receipt book and says the client will send moths to collect the pieces by dusk. "I do not know the name. I never did. Please do not tell the client." He now knows he is in trouble with both sides.', 'DC 15, the receipt book, or two pieces of evidence.']])
+ + '''<p><b>Then he does one of these.</b> Let the table choose how to handle it.</p>''' + table(['He...', 'What happens'], [
+    ['Bargains', '"The houses are real. The loot is real. You get a home. Do the work, and I will tell you everything at the gate." He still wants the pieces.'],
+    ['Flees', 'He bolts. Brinny will not move: "I do not run, hon. He does not pay me enough." Use the Pocket chase steps (crowd, tray, ladder). A Grab ends it.'],
+    ['Flips', '"Fine. I work for you now. Do I get a dental plan?" He feeds the client false reports. He is greedy, not cruel.'],
+    ['The moth escapes', 'The hat moth flies off to the client. The Hawk now knows the party has seen Bryan unmasked. Save this as a later complication, not a punishment.']])
+ + '''<p><b>What changes if he is exposed early.</b> The houses still need clearing, and Bryan still stays outside. The parrots, the Teaspoon and the other evidence still work. The wagon search becomes optional bonus loot: Bryan hands over the receipt book to save himself, and Brinny says, "Go on. I will supervise from over here." The confrontation after the finale becomes a conversation about what to do with him (Unmask, Chase or Fight, as written in the Bryan section).</p>
+<h4>Brinny and the ride (1 minute)</h4>''' + read('Bryan\'s wagon waits at the curb, and a very large grey horse turns her head to look at you. She has the expression of someone who has been waiting for forty minutes. "Oh, wonderful," she says. "Customers."')
+ + npc('Brinny', None, 'Bryan\'s wagon horse (she talks)',
+       'Oats, an apple, and for this to be over by dinner.',
+       'Flat, bored and dry. "Wonderful." "Thrilling." "No, please, take your time, I love waiting." Treats everyone as a slightly disappointing coworker.',
+       'Sighs through her nose and glances at the sun like she is checking a watch.',
+       'She has pulled that wagon to every address and knows where Bryan goes and where he never does. She answers straight, but only sarcastically, and only when asked. She does not like Bryan, but he does feed her. Sample lines: "Go in? He never does. He minds me. I am a lot of minding." "Ask him to take the hat off. Ask him why he does not." "He talks to a moth. Sometimes it talks back. I do not ask." If a player pays an apple, she tells the truth plainly.')
+ + '''<ul><li><b>The ride.</b> The wagon smells of hay and paper. Brinny sets off at a pace she calls "brisk, for someone who did not ask to be here." Bryan hums and the hat rides a little crooked. Ask who sits where.</li>
+<li><b>The exit.</b> Judy\'s parents each give every player a ribbon from the shop for luck. It has no mechanical effect.</li>
+<li><b>At the house.</b> Bryan stops the wagon at the foot of the approach and stays with Brinny: "I will mind the horse." Brinny: "He minds me. Barely."</li></ul>
 <h4>Optional: a quick shop (5 to 10 minutes)</h4>
-<p>If the table wants to buy supplies before or between rooms, run the shop in <a href="#shop">Appendix F</a>. Skip it if time is short.</p>''' + branch([
+<p>If the table wants to buy supplies before or between rooms, run the shop in <a href="#shop">Appendix F</a>. Skip it if time is short.</p>''' + dials(
+    'Skip the pitch for four houses and sell only the two they lean toward.', 'Brinny reviews each house like a restaurant critic. "Two stars. The birds were unprofessional." And no, she was not a hydra: that was a coat.', 'Bryan refuses to let the party leave until each has said what they love about the houses. The hat slips every time.')
+ + branch([
     ['They refuse every house and want a different home', 'Say yes. "Everything else is a barrel." Bryan sells them on one anyway. Or they can negotiate a house, then be told the price is the same.'],
     ['They ask to speak to an owner', 'Bryan: "I will arrange it. First thing tomorrow." He never does.'],
-    ['They want to bring Pocket', 'Say yes. Pocket tags along to the gate and waits in the wagon. He sees Bryan\'s coins.'],
-    ['They choose the Galleon first', 'Great. Dormir reads the runes. Move to the Galleon crawl.']]), open_=False)
+    ['They bring Pocket', 'Say yes. Pocket rides in the wagon. He sees Bryan\'s moth coins and Brinny talks to him.'],
+    ['They want to search the wagon now', 'Bryan: "Do you have a warrant? I am joking. Mostly." Early on they find only tagged crates. The full search belongs after the finale, unless he is already exposed. Brinny: "Go on."'],
+    ['They ask Brinny about Bryan', 'She answers with sarcasm. Any apple gets plain answers. See her lines above.'],
+    ['They choose the Galleon first', 'The carvings on the cabin door are dwarven runes. If Gabrielle asks, she can read them. Move to the Galleon crawl.']]), open_=False)
 
 PARTS = RUN + TEACH + OPENING + S1 + S2 + S3 + S4 + S5
