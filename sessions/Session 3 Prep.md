@@ -71,3 +71,11 @@ The full run-ready material is in `sessions/session-3-companion.html`. This doc 
 - **Opening:** a longer monologue on Faerun and Baldur's Gate, then the shop and Levi's entrance (he looks for a book matching a topic of his choosing), then a book thief named Pocket. Where Pocket goes depends on what happens.
 - **Open:** Levi's hook (family house, the moth man, a job), Starsilver warms where wonder is, the parents' contributions, and the wagon horse's name.
 - **Build:** `props/generators/make_crawl_guide.py` (Crawl-Guide.pdf), `make_listing_cards.py` (Listing-Cards.pdf), `props/session-3/Image-Prompts.txt`.
+
+## Update (companion rebuilt)
+- The companion is rebuilt to the final structure (`sessions/session-3-companion.html`, self-contained with images). Generator: `props/generators/make_companion.py`.
+- **Levi:** his hook is the opening. He walks in looking for a book on a topic he picks, Pocket steals it, he helps catch Pocket, and the parents pull him into the huddle. The family-house hook is dropped.
+- **Pocket:** paid two coppers a book by someone leaving moth-stamped coins in a hollow brick on Wobble Lane (matches Bryan's wagon coins and receipt book).
+- **Teahouse room 2 is Gobbet** (replaces the blink dog tag game). Eight snacks, one correct (Key Lime Pie becomes a key). Gobbet swipes a snack on odd rounds; Sleight of Hand DC 12 rigs the next one; Lullaby DC 10 puts a form to sleep. Strong forms (honey bear 2d6+2, sneezer 3d6, bouncer) and weak forms (baby, mouse).
+- **Optional shop:** Tuppence's Traveling Trunk, PHB prices.
+- **Default, not canon:** Starsilver warms near moth magic and wonder.

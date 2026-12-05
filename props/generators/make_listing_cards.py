@@ -96,7 +96,7 @@ body{font:10pt/1.4 Georgia,"Times New Roman",serif}
 .band{background:#14365c;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:7px 14px;border-radius:4px}
 .band b{font:800 13pt system-ui,Arial,sans-serif;letter-spacing:.06em}.band i{font:italic 10pt Georgia,serif;color:#cfe0f4}
 .band .no{font:700 9pt system-ui,Arial,sans-serif;letter-spacing:.08em;color:#cfe0f4}
-.photo{margin-top:10px;height:3.6in;border:2px dashed #8aa0b8;border-radius:4px;background:repeating-linear-gradient(45deg,#f3f6fa,#f3f6fa 12px,#eaf0f6 12px,#eaf0f6 24px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px 40px;color:#5c6f85}
+.photo{margin-top:10px;height:3.6in;border:2px solid #14365c;border-radius:4px;overflow:hidden;background:#dde6f0}.photo img{width:100%;height:100%;object-fit:cover;display:block}
 .photo b{font:700 10pt system-ui,Arial,sans-serif;letter-spacing:.1em}.photo span{font:italic 8.6pt Georgia,serif;margin-top:6px;max-width:5.4in}
 h1{font:800 24pt Georgia,serif;margin:12px 0 0;line-height:1.05}
 .tag{font:italic 12pt Georgia,serif;color:#444;margin:2px 0 0}
@@ -118,18 +118,21 @@ h2{font:800 8.4pt system-ui,Arial,sans-serif;letter-spacing:.14em;text-transform
 .stamp{display:inline-block;border:2px solid #a3231b;color:#a3231b;font:800 8pt system-ui,Arial,sans-serif;letter-spacing:.1em;padding:2px 7px;transform:rotate(-4deg);margin-left:8px}'''
 
 
+IMG=['A1-The-Lantern-House.jpg','A2-The-Cloud-Moored-Teahouse.jpg','A3-Old-Gnarl-Treehouse.jpg','A4-Thimble-Cottage.jpg','A5-The-Stranded-Galleon.jpg']
+
+
 def page(i, L):
     rooms = ''.join('<p><b>%s.</b> %s</p>' % (E(a), E(b)) for a, b in L['rooms'])
     feats = ''.join('<span>%s</span>' % E(f) for f in L['feats'])
     return ('<div class="pg"><div class="band"><b>LISTINGTON PROPERTIES</b><i>A real gem.</i><span class="no">%s</span></div>'
-            '<div class="photo"><b>PHOTO GOES HERE</b><span>%s</span></div>'
+            '<div class="photo"><img src="assets/print/%s"></div>'
             '<h1>%s</h1><p class="tag">%s</p><p class="addr">%s</p>'
             '<div class="stats"><div><b>%d</b><span>Bedrooms</span></div><div><b>%d</b><span>Bathrooms</span></div>'
             '<div class="w"><b>%s</b><span>Size</span></div><div class="w"><b>%s</b><span>Type</span></div></div>'
             '<p class="blurb">%s</p><h2>Room by room</h2><div class="rooms">%s</div><h2>Highlights</h2><p class="feats">%s</p><div class="outfit">Fully furnished and outfitted: beds made, pantry stocked, forge lit. Move in today.</div>'
             '<div class="foot"><div class="agent"><b>Bryan Listington</b>Listington Properties<span class="stamp">PRIME LISTING</span></div>'
             '<div class="price">%s</div><div class="fine">%s</div></div></div>'
-            % (L['no'], E(L['photo']), E(L['name']), E(L['tag']), E(L['addr']), L['beds'], L['baths'], E(L['size']), E(L['kind']),
+            % (L['no'], IMG[i], E(L['name']), E(L['tag']), E(L['addr']), L['beds'], L['baths'], E(L['size']), E(L['kind']),
                E(L['blurb']), rooms, feats, E(L['price']), E(L['fine'])))
 
 

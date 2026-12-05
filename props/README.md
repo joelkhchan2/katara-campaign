@@ -14,3 +14,11 @@
 - `Listing-Cards.pdf`: five real-estate flyers (hand out, photo boxes to fill).
 - `Image-Prompts.txt`: ChatGPT prompts for every image in the session.
 - Generators: `generators/make_starter_sheets.py`, `generators/make_table_props.py`. Run from the repo root with `python3 -I`, then render with `render_html_pdf.js ... --bg`.
+
+
+## Session 3 print set (added)
+- `Puzzle-Deck.pdf` (9 pages): three Word Locks, three Hidden Objects scenes, item cards, Who's Fibbing, Gobbet snack cards.
+- `Bryan-Slips.pdf`: five index-card slips with the real pictures.
+- `Found-Papers.pdf`: keeper's log, brass plate, six marks, Gran's notes, captain's letter, seed packet, shell, anvil mark, moth coins, receipt book.
+- `Listing-Cards.pdf` now uses the real exteriors. Source art is in `props/session-3/illustrations/`; `assets/print` and `assets/web` are generated JPEG copies.
+- Generators: `make_puzzle_deck.py`, `make_companion.py` (content in `props/generators/companion/`).

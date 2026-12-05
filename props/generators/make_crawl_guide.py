@@ -150,11 +150,11 @@ L3 = listing(
     'Garden or Sanctuary (Crown Library and the grounds), Library, Workshop or Smithy.')
 
 L4 = listing(
-    4, 'The Cloud-Moored Teahouse', 'The Song', 'Chain of games', ' No real fights. The cloud drifts a little more each room.',
+    4, 'The Cloud-Moored Teahouse', 'The Song', 'Chain of games', ' A feeding puzzle with a monster that turns into what it eats. The cloud drifts a little more each room.',
     'The Star dot at the top (a circle with a dot), the Song dot on the southern coast (a wave), and the unmarked middle of the map.',
     '"Owner: a tea merchant tired of the wind."',
     'The owner did not give it up. She is away and meant to come back.',
-    'A note pinned in the kitchen, in the owner\'s hand: "Back at the full moon. Mind the pot. Do not sell!" If Levi\'s hook is the Teahouse, the pseudodragon knows him.',
+    'A note pinned in the kitchen, in the owner\'s hand: "Back at the full moon. Mind the pot. Do not sell!" ',
     '"Views! Floats! No neighbors! The kettle whistles all by itself."',
     ra('A giant porcelain teapot floats above Baldur\'s Gate harbor, tied by silver ropes to a berth. Its spout puffs a thick white cloud that wraps the whole house. A rope ladder hangs from the cloud\'s edge. Wind chimes ring thin and silver.')
     + '<p>The cloud is thin today. Bryan stays on the pier: "The harbormaster won\'t let wagons out here. And I get dizzy."</p>',
@@ -162,13 +162,23 @@ L4 = listing(
     '<ul><li><b>Find:</b> valve wheel, pressure gauge, cork stopper, washer ring, whistle cap, steam knob.</li><li><b>Where (DM key):</b> wheel under a cushion, gauge in a teacup, stopper in the sugar bowl, washer ring on a hook of spoons, whistle cap behind a chair, knob on the windowsill.</li></ul>'
     '<p>If they take too long the Landing bumps the harbor wall with a harmless thump. Do not make it a penalty. Hints: "Which part of the room?" then "Check the table" then point at one.</p>'
     '<p><b>Reward:</b> when the valve is whole, a torn piece of paper that a moth stuffed into the spout pops out on a rush of cloud. That is <b>piece A</b>.</p>',
-    ra('The lounge is full of low tables and cushions. Three blue-grey dogs sit in a circle. One vanishes with a soft pop and reappears on top of a bookshelf, and another follows. They look delighted.')
-    + '<ul>' + stat('Three blink dogs', 'Easy (150 XP raw, 300 adjusted). Playful fey. They love tag.') + '</ul>'
-    '<p><b>The game.</b> A "fight" is a game of tag. Animal Handling DC 10 to join. Each dog must be tagged once (Athletics or Acrobatics DC 12 to reach one as it teleports). A treat or a ball makes a dog sit. Use it to teach initiative: "Who goes first?"</p>'
-    '<p>If a PC attacks for real, the dogs teleport away and the game ends. 40 gp of coins hidden in the teapots.</p>',
+    ra('A narrow pantry runs back from the lounge. A small round door with limes carved around it has a keyhole and no key. A round, jelly-bellied creature in a bib sits in front of it, looking hopeful. A cart in the middle holds eight covered dishes.')
+    + '<p><b>Gobbet</b> turns into whatever it eats. It swipes a snack from the cart on odd rounds (d8). The right snack, <b>Key Lime Pie</b>, turns it into a brass key that opens the round door. Every form has 6 to 24 HP and is knocked out, not killed, at 0 HP. Full stat block and forms are in the companion.</p>'
+    '<table><tr><th>Snack</th><th>Form</th><th>Notes</th></tr>'
+    '<tr><td>Barley soup</td><td>Weak Baby</td><td>AC 8, HP 6. Bonk +1 for 1. Wail.</td></tr>'
+    '<tr><td>Pizza</td><td>Mamma Mia</td><td>AC 12, HP 14. Meatball +4, 1d6+2. Hints once.</td></tr>'
+    '<tr><td>Roast chicken</td><td>Chicken</td><td>AC 11, HP 12. Two pecks +4, 1d4+2. Chases.</td></tr>'
+    '<tr><td>Cheese</td><td>Mouse</td><td>AC 13, HP 6. Nibble +3, 1d4. Weak.</td></tr>'
+    '<tr><td>Honey</td><td>Honey Bear</td><td>AC 13, HP 24. Claw +5, 2d6+2, sticky. Hug (escape DC 12). Strong.</td></tr>'
+    '<tr><td>Hot pepper</td><td>Spark Sneezer</td><td>AC 11, HP 14. Sneeze cone 2d6 fire (Dex DC 12). Wind-up 3d6.</td></tr>'
+    '<tr><td>Cake</td><td>Birthday Bouncer</td><td>AC 13, HP 18. Slam +5, 1d8+3. Confetti blinds (Con DC 12).</td></tr>'
+    '<tr><td><b>Key Lime Pie</b></td><td><b>The Key</b></td><td>Tiny brass key. Opens the round door.</td></tr></table>'
+    '<ul><li><b>Steer it:</b> Feed It (adjacent, action, no roll), Rig the Snack (Sleight of Hand DC 12 within 10 ft of the cart: the named snack is next), Lullaby (DC 10 puts the current form to sleep).</li>'
+    '<li><b>Clue ladder:</b> lime-carved door frame and a pie tin with lime rind, then Gran\'s sign ("The little door wants a KEY"), then the pizza hint, then you.</li></ul>'
+    '<p>40 gp in the teapots. No other reward.</p>',
     ra('The kitchen smells of burnt sugar. A blue dragon the size of a housecat sits on a pile of sugar cubes and teaspoons, wings half out, looking suspicious. A voice in your head says, "Mine."')
     + '<ul>' + stat('Pseudodragon', '1 creature, 50 XP: Easy. Telepathic. It thinks the teahouse and everything in it is its treasure.') + '</ul>'
-    '<ul><li><b>Social route.</b> Insight DC 10 shows it is lonely. Persuasion DC 13 with a gift (a new teaspoon, a sugar cube). It can stay as the house\'s guardian. If Levi\'s hook is the Teahouse, it recognizes him and the finale is a reunion.</li><li><b>Fight route.</b> Quick and silly. Its sting makes a character fall asleep.</li></ul>'
+    '<ul><li><b>Social route.</b> Insight DC 10 shows it is lonely. Persuasion DC 13 with a gift (a new teaspoon, a sugar cube). It can stay as the house\'s guardian. </li><li><b>Fight route.</b> Quick and silly. Its sting makes a character fall asleep.</li></ul>'
     '<p><b>Moth detail.</b> A moth wing scrap lies in the sugar hoard. Piece B is under the sugar cubes.</p>',
     '<ul><li><b>Piece B:</b> under the sugar hoard.</li><li><b>Item:</b> Cloak of Billowing (common).</li><li><b>Coins:</b> 40 gp from teapots, 70 gp from the hoard, 20 gp from room 1. About 150 gp.</li><li><b>Lead:</b> a tide chart on the wall and a spiral shell on the windowsill. Held to the ear it plays a long, low song from the deep sea. This points at the Song.</li></ul>',
     '<p>Landing, Lounge, Kettle Kitchen, Tea Table for eight, four hammock bedrooms, bath with a cloud steam room, Cloud Garden, Spout Forge on the Spout Deck, Lid Loft library with a telescope. It floats, so it can move to a new berth if the party wants.</p>',
@@ -218,7 +228,7 @@ BRYAN = '''<div class="pg"><h1>Bryan and the Wagon</h1>
 <h2>The wagon search (Hidden Objects, 3 items of proof)</h2>
 <ul><li><b>Find:</b> the hat with an antennae sleeve, a moth-stamped coin, Bryan's receipt book.</li><li><b>Reason:</b> they need proof before he can talk his way out.</li><li><b>The receipt book</b> lists all five addresses with notes like "inner rooms, two pieces, guarded."</li></ul>
 <h2>The confrontation (after the finale)</h2>
-<p>Bryan arrives to "congratulate" them and asks for "the paperwork" (the map pieces). Who's Fibbing card 2: he makes three claims, and one contradicts the receipt book. "I never went inside." "The owners asked me to." "The harbor office gave me the keys." Three outcomes, and more than one may happen:</p>
+<p>Bryan arrives to "congratulate" them and asks for "the paperwork" (the map pieces). Who's Fibbing card 2: he makes three claims, and one contradicts the receipt book. "I never set foot inside any of those houses." "The harbor office gave me the keys." "I have never met the owners." Three outcomes, and more than one may happen:</p>
 <ul><li><b>A. Unmask.</b> He bargains. Greedy, not cruel, and he can be flipped into a double agent who feeds the Hawk false reports.</li><li><b>B. Chase.</b> He bolts down Wobble Lane. Athletics, Acrobatics or Stealth.</li><li><b>C. Fight.</b> A Spy (CR 1, 200 XP) plus one swarm of insects reskinned as moths (CR 1/2, 100 XP): 300 raw, 450 adjusted, Medium. He flees at half HP. Check the numbers against the SRD before you run it.</li></ul>
 <p>If he escapes, the Hawk learns what the party knows.</p>
 <h2>The wagon hoard (finale reward)</h2>
@@ -240,8 +250,7 @@ TIME = '''<div class="pg"><h1>Table timing and spotlight</h1>
 <tr><td>Rogue</td><td>Hidden Objects, a Sneak Attack on a wasp.</td></tr>
 <tr><td>Ranger</td><td>Speak with Animals: eagle, parrots, octopus, blink dogs, pseudodragon.</td></tr>
 <tr><td>Artificer</td><td>Mending on Sir Pinchley's claw, Detect Magic on the spoons.</td></tr></table>
-<h2>Still to build</h2>
-<ul><li>Printable Word Lock sheets, Hidden Objects scenes with item cards (4 + 6 + 3 = 13), the Who's Fibbing cards.</li><li>The five slips (Bryan's index cards).</li><li>The updated DM table card and the companion.</li><li>The opening monologue, the Pocket scene and the huddle in the companion.</li></ul></div>'''
+<h2>Built</h2><ul><li>The companion (sessions/session-3-companion.html) holds every scene, stat block and branch. This guide is the short version.</li><li>Print: Puzzle-Deck.pdf, Bryan-Slips.pdf, Found-Papers.pdf, Listing-Cards.pdf.</li></ul></div>'''
 
 
 def build():

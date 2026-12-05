@@ -27,6 +27,12 @@ Check here before reusing a name. **Played** means it happened at the table. Any
 | Bryan Listington | A cheerful real estate agent who shows the party five listings. |
 | Nosey Nora Notebook | The Gate & Ledger's correspondent on the Wobble Lane beat, with a loud voice and a tiny pencil. |
 | Squawk | A fat pigeon who delivers the Gate & Ledger and gives gossipy highlights. |
+| Pocket | Ten-year-old book thief in Scene 3. Paid two coppers a book by someone leaving moth-stamped coins in a hollow brick on Wobble Lane. |
+| Tuppence | Optional peddler with a traveling trunk at the end of Wobble Lane (shop). |
+| Gobbet | Pantry creature in the Teahouse that turns into whatever it eats. Key Lime Pie turns it into a key. |
+| Gran | The Teahouse's absent owner. Signs her notes "Gran." |
+| Hollis | The addressee of the Galleon captain's unfinished letter. |
+| The Thornwhistle family | Former keepers of the Lantern House. |
 
 ## Villains
 | Name | Who |
