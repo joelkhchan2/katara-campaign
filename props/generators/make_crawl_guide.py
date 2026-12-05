@@ -33,11 +33,11 @@ COMMON = '''<div class="pg"><h1>Session 3 Crawl Guide (DM only)</h1>
 
 <h2>Every crawl has the same three beats</h2>
 <table><tr><th>Room</th><th>What it is</th><th>Reward</th><th>Time</th></tr>
-<tr><td><b>1. Puzzle</b></td><td>A Word Lock or a Hidden Objects scene, with a hint ladder.</td><td>Map piece A</td><td>10 to 15 min</td></tr>
+<tr><td><b>1. Puzzle</b></td><td>A Word Lock or a Hidden Objects scene, with a hint ladder.</td><td>First map piece</td><td>10 to 15 min</td></tr>
 <tr><td><b>2. Encounter</b></td><td>Different in every listing: a fight, a social scene, a game or a mystery.</td><td>Coins and clues</td><td>15 to 20 min</td></tr>
 <tr><td><b>Short rest</b></td><td>"Take an hour." This lines up with the real break.</td><td></td><td>break</td></tr>
-<tr><td><b>3. Finale</b></td><td>Talk, trick or fight routes. A small moth detail in every finale.</td><td>Map piece B, the lead, one item, the base</td><td>25 to 30 min</td></tr></table>
-<p><b>Map pieces.</b> A and B are two halves of one vertical strip of the Wonder Map, joined along a jagged seam. The dot closes only when the halves meet. The strip shows one dot and some landmarks. Nobody can draw a partner line in Session 3. The ring only starts to work when the table holds a second strip.</p>
+<tr><td><b>3. Finale</b></td><td>Talk, trick or fight routes. A small moth detail in every finale.</td><td>Second map piece, the lead, one item, the base</td><td>25 to 30 min</td></tr></table>
+<p><b>Map pieces.</b> The first house holds two of the ten jagged Wonder Map pieces, one in room 1 and one in the finale. Nobody can draw a partner line in Session 3. A ring only starts to work when the table holds the piece with its partner mark.</p>
 <p><b>Treasure, per listing.</b> About 150 gp spread over the three rooms, and one common or uncommon item in the finale. Bryan's wagon adds about 300 gp and more (see Bryan).</p>
 <p><b>Outfitted base.</b> Whichever listing they clear is fully furnished and outfitted: four bedrooms, kitchen, dining, parlor, library, bathrooms, a lit forge, storage and an outdoor space. Nothing to buy. The d4 bless after a long rest at the base stays.</p>
 <p><b>Bryan's lie.</b> Every slip carries an "owner says" claim that Bryan made up. Each crawl contains evidence that contradicts it. Let the players find it. Bryan's cover lines are in the Bryan section.</p>
@@ -57,7 +57,7 @@ COMMON = '''<div class="pg"><h1>Session 3 Crawl Guide (DM only)</h1>
 def listing(num, name, wonder, shape, shape_line, strip, slip, lie, evidence, pitch, arrive, r1, r2, r3, rewards, base, bastion):
     return ('<div class="pg"><h1>%d. %s</h1><p class="sub"><span class="tag">%s</span><span class="tag">%s</span>%s</p>'
             '<div class="box"><b>Map strip:</b> %s<br><b>Bryan\'s slip:</b> %s<br><b>Bryan\'s pitch:</b> %s<br><b>The lie:</b> %s<br><b>Evidence they can find:</b> %s</div>'
-            '<h2>Arriving</h2>%s<h2>Room 1: puzzle (piece A)</h2>%s<h2>Room 2: encounter</h2>%s<h2>Finale (piece B)</h2>%s'
+            '<h2>Arriving</h2>%s<h2>Room 1: puzzle (first piece)</h2>%s<h2>Room 2: encounter</h2>%s<h2>Finale (second piece)</h2>%s'
             '<h2>Rewards</h2>%s<h2>The base, fully outfitted</h2>%s<p class="small"><b>Bastion note (level 5, 2024 rules, check the DMG):</b> %s</p></div>'
             % (num, name, wonder, shape, shape_line, strip, slip, pitch, lie, evidence, arrive, r1, r2, r3, rewards, base, bastion))
 
@@ -73,7 +73,7 @@ L1 = listing(
     + '<p>Bryan stays at the foot of the stair with the wagon. "I\'ll mind the horse." The horse looks at the sea and does not appear to mind.</p>',
     '<p><b>The Gate Lock (Word Lock: FLAME).</b> The rusted gate has five brass letter wheels on its padlock. On the back of the hanging sign, scratched small: <i>"I am fed at dusk and starve at dawn. I climb the wall but have no feet. Give me water and I am gone."</i> Wheels glow gold for a right letter in place and silver for a right letter elsewhere.</p>'
     '<ul><li><b>Hint 1 (after guess 3):</b> "What does a lighthouse keeper tend all night?"</li><li><b>Hint 2 (after guess 5):</b> "It starts with F."</li><li><b>Answer:</b> FLAME.</li></ul>'
-    '<p><b>Reward:</b> the gate swings open and a tin box in the gatehouse holds <b>piece A</b> and 20 gp. Rules moment: d20 plus a number against a target (Insight or Investigation on the sign).</p>',
+    '<p><b>Reward:</b> the gate swings open and a tin box in the gatehouse holds <b>the first map piece</b> and 20 gp. Rules moment: d20 plus a number against a target (Insight or Investigation on the sign).</p>',
     '<p><b>The Sea Cave (fight with a tide clock).</b> A cellar door opens into a cave that breathes with the tide. Five dog-sized crabs look up from the dock. The biggest has a chipped claw and a great deal of dignity.</p>'
     '<ul>' + stat('Sir Pinchley and his Four Cousins', '5 giant crabs, reskinned as glow-crabs that flash blue when startled. 125 XP raw, 250 adjusted: Easy.')
     + '</ul><p><b>Tide clock (6 boxes).</b> Mark one box at the start of each round from round 2. After round 2 the dock is wet (difficult terrain). After round 4, knee-deep (Athletics DC 10 to move more than 10 ft). At box 6 the water reaches the ledge, Sir Pinchley raises a claw and everyone must stop: a truce until low tide, and a trade. No damage from water.</p>'
@@ -135,7 +135,7 @@ L3 = listing(
     + '<p>Bryan stays at the foot of the tree. "Bees. I have a condition."</p>',
     '<p><b>The Trunk Door (Word Lock: GLADE).</b> The carved door has five wooden rings with letters. A line is cut into the frame: <i>"Where the trees step back and the sun comes in, deer step out to feed. What is this place?"</i></p>'
     '<ul><li><b>Hint 1 (after guess 3):</b> "A clearing in the forest."</li><li><b>Hint 2 (after guess 5):</b> "It starts with G."</li><li><b>Answer:</b> GLADE.</li></ul>'
-    '<p><b>Reward:</b> in a hollow knot beside the door, an acorn-cap pouch holds <b>piece A</b> and 20 gp.</p>',
+    '<p><b>Reward:</b> in a hollow knot beside the door, an acorn-cap pouch holds <b>the first map piece</b> and 20 gp.</p>',
     ra('A woman with bark-brown skin and leaf-green hair looks up from a watering can. "Oh good, tenants. I was starting to think the wasps would win."')
     + '<p><b>Sorrel, the dryad (friendly NPC).</b> She wants the wasps out of the honey room without hurting the bees. Persuasion DC 13, or Nature DC 10 to show the party understands. She is dry, direct and a little bossy. Two awakened shrubs follow her around waving rakes and making small grunting noises.</p>'
     '<p><b>She asks the party to choose how to go up:</b></p><ul><li><b>The spiral stair.</b> Safe and slow. She tells a story on the way and gives each PC 2 goodberries.</li><li><b>The rope bridges.</b> Acrobatics DC 10, or a fall into a net (no damage).</li><li><b>The vine lift.</b> Ask the tree politely (Nature DC 10). Fast, but the wasps notice.</li></ul>'
@@ -161,7 +161,7 @@ L4 = listing(
     '<p><b>The Steam Valve (Hidden Objects, 6 items).</b> The cloud is thin and the house is sinking an inch a minute. The spout\'s steam valve has lost six brass fittings, and they are scattered around the cluttered lounge among cushions, cups and teaspoons. Put them back and the spout breathes again.</p>'
     '<ul><li><b>Find:</b> valve wheel, pressure gauge, cork stopper, washer ring, whistle cap, steam knob.</li><li><b>Where (DM key):</b> wheel under a cushion, gauge in a teacup, stopper in the sugar bowl, washer ring on a hook of spoons, whistle cap behind a chair, knob on the windowsill.</li></ul>'
     '<p>If they take too long the Landing bumps the harbor wall with a harmless thump. Do not make it a penalty. Hints: "Which part of the room?" then "Check the table" then point at one.</p>'
-    '<p><b>Reward:</b> when the valve is whole, a torn piece of paper that a moth stuffed into the spout pops out on a rush of cloud. That is <b>piece A</b>.</p>',
+    '<p><b>Reward:</b> when the valve is whole, a torn piece of paper that a moth stuffed into the spout pops out on a rush of cloud. That is <b>the first map piece</b>.</p>',
     ra('A narrow pantry runs back from the lounge. A small round door with limes carved around it has a keyhole and no key. A round, jelly-bellied creature in a bib sits in front of it, looking hopeful. A cart in the middle holds eight covered dishes.')
     + '<p><b>Gobbet</b> turns into whatever it eats. It swipes a snack from the cart on odd rounds (d8). The right snack, <b>Key Lime Pie</b>, turns it into a brass key that opens the round door. Every form has 6 to 24 HP and is knocked out, not killed, at 0 HP. Full stat block and forms are in the companion.</p>'
     '<table><tr><th>Snack</th><th>Form</th><th>Notes</th></tr>'
@@ -195,7 +195,7 @@ L5 = listing(
     + '<p>Bryan stays at the foot of the gangplank with the wagon. "I\'ll mind the horse. Ships make me queasy."</p>',
     '<p><b>The Cabin Lock (Word Lock: RUNES).</b> The great cabin door has five stone slots with dwarven runes. Dormir can read them: each rune is a letter. A line is carved above: <i>"What the shipwright cut to keep the sea honest."</i> This is the Amberspire script, so it is Gabrielle\'s spotlight and Levi can help guess.</p>'
     '<ul><li><b>Hint 1 (after guess 3):</b> "What are the marks the dwarves carve called?"</li><li><b>Hint 2 (after guess 5):</b> "It starts with R."</li><li><b>Answer:</b> RUNES.</li></ul>'
-    '<p><b>Reward:</b> the door opens. The chart chest holds <b>piece A</b> and 20 gp. The captain\'s coat and the unfinished letter are here too.</p>',
+    '<p><b>Reward:</b> the door opens. The chart chest holds <b>the first map piece</b> and 20 gp. The captain\'s coat and the unfinished letter are here too.</p>',
     ra('The main deck is a tangle of rope and sunlight. Parrots hang in the rigging, bright and loud. As you step on, one of them says in a man\'s cheerful voice, "I\'ll mind the horse!" Another shrieks, "A real gem!"')
     + '<ul>' + stat('The crew', '2 swarms of ravens, reskinned as parrots. 100 XP raw, 150 adjusted: Easy. They mob anyone who climbs the rigging.') + '</ul>'
     '<p><b>The clue.</b> If the table listens, one parrot says, "Two pieces! Guarded! SEND THE HEROES!" in Bryan\'s voice. Let Katara put that together. It is a very direct clue, so you may prefer to let the parrots say only the first two lines until the finale.</p>'

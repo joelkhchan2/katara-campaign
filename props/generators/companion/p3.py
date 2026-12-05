@@ -31,7 +31,7 @@ GOBBET_BLOCK = ('<div class="stat"><h4>GOBBET</h4><div class="meta">Small fey (s
 
 L4 = sec('c4', '7.4 The Cloud-Moored Teahouse (a chain of games)', img('A2-The-Cloud-Moored-Teahouse', 'The Cloud-Moored Teahouse, Berth 12') + listing_head([
     ['Wonder', 'The Song (the deep sea). Map dot: a wave.'],
-    ['Map strip', 'The Star dot at the top, the Song dot on the southern coast, and the unmarked middle of the map.'],
+    ['Map pieces', 'The same two Session 3 pieces (see the reveal artifact).'],
     ['Bryan\'s lie', 'A tea merchant tired of the wind gave it up.'],
     ['The truth', 'The owner, Gran, left to visit a sick friend and meant to come back. She did not give it up.'],
     ['Evidence', 'A note pinned in the kitchen in Gran\'s hand: "Back at the full moon. Mind the pot. Do not sell!" Gobbet\'s pantry sign. The pseudodragon.'],
@@ -44,7 +44,7 @@ L4 = sec('c4', '7.4 The Cloud-Moored Teahouse (a chain of games)', img('A2-The-C
     ['Washer ring', 'Hanging on a hook with the spoons (top right).'], ['Whistle cap', 'Behind the chair, a small domed brass cap (right).'], ['Steam knob', 'On the windowsill (top left).']])
  + '<p><b>Optional finds (prizes):</b> a silver teaspoon on a saucer (5 gp) and a small brass candle lantern on the big table (10 gp). The players\' web page shows a gold shower and a pop-up for each.</p>'
  + hints('"Which part of the room?"', '"Check the table."', 'Point at one.') + '<p>If they take too long, the Landing bumps the harbor wall with a harmless thump. Do not make it a penalty.</p>'
- + '<p><b>Reward:</b> when the valve is whole, a torn piece of paper that a moth stuffed into the spout pops out on a rush of cloud. That is <b>map piece A</b>. The house rises an inch and the chimes ring.</p>'
+ + '<p><b>Reward:</b> when the valve is whole, a torn piece of paper that a moth stuffed into the spout pops out on a rush of cloud. That is <b>the first map piece</b>. The house rises an inch and the chimes ring.</p>'
  + '<h3>Room 2: Gran\'s Pantry and Gobbet (a feeding puzzle) <span class="tag">15 to 25 min</span></h3>'
  + read('A narrow pantry runs back from the lounge. White shelves and blue-flowered jars climb from floor to ceiling. At the far end is a small round door with limes carved all around the frame and a keyhole but no key. A round, soft, jelly-bellied creature in a bib sits in front of it, looking hopeful. In the middle of the floor is a little cart with eight covered dishes.')
  + '''<p><b>Set up.</b> Gobbet is a pantry creature that Gran fed, and it turns into whatever it eats. The moths scrambled it, so now it grabs snacks off the cart on its own. A small round door at the back leads to the Kettle Kitchen. The door has no key. The only way through is to get Gobbet to become the key. The right snack is <b>Key Lime Pie</b>. The seven other foods turn Gobbet into funny and sometimes grumpy forms.</p>
@@ -76,8 +76,8 @@ L4 = sec('c4', '7.4 The Cloud-Moored Teahouse (a chain of games)', img('A2-The-C
  + '''<p>1 pseudodragon, 50 XP: Easy. Telepathic.</p><ul>
 <li><b>Social route.</b> Insight DC 10 shows it is lonely. Persuasion DC 13 with a gift (a new teaspoon, a sugar cube). It stays as the house\'s guardian.</li>
 <li><b>Fight route.</b> Quick and silly. Its sting makes a character fall asleep.</li></ul>
-<p><b>Moth detail.</b> A moth wing scrap lies in the sugar hoard. <b>Map piece B</b> is under the sugar cubes.</p>
-<h3>Rewards</h3><ul><li><b>Map piece B</b> under the sugar hoard.</li><li><b>Item:</b> Cloak of Billowing (common).</li><li><b>Coins:</b> 40 gp from teapots, 70 gp from the hoard, 20 gp from room 1: about 150 gp.</li><li><b>Lead:</b> a tide chart on the wall and a spiral shell on the windowsill. Held to the ear it plays a long, low song from the deep sea. This points at the Song.</li></ul>''' + img('F5-The-Listening-Shell', 'The listening shell (a handout)', 'half')
+<p><b>Moth detail.</b> A moth wing scrap lies in the sugar hoard. <b>the second map piece</b> is under the sugar cubes.</p>
+<h3>Rewards</h3><ul><li><b>the second map piece</b> under the sugar hoard.</li><li><b>Item:</b> Cloak of Billowing (common).</li><li><b>Coins:</b> 40 gp from teapots, 70 gp from the hoard, 20 gp from room 1: about 150 gp.</li><li><b>Lead:</b> a tide chart on the wall and a spiral shell on the windowsill. Held to the ear it plays a long, low song from the deep sea. This points at the Song.</li></ul>''' + img('F5-The-Listening-Shell', 'The listening shell (a handout)', 'half')
  + '<h3>The base, fully outfitted</h3><p>Landing, Lounge, Kettle Kitchen, Tea Table for eight, four hammock bedrooms, a bath with a cloud steam room, Cloud Garden, Spout Forge on the Spout Deck, Lid Loft library with a telescope. It floats, so it can move to a new berth if the party wants. Gobbet naps by the pantry door.</p>'
  + '<p class="small"><b>Bastion note:</b> Library (Lid Loft), Garden (Cloud Garden), Smithy (Spout Forge).</p>' + branch([
     ['They never fix the valve', 'The house drifts down slowly. After a few minutes the Landing bumps the harbor wall. It is fine.'],
@@ -86,7 +86,7 @@ L4 = sec('c4', '7.4 The Cloud-Moored Teahouse (a chain of games)', img('A2-The-C
 
 L5 = sec('c5', '7.5 The Stranded Galleon (a ship that talks back)', img('A5-The-Stranded-Galleon', 'The Stranded Galleon, Capstan Point') + listing_head([
     ['Wonder', 'The Hammer (deep under a mountain forge). Map dot: a cross.'],
-    ['Map strip', 'The eastern lands and the Hammer dot.'],
+    ['Map pieces', 'The same two Session 3 pieces (see the reveal artifact).'],
     ['Bryan\'s lie', 'A retired sea captain. Free if you clear the crew.'],
     ['The truth', 'The captain never retired. He sailed out and did not come back, and the ship has been waiting.'],
     ['Evidence', 'An unfinished letter on the captain\'s desk: "Back by midsummer. Keep the Gull ready." His coat hangs on its hook. The parrots repeat Bryan\'s lines, which proves Bryan has been aboard.'],
@@ -96,7 +96,7 @@ L5 = sec('c5', '7.5 The Stranded Galleon (a ship that talks back)', img('A5-The-
  + '<h3>Room 1: The Cabin Lock (Word Lock: RUNES) <span class="tag">10 to 15 min</span></h3>' + img('D3-The-Cabin-Lock', 'The cabin lock: five dwarven rune stones')
  + '<p>The great cabin door has five stone slots with dwarven runes. <b>Dormir can read them: each rune is a letter.</b> A line is carved above:</p>' + read('<i>What the shipwright cut to keep the sea honest.</i>')
  + '<p>This is the Amberspire script, so it is Gabrielle\'s spotlight. Levi can help guess.</p>' + hints('"What are the marks the dwarves carve called?"', '"It starts with R."', 'RUNES.')
- + '<p><b>Reward:</b> the door opens. The chart chest holds <b>map piece A</b> and 20 gp. The captain\'s coat and the unfinished letter are here too.</p>'
+ + '<p><b>Reward:</b> the door opens. The chart chest holds <b>the first map piece</b> and 20 gp. The captain\'s coat and the unfinished letter are here too.</p>'
  + '<h3>Room 2: The Parrots on the Main Deck <span class="tag">15 to 20 min</span></h3>' + read('The main deck is a tangle of rope and sunlight. Bright, loud parrots hang in the rigging. As you step on, one of them says in a man\'s cheerful voice, "I\'ll mind the horse!" Another shrieks, "A real gem!"')
  + npc('The parrots', 'E9-The-Parrots', '2 swarms of ravens (reskinned)', 'Company. They have repeated whatever they hear for months.', 'They mimic the last voice they heard, loudly and badly. A parrot learns a PC\'s catchphrase and repeats it at the worst time.', 'Dive-bomb and flap whenever anyone climbs the rigging.', 'They have heard Bryan many times: "Two pieces! Guarded! SEND THE HEROES!" in his own voice. Let Katara put that together. It is a very direct clue, so you may let them say only the first two lines until the finale.')
  + '''<p>2 swarms of ravens (as parrots). 100 XP raw, 150 adjusted: Easy.</p><ul>
@@ -110,8 +110,8 @@ L5 = sec('c5', '7.5 The Stranded Galleon (a ship that talks back)', img('A5-The-
    '<li><b>Trick route.</b> Lure it back to the tide pool, or shut a hatch so it cannot reach the party (Athletics DC 13).</li>'
    '<li><b>Fight route.</b> It is in 3-foot water (difficult terrain for the party). It ink-clouds and retreats at half HP.</li>'
    '<li><b>Shove or grab</b> is the lesson here: let Levi try a Grab contest on a tentacle.</li></ul>'
- + '<p><b>Moth detail.</b> Old Bilge clutches a moth-wing scrap. <b>Map piece B</b> is in its den among shiny things. The anvil\'s maker\'s mark is Amberspire, and Dormir recognizes it.</p>' + img('F6-The-Anvil-Mark', 'The anvil\'s maker\'s mark (a handout)', 'half')
- + '<h3>Rewards</h3><ul><li><b>Map piece B</b> in the octopus\'s den.</li><li><b>Item:</b> Cap of Water Breathing (uncommon).</li><li><b>Coins:</b> 40 gp in the biscuit barrel, 90 gp in the den, 20 gp from room 1: about 150 gp.</li><li><b>Lead:</b> the Amberspire maker\'s mark on the anvil. This points at the Hammer.</li></ul>'
+ + '<p><b>Moth detail.</b> Old Bilge clutches a moth-wing scrap. <b>the second map piece</b> is in its den among shiny things. The anvil\'s maker\'s mark is Amberspire, and Dormir recognizes it.</p>' + img('F6-The-Anvil-Mark', 'The anvil\'s maker\'s mark (a handout)', 'half')
+ + '<h3>Rewards</h3><ul><li><b>the second map piece</b> in the octopus\'s den.</li><li><b>Item:</b> Cap of Water Breathing (uncommon).</li><li><b>Coins:</b> 40 gp in the biscuit barrel, 90 gp in the den, 20 gp from room 1: about 150 gp.</li><li><b>Lead:</b> the Amberspire maker\'s mark on the anvil. This points at the Hammer.</li></ul>'
  + '<h3>The base, fully outfitted</h3><p>Main Deck with a hanging herb garden, Great Cabin (table for ten), Galley, four cabins, two baths, Crow\'s Nest and Chart Room, Hold for storage, Shipwright\'s Forge in the hold with a lit forge and a dwarf-made anvil. The Stubborn Gull sailed up a storm tide and will not go back down.</p>' + img('B5-Galleon-Great-Cabin', 'The Great Cabin (the base interior)', 'half')
  + '<p class="small"><b>Bastion note:</b> Armory or Barrack (Great Cabin and cabins), Smithy (Shipwright\'s Forge), Storehouse (Hold).</p>' + branch([
     ['They solve the lock without Dormir', 'It works. The runes look like letters if you squint. Dormir\'s check gives advantage.'],
@@ -128,6 +128,7 @@ BRYAN = sec('bryan', '8. Bryan and the wagon', '''
     ['Cloud-Moored Teahouse', 'A tea merchant tired of the wind.', 'Gran\'s note pinned in the kitchen and the pseudodragon.'],
     ['Stranded Galleon', 'A retired sea captain.', 'The unfinished letter, the coat and the parrots.']]) + '''
 <h4>Bryan\'s cover lines</h4><ul><li>"The deed passed through the harbor office. I only deal with the agent."</li><li>"Paperwork mix-up. It happens. A real gem still."</li><li>"I will have the owner send a note. Tomorrow. First thing."</li><li>If challenged by a kid: "Families. They change their minds."</li></ul>
+<h4>When the wagon comes in</h4><p>It is there from the start, not a surprise. It first appears at the end of Scene 5, before any crawl: Bryan drives the party to the chosen house with Brinny pulling the cart. At every crawl Bryan stays at the foot of the building with the wagon and the horse (he never enters). The wagon is a side thread during the crawl and the main event after it. Order: arrival ride, a quick look after room 1 or the break if someone is curious, then the full search after the finale or whenever the hat comes off.</p>
 <h4>The wagon: three visits</h4>''' + table(['Visit', 'What they see', 'Check'], [
     ['Arrival', 'A cart marked "Listington Properties," Brinny the sarcastic horse, crates tied with string and tagged.', 'None'],
     ['After room 1 or the break', 'Tags name addresses the party has not visited, so Bryan has been inside the outer rooms of all five.', 'Investigation DC 12'],

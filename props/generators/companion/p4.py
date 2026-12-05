@@ -62,9 +62,9 @@ MAP = sec('appE', 'Appendix E: The Wonder Map (GM)', '''
     ['Cloud-Moored Teahouse', 'The Song', 'wave', 'Lantern House (the Horn)'],
     ['Stranded Galleon', 'The Hammer', 'cross', 'Thimble Cottage (the Vial)'],
     ['(North Pole)', 'The Star', 'circle with a dot', 'Old Gnarl Treehouse (the Seed)']]) + '''
-<p><b>Session 3.</b> Only one strip (two pieces) is held, so nobody can draw a partner line. The ring starts working when the table holds a second strip. Do not explain the pattern. If a player notices dots on opposite sides, say yes.</p>
+<p><b>Session 3.</b> Only two pieces are held, so nobody can draw a partner line. A ring starts working when the table holds the piece with its partner mark. Do not explain the pattern. If a player notices dots on opposite sides, say yes.</p>
 <p><b>GM only.</b> The unmarked middle is where the first great Wonder broke. The six marks on the Lantern House floor are the same ring with the middle empty. Do not reveal this.</p>
-<p><b>Joining the pieces.</b> Piece A and piece B have a jagged seam and fit together. The dot closes when the halves meet. Give the players the Wonder Map print and let them tape the halves. A viewer file (wonder-map-viewer.html) shows the DM view with the Hawk\'s home and lines.</p>''')
+<p><b>Joining the pieces.</b> The ten pieces are jagged and fit like a jigsaw, numbered 1 to 10 on the DM copy. Give the players the Wonder Map print with the unfound pieces fogged, and let them tape each piece in as they find it. A viewer file (wonder-map-viewer.html) shows the DM view with the Hawk\'s home and lines.</p>''')
 
 SHOP = sec('shop', 'Appendix F: Optional shop (5 to 10 minutes)', '''
 <p>Use this if the table wants to buy things before or between rooms. Keep it quick. The party has the 10 gp and little else from Session 2, so Judy\'s parents press a small purse into their hands (suggest 30 gp) and say "Spend it on something sensible." Everything here is an item from the Player\'s Handbook price list, or a small homemade item at a silly price.</p>

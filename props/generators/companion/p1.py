@@ -288,7 +288,7 @@ S5 = sec('scene5', '6. Scene 5: Bryan, the five slips, and the choice (0:55 to 1
 <li>Let each player say which slip calls to them and why. Ask: "What worries you?"</li>
 <li>Say yes to every reason. Do not steer.</li>
 <li>When they are ready, count three and everyone points at their top choice at once. If there is a tie, Levi breaks it.</li>
-<li>Whatever they choose first holds <b>the same two map pieces</b>, 3A in room 1 and 3B in the finale. Use the Wonder Map Reveal when they find them.</li></ul>
+<li>Whatever they choose first holds <b>the same two map pieces</b>, one in room 1 and one in the finale. Use the Wonder Map Reveal when they find them.</li></ul>
 <h4>If they suspect Bryan already (the sightings, Pocket\'s moth coin, the Starsilver, the moth)</h4>
 <p>Say yes. They can play along ("keep your friends close"), ask pointed questions, or follow him. Bryan stays cheerful and lies cleanly: "Everyone wears a hat." He cannot be caught on anything yet. Proof comes from the wagon and the receipt book (see <a href="#bryan">Bryan</a>). If they noticed the moth in Scene 4, he says, "Moths! The whole city is moths."</p>
 <h4>If the hat comes off, or Bryan cracks early</h4>

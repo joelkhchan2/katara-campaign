@@ -3,11 +3,11 @@ from h import *
 
 CRAWL_INTRO = sec('crawls', '7. The five crawls (the party picks one)', '''
 <p>Only the chosen house is played. The other four are prepped so any pick works, and they wait for later sessions (Bryan\'s receipt book lists them). Every crawl has the same three beats:</p>''' + table(['Room', 'What it is', 'Reward', 'Time'], [
-    ['1. Puzzle', 'A Word Lock or a Hidden Objects scene, with a hint ladder.', 'Map piece A', '10 to 15 min'],
+    ['1. Puzzle', 'A Word Lock or a Hidden Objects scene, with a hint ladder.', 'The first map piece', '10 to 15 min'],
     ['2. Encounter', 'Different in every house: a fight, a social scene, a game or a mystery.', 'Coins and clues', '15 to 20 min'],
     ['Short rest', '"Take an hour." Lines up with the real break.', '', 'break'],
-    ['3. Finale', 'Talk, trick or fight routes. A small moth detail in every finale.', 'Map piece B, the lead, one item, the base', '25 to 30 min']]) + '''
-<p><b>Map pieces.</b> Whichever house the party clears first holds the same two pieces, 3A in room 1 and 3B in the finale. They are two halves of one vertical strip of the Wonder Map, joined along a jagged seam. The strip shows the dark ring in the northern desert and some landmarks. Reveal them in the Wonder Map Reveal artifact (the Interactive tools box). Nobody can draw a partner line in Session 3. The ring only starts to work when the table holds a second strip (see Appendix E).</p>
+    ['3. Finale', 'Talk, trick or fight routes. A small moth detail in every finale.', 'The second map piece, the lead, one item, the base', '25 to 30 min']]) + '''
+<p><b>Map pieces.</b> Whichever house the party clears first holds the same two pieces: the first is in room 1 and the second is in the finale. The map is cut into 10 jagged, irregular pieces, numbered 1 to 10, and the two Session 3 pieces are marked in the Wonder Map Reveal artifact (the Interactive tools box). They need not touch. One piece shows Baldur\'s Gate and the other a dark ring. Nobody can draw a partner line in Session 3. A ring starts to work only when the table holds the piece with its partner mark (see Appendix E).</p>
 <p><b>Treasure.</b> About 150 gp over the three rooms and one item in the finale. Bryan\'s wagon adds about 300 gp and more.</p>
 <p><b>Bryan\'s lie.</b> Every slip carries an "owner says" claim Bryan made up. Each crawl has evidence that contradicts it. Let the players find it. If they connect it, great. If not, the receipt book does it later.</p>
 <p><b>Outfitted base.</b> Whichever house they clear is fully furnished and outfitted: four bedrooms, kitchen, dining, parlor, library, baths, a lit forge, storage and outdoor space. Nothing to buy. The d4 bless after a long rest stays. Bastion (2024) begins at level 5 with two Special Facilities, so each crawl lists houses that suit it (facility names are from memory, check the DMG).</p>
@@ -22,7 +22,7 @@ def listing_head(facts):
 
 L1 = sec('c1', '7.1 The Lantern House (tide race)', img('A1-The-Lantern-House', 'The Lantern House, 1 Gull Stair, Harbor Cliffs') + listing_head([
     ['Wonder', 'The Horn (the Hawk has it). Map dot: a spiral.'],
-    ['Map strip', 'Anauroch and the Horn dot. The six marks on the lamp room floor match it.'],
+    ['Map pieces', 'The same two Session 3 pieces. One shows the Horn ring in the northern desert, and the six marks on the lamp room floor match it.'],
     ['Bryan\'s lie', 'The harbor authority owns it. (The stamp reads "Authroity.")'],
     ['The truth', 'The Thornwhistle family kept the light for generations. They left in a hurry when the moths came.'],
     ['Evidence', 'A brass plate on the Keeper\'s Hall mantel: "Kept by the Thornwhistle family. Not for sale." The keeper\'s log names them. Investigation DC 12 on the slip catches the misspelling.'],
@@ -33,7 +33,7 @@ L1 = sec('c1', '7.1 The Lantern House (tide race)', img('A1-The-Lantern-House', 
  + '''<p>The gate has a padlock of five brass letter wheels. The back of the hanging sign has a riddle scratched into the wood:</p><div class="read"><i>I am fed at dusk and starve at dawn. I climb the wall but have no feet. Give me water and I am gone.</i></div>''' + img('D4-The-Keepers-Sign', 'The back of the sign (add the riddle in your layout)', 'half')
  + hints('"What does a lighthouse keeper tend all night?"', '"It starts with F."', 'FLAME. (Five letters: F, L, A, M, E.)')
  + '<p><b>How it runs:</b> a Word Lock sheet (see Appendix C). Use the Word Locks player page on the tablet (green is the right letter in the right place, yellow is the right letter in the wrong place, faded grey is not in the word) or the printed sheet. Six guesses. No penalty for a miss.</p>'
- + '<p><b>Reward:</b> the gate swings open. A tin box in the gatehouse holds <b>map piece A</b> and 20 gp. Piece A has a torn jagged edge and a faint moth-dust smear.</p>'
+ + '<p><b>Reward:</b> the gate swings open. A tin box in the gatehouse holds <b>the first map piece</b> and 20 gp. It has a torn jagged edge and a faint moth-dust smear.</p>'
  + '<div class="rules"><b>Rules moment:</b> d20 plus a number against a target (Insight or Investigation on the sign).</div>'
  + '<h3>Between rooms: the Keeper\'s Hall <span class="tag">3 min</span></h3>' + read('Inside the tower door is a round hall with a table for ten and a cold hearth. A brass plate hangs over the mantel, and a leather logbook lies open on a desk. A cellar door stands ajar, and cold air smells of salt and a very old fish.')
  + '<p>This is where the evidence lives. Let them read the plate ("Kept by the Thornwhistle family. Not for sale.") and the keeper\'s log (print it, see the Print section). Ask Katara: "Who does that sound like?" It contradicts Bryan\'s "harbor authority." The cellar door leads down to room 2.</p>'
@@ -50,18 +50,20 @@ L1 = sec('c1', '7.1 The Lantern House (tide race)', img('A1-The-Lantern-House', 
 <li><b>Light cantrip on a coin</b> lures the crabs off the dock.</li>
 <li><b>Shove a crab into the tide</b> (Athletics contest against its Acrobatics +2). A grabbed crab cannot flee.</li>
 <li><b>Sillier:</b> the crabs clack applause when someone does something clever.</li></ul>
-<p><b>Rewards:</b> 40 gp of pearls on the dock. Short rest here.</p>
+<p><b>Why it is a fight, and what ends it.</b> The moths dusted the crabs' shells, and since then every footstep sounds like an intruder. Sir Pinchley promised the Thornwhistles he would hold the dock until they came back, and he takes "winged one" visitors for the ones who drove them out. He wants proof the party is not that. It ends when the claw is mended, when the tide truce lands in round 7, when two cousins fall (the rest retreat), or when Sir Pinchley hits half HP and asks for terms. Nobody dies unless the table insists.</p>
+<p><b>Rewards:</b> 40 gp of pearls on the dock and a <b>spell scroll (Cure Wounds, 1st level)</b> in the waxed emergency kit under the boat seat. Dormir can cast it, and so can Levi if he plays a Ranger or Artificer. Judy cannot. Anyone can tell what it is with an Arcana check (DC 11) or by asking Dormir. Swap the spell to suit the table. Short rest here.</p>
 <h3>Finale: The Lamp Room <span class="tag">25 to 30 min</span></h3>''' + img('B1-Lantern-House-Keepers-Hall', 'The Keeper\'s Hall (the base interior)', 'half')
  + read('The lamp room is white and gold. A flame that is not fire burns inside a lens of nested glass rings, with mirrors all around the room. Two flocks of ravens argue in the rafters, a giant eagle stares from a nest by the window, and dozens of moths hang in the air in neat rows.')
  + npc('The giant eagle', 'E12-The-Giant-Eagle', 'Nest guardian', 'To keep her eggs safe.', 'Silent. She understands Common and Auran. She answers with eyes and wing positions.', 'Tilts her head and fans one wing toward whatever she is threatened by.', 'She nested here because the lamp light is warm. The ravens bother her but she has not fought them.')
- + '<p><b>Creatures:</b> 2 swarms of ravens and 1 giant eagle. 300 XP raw, 600 adjusted: Medium, just under Hard. The eagle fights only if her nest is threatened. The ravens have been stealing shiny things, including map piece B, which has a foil seal.</p>'
+ + '''<p><b>Why they are here (nobody is guarding the lamp).</b> The eagle lives here: the lamp is warm, the window is high, and her eggs are safe from anything that walks. The two raven flocks hoard here because the lens and the brass sun are the shiniest things for miles, and each flock thinks the room is theirs. They have started pecking at the eagle's eggs, which look shiny too, and the moth dust has made everyone short-tempered. The moths are watching for the Hawk and report back. What ends it: the eagle is safe and the ravens get something better than the lens (the mirror light show, a fair trade of shinies, or a shiny object the party offers), or the moths leave and the tempers cool.</p>
+''' + '<p><b>Creatures:</b> 2 swarms of ravens and 1 giant eagle. 300 XP raw, 600 adjusted: Medium, just under Hard. The eagle fights only if her nest is threatened. The ravens have been stealing shiny things, including the second map piece, which has a foil seal.</p>'
  + '''<ul>
 <li><b>Calm route (mirrors).</b> Turn three mirrors so the beam hits the brass sun on the far wall. Warm light makes the birds drowsy. Investigation DC 10 to spot the target. Hints: "The brass sun is shiny." Then: "The beam goes where the mirror points."</li>
 <li><b>Talk route.</b> The eagle understands Common. Persuasion DC 13 with a gift (a fish, a safe corner, the shiny things back). A Ranger can use Speak with Animals.</li>
 <li><b>Fight route.</b> Faerie Fire on the ravens, Burning Hands on a swarm. The eagle joins if the nest is hit.</li></ul>
 <p><b>Moth detail (Clue D).</b> When the room is calm, the moths drift out through the gallery door and the birds settle at once. Ask Katara what she notices.</p>
 <p><b>The six marks.</b> Beneath the lens, six small marks in the dust form a ring with an empty middle: a spiral, a diamond, a triangle, a wavy line, a plus sign, a circle with a dot. Do not explain them. Ask: "What do you think those are?"</p>''' + img('F2-The-Six-Marks', 'The six marks (a handout)', 'half') + img('F3-The-Keepers-Log', 'The keeper\'s log (a handout; text in the Print section)', 'half')
- + '''<h3>Rewards</h3><ul><li><b>Map piece B</b> in the ravens\' stash with the stolen shiny things.</li><li><b>Item:</b> Driftglobe (uncommon).</li><li><b>Coins:</b> 90 gp from the stash. Total about 150 gp.</li><li><b>Lead:</b> the six marks and the moths point at the Hawk and the Horn.</li></ul>
+ + '''<h3>Rewards</h3><ul><li><b>The second map piece</b> in the ravens\' stash with the stolen shiny things.</li><li><b>Item:</b> Driftglobe (uncommon).</li><li><b>Coins:</b> 90 gp from the stash. Total about 150 gp.</li><li><b>Lead:</b> the six marks and the moths point at the Hawk and the Horn.</li></ul>
 <p><b>Spotlight.</b> Katara: the riddle, the log and the six marks. Gabrielle: Light on a coin, Cure Wounds on Sir Pinchley\'s claw. Levi: Grab or Shove a crab, turning the mirrors, and his book if it is birds or puzzles.</p>
 <h3>The base, fully outfitted</h3><p>Keeper\'s Hall (kitchen, dining for ten), four wedge-shaped bedrooms, two baths, Reading Room, Chart Room, Oil Cellar with a lit forge, Sea Cave with dock and boat, Lamp Room. The Keeper\'s Light keeps it warm and looks brighter from outside when someone is home. Ask each player where in the lighthouse their wish from Scene 4 lives, and let them place it.</p>
 <p class="small"><b>Bastion note (level 5, 2024 rules, check the DMG):</b> Library or Arcane Study (Reading Room and Chart Room), Smithy (Oil Cellar), Sanctuary or Storehouse (Sea Cave).</p>''' + branch([
@@ -72,7 +74,7 @@ L1 = sec('c1', '7.1 The Lantern House (tide race)', img('A1-The-Lantern-House', 
 
 L2 = sec('c2', '7.2 Thimble Cottage (cozy mystery)', img('A4-Thimble-Cottage', 'Thimble Cottage, 9 Thimble Lane') + listing_head([
     ['Wonder', 'The Vial (the Hawk has it). Map dot: a diamond.'],
-    ['Map strip', 'The Moonshae Isles and the Vial dot, plus the compass rose.'],
+    ['Map pieces', 'The same two Session 3 pieces (see the reveal artifact).'],
     ['Bryan\'s lie', 'A retired seamstress moved to the country.'],
     ['The truth', 'She did not move away. She fled out the back, sneezing dust, when a man in a big hat started leaving sugar for the spoons. She is at her sister\'s across the river.'],
     ['Evidence', 'Unopened letters addressed to her on the hall table. The calendar is crossed out to a Tuesday. Her good scissors still hang on the wall. The Teaspoon eventually confesses.'],
@@ -85,7 +87,7 @@ L2 = sec('c2', '7.2 Thimble Cottage (cozy mystery)', img('A4-Thimble-Cottage', '
     ['Hare tile', 'Poking out of a coat pocket (the purple coat).'], ['Heron tile', 'In the umbrella stand (right).']])
  + '<p><b>Bonus items (not on the list):</b> a gold button on the hall table (5 gp) and a pair of brass-tipped knitting needles stuck in the yarn basket (10 gp). The scissors on the wall hook, the pile of unopened letters and the wall calendar are the plant for the lie. Do not point at them.</p>'
  + hints('"Which part of the room?"', '"Look at the shelf. Or the stand."', 'Point at one tile.') + '<p><b>Rules moment:</b> ability checks. Investigation DC 10 finds a tile fast.</p>'
- + '<p><b>Reward:</b> all four tiles in the slots and the door opens. <b>Map piece A</b> is in the seamstress\'s pattern envelope on the sewing table, with 30 gp in a tea tin.</p>'
+ + '<p><b>Reward:</b> all four tiles in the slots and the door opens. <b>the first map piece</b> is in the seamstress\'s pattern envelope on the sewing table, with 30 gp in a tea tin.</p>'
  + '<h3>Room 2: The Long Kitchen (the Teaspoon Brigade, and Who\'s Fibbing) <span class="tag">15 to 20 min</span></h3>' + read('The kitchen smells of bread and apples, and a long table is laid for tea. Three silver spoons hover over it. When you step in, they all turn to look. One taps the table and another pours.')
  + npc('The Teaspoon Brigade', 'E10-The-Teaspoon-Brigade', '3 flying swords reskinned as spoons', 'Company. They have been lonely and frightened since the owner left.',
        'The Teaspoon is prim and fussy. The Dessert Spoon is hearty. The Ladle speaks slowly and warmly. All "talk" by tapping, clinking and pouring. Say what they mean aloud.',
@@ -105,8 +107,8 @@ L2 = sec('c2', '7.2 Thimble Cottage (cozy mystery)', img('A4-Thimble-Cottage', '
  + '''<p>1 rust monster, 100 XP: Easy. Hungry, not cruel. For this table, its antennae only affect buckets and spoons unless a player chooses to risk their own gear.</p>
 <ul><li><b>The trick.</b> A bucket of nails is in the cellar (Investigation DC 10). Lure it into the garden. Animal Handling DC 13 calms it.</li>
 <li><b>Levers.</b> Shut it in the cellar with the nail bucket (Athletics DC 13). Leave a trail of nails out the back. Hand it a horseshoe so it ignores Dormir\'s armor for a round. A readied "when it reaches for the nails, I drop the hatch" gets advantage.</li></ul>
-<p><b>Moth detail.</b> Moth dust coats the flue. <b>Map piece B</b> is tucked in the bellows, where a moth hid it.</p>
-<h3>Rewards</h3><ul><li><b>Map piece B</b> in the bellows.</li><li><b>Item:</b> Clockwork Amulet (common).</li><li><b>Coins:</b> 50 gp in kitchen drawers, 70 gp by the forge. About 150 gp total with room 1.</li><li><b>Lead:</b> a clock on the mantel stopped at the same minute as a clock in the attic. Nobody knows why. This points at the Vial. A door that appears behind the pantry on cloudy days is a later hook.</li></ul>
+<p><b>Moth detail.</b> Moth dust coats the flue. <b>the second map piece</b> is tucked in the bellows, where a moth hid it.</p>
+<h3>Rewards</h3><ul><li><b>the second map piece</b> in the bellows.</li><li><b>Item:</b> Clockwork Amulet (common).</li><li><b>Coins:</b> 50 gp in kitchen drawers, 70 gp by the forge. About 150 gp total with room 1.</li><li><b>Lead:</b> a clock on the mantel stopped at the same minute as a clock in the attic. Nobody knows why. This points at the Vial. A door that appears behind the pantry on cloudy days is a later hook.</li></ul>
 <h3>The base, fully outfitted</h3><p>Hall of Coats, Long Kitchen (table seats ten), Great Room with a rug woven as a map of Baldur\'s Gate, Reading Loft, four bedrooms that furnish themselves, two baths, Smithy with a forge, Conservatory, Attic Observatory. Doors adjust to the height of whoever opens them. The cottage never speaks. The seamstress sends a letter after a week: "Keep the spoons happy."</p>''' + img('B4-Thimble-Cottage-Great-Room', 'The Great Room (the base interior)', 'half')
  + '<p class="small"><b>Bastion note:</b> Smithy or Workshop (the Smithy), Library (Reading Loft), Garden or Greenhouse (Conservatory).</p>' + branch([
     ['They never notice the scissors', 'The Ladle blurts, "She would never leave without her scissors!" and the Teaspoon wilts.'],
@@ -116,7 +118,7 @@ L2 = sec('c2', '7.2 Thimble Cottage (cozy mystery)', img('A4-Thimble-Cottage', '
 
 L3 = sec('c3', '7.3 Old Gnarl Treehouse (an ally crawl)', img('A3-Old-Gnarl-Treehouse', 'Old Gnarl Treehouse, end of Mossy Row') + listing_head([
     ['Wonder', 'The Seed (location unknown). Map dot: a triangle.'],
-    ['Map strip', 'The Sword Coast with a Baldur\'s Gate marker, and a far-southwest dot.'],
+    ['Map pieces', 'The same two Session 3 pieces (see the reveal artifact).'],
     ['Bryan\'s lie', 'A wizard owned it and moved away years ago.'],
     ['The truth', 'Nobody owns Old Gnarl. Sorrel the dryad has lived in it since it was an acorn.'],
     ['Evidence', 'Sorrel: "I have lived here since it was an acorn. No wizard ever signed for it." Her apron holds the only papers: none.'],
@@ -125,7 +127,7 @@ L3 = sec('c3', '7.3 Old Gnarl Treehouse (an ally crawl)', img('A3-Old-Gnarl-Tree
  + '<p>Bryan stays at the foot of the tree. "Bees. I have a condition."</p>'
  + '<h3>Room 1: The Trunk Door (Word Lock: GLADE) <span class="tag">10 to 15 min</span></h3>' + img('D2-The-Trunk-Door', 'The trunk door: five wooden rings')
  + '<p>The carved door has five wooden rings with letters. A line is cut into the frame:</p>' + read('<i>Where the trees step back and the sun comes in, deer step out to feed. What is this place?</i>')
- + hints('"A clearing in the forest."', '"It starts with G."', 'GLADE.') + '<p><b>Reward:</b> in a hollow knot beside the door, an acorn-cap pouch holds <b>map piece A</b> and 20 gp.</p>'
+ + hints('"A clearing in the forest."', '"It starts with G."', 'GLADE.') + '<p><b>Reward:</b> in a hollow knot beside the door, an acorn-cap pouch holds <b>the first map piece</b> and 20 gp.</p>'
  + '<h3>Room 2: Sorrel the dryad (a social scene) <span class="tag">15 to 20 min</span></h3>' + read('A woman with bark-brown skin and leaf-green hair looks up from a watering can. "Oh good, tenants. I was starting to think the wasps would win."')
  + npc('Sorrel the dryad', 'E6-Sorrel-the-Dryad', 'Friendly NPC (companion)', 'The wasps out of the honey room, but not hurt. She is worried about the bees.', 'Dry, direct and a little bossy. She says "Mm" before every opinion. She calls the party "tenants" until she likes them.', 'Wipes her hands on her apron, which is full of seed packets.', 'She knows the moths came with the winged stranger. She has a seed packet with a map of a grove. She will show it at the end.',
        '<p><b>Companion rules.</b> She travels with them and can cast entangle or barkskin if asked politely. She never attacks. If a player wants to play her, say no. You play her.</p>')
@@ -141,8 +143,8 @@ L3 = sec('c3', '7.3 Old Gnarl Treehouse (an ally crawl)', img('A3-Old-Gnarl-Tree
 <li><b>Dryad route.</b> Sorrel entangles the wasps. She can charm the bees but not the wasps.</li>
 <li><b>Fight route.</b> Quick. Poison makes them fall asleep.</li>
 <li><b>Levers.</b> Shove or grab a wasp to keep it from the shrieker (they are Medium, so it works).</li></ul>
-<p><b>Moth detail.</b> Moths circle the honey, drawn to the amber light. <b>Map piece B</b> is stuck in the honeycomb.</p>
-<h3>Rewards</h3><ul><li><b>Map piece B</b> in the honeycomb.</li><li><b>Item:</b> Pot of Awakening (common).</li><li><b>Coins:</b> 130 gp from old pouches in the hive plus 20 gp from room 1: about 150 gp. A jar of honey that does not run out.</li><li><b>Lead:</b> a seed packet in Sorrel\'s apron marked with a hand-drawn map of a grove that regrows overnight. This points at the Seed.</li></ul>''' + img('F4-The-Seed-Packet', 'The seed packet (a handout)', 'half')
+<p><b>Moth detail.</b> Moths circle the honey, drawn to the amber light. <b>the second map piece</b> is stuck in the honeycomb.</p>
+<h3>Rewards</h3><ul><li><b>the second map piece</b> in the honeycomb.</li><li><b>Item:</b> Pot of Awakening (common).</li><li><b>Coins:</b> 130 gp from old pouches in the hive plus 20 gp from room 1: about 150 gp. A jar of honey that does not run out.</li><li><b>Lead:</b> a seed packet in Sorrel\'s apron marked with a hand-drawn map of a grove that regrows overnight. This points at the Seed.</li></ul>''' + img('F4-The-Seed-Packet', 'The seed packet (a handout)', 'half')
  + '<h3>The base, fully outfitted</h3><p>Root Hall, Hearth Kitchen, Dining Deck for eight, Great Room, four bedroom pods on four platforms, a bath with a copper tub in a knothole and a rain-barrel shower, Crown Library, Honey Room, Workshop with a lit forge. Sorrel keeps a hammock in a tree and says she was here first.</p>' + img('B3-Treehouse-Great-Room', 'The Great Room (the base interior)', 'half')
  + '<p class="small"><b>Bastion note:</b> Garden or Sanctuary (Crown Library and the grounds), Library, Workshop or Smithy.</p>' + branch([
     ['They refuse Sorrel\'s help', 'She says "Mm" and goes back to her watering. She shows up at the finale anyway, annoyed.'],
