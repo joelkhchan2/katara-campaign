@@ -58,7 +58,7 @@ def grp_blank(cls, title, n):
             % (cls, n, title, n * 12))
 
 def blank_p1():
-    top = ('<div class="band"><div class="portrait">Draw your hero</div><div class="t"><h1>MY HERO</h1></div>'
+    top = ('<div class="band"><div class="portrait"></div><div class="t"><h1>MY HERO</h1></div>'
            '<div class="f"><div>Hero name <span></span></div><div>Player <span></span></div>'
            '<div>Race <span></span></div><div>Class and subclass <span></span></div>'
            '<div>Level <span></span></div><div>Background <span></span></div></div></div>')
