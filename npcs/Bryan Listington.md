@@ -1,5 +1,8 @@
 # Bryan Listington (GM only)
 
+> **Status after Session 3: gone.** Exposed early by the wagon search (hat sleeve, notebook), then fought the party at Thimble Cottage over the map pieces. He declared himself "one of the scouts and lieutenants of the Hawk", guarding "the Hawk's old homes where he hid some of his treasures", and said he took the cottage from Meredith. Sylvana's Magic Missile knocked him into the trash can, Gobbet turned him into lettuce, and Alfred ate him. His coat held the other four listings, and the party has his wagon. The notes below are the prep version, kept for reference. The Hawk has lost a scout and may notice.
+
+
 Cheerful real estate agent who shows the party five listings in Session 3. **Secretly one of the Hawk's moths (a mothkin), and his paid spy.** Greedy, not cruel, and he can be flipped. He knows his "client" only as a winged stranger who pays well and never signs a name. He does not know who the Hawk was, so nothing about the Breaking is at risk.
 
 ## Voice and tics

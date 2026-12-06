@@ -5,6 +5,9 @@ Ex-Christmas elves who left the North Pole and run **Wrapped and Read** on Wobbl
 ## Names
 Not set. Katara names them and decides how they sound and who does what, at the table in Session 3. Record the names here and in `campaign/Name Index.md`. Say yes if she wants one parent only, or extra relatives.
 
+## Played in Session 3
+They were researchers in Santa's workshop, "the ones who learned what every kid wanted", so they are very good at finding information. They told the party the shop is too crowded with fans to be a base, and offered to research the six Wonders. That evening their crate arrived: books, annotated maps and torn pages, a page of symbols, and the ten-pocket map frame with the Star inked in. Still unnamed. Katara did not name them.
+
 ## Want
 Keep the shop open and keep Judy safe. They are proud of her and will not say so first.
 

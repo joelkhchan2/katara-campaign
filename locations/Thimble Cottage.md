@@ -1,6 +1,6 @@
 # Thimble Cottage
 
-**Status:** Proposed base (Session 3 option D, the cottage that is bigger inside). Working name only; the players can rename it. Not yet played.
+**Status:** **The party's base since Session 3** (Dec 5, 2026). Cleared and claimed. The players can still rename it. Residents: the party (5 rooms, one bed in the library), two spoons sworn to guard the dining room, Sylvana's footed spoon, Biscuit the rust monster, a cat, a reindeer, and Gobbet in the trash can (status unknown). Owner Meredith Thimble is missing; Bryan claimed he drove her out. The pantry restocks itself daily with snacks (Bryan's pitch, now canon). See `sessions/Session 3.md`.
 **Where:** Wedged between a cobbler's and a chandler's on a crooked lane in Baldur's Gate.
 **One line:** A cottage the size of a garden shed from outside and a whole home inside.
 
