@@ -1,6 +1,6 @@
 # Sylvana Oakenson
 
-**Player:** Paris. New in Session 3. Age and relation to the family are not recorded; ask Joel. **Class:** Artificer, level 3, from a pre-built sheet. Her staff "splits in two and becomes two thunder gloves", which reads as the Armorer's Thunder Gauntlets (confirm). Forest elf.
+**Player:** Paris (11), Joel's niece. New in Session 3. **Class:** Artificer, level 3, from a pre-built sheet. Her staff "splits in two and becomes two thunder gloves", which reads as the Armorer's Thunder Gauntlets (confirm). Forest elf.
 
 ## What the table established (Session 3)
 - **Look:** green cloak, brown pants, a staff crackling with lightning.

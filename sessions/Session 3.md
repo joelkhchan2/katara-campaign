@@ -105,7 +105,7 @@ You found a home. Thimble Cottage on Thimble Lane looks like a garden shed from 
 - The Thimble lead (two stopped clocks and the diamond bottle, which points at the Vial) was never found.
 
 ## To confirm with Joel
-- Paris: their age, how they relate to the family, and pronouns. Is Sylvana an Armorer artificer? (The staff splits into two thunder gloves.)
+- Paris is Joel's niece, aged 11 (confirmed). Is Sylvana an Armorer artificer? (The staff splits into two thunder gloves.)
 - Whose reindeer it is. Name "Bob", green nose? The table talk was unclear.
 - Magic item holders, especially the Eyes of Charming, the Pearl of Power and the Eyes of the Eagle.
 - Dormir is now female: Gabrielle said "I think it will be a female." Confirm she/her.
