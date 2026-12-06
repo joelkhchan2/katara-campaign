@@ -35,6 +35,7 @@ Gabrielle and Priscilla play for fun and have not fleshed out their characters b
   - **Time ran out before the lead pick.** Put the end-of-session beat on a hard clock, or move it to the start of the next session.
   - **Magic items are strong now** (Helm of Telepathy, Broom of Flying, Slippers of Spider Climbing) and each PC has about 150 gp or more. Mysteries need guarded minds, and climbs and chasms need another twist.
   - **Long rests can happen mid-dungeon,** so attrition does not build. Put rests on a clock if danger should matter.
+- **Table rules (from Session 3, see `rules/House Rules.md`):** one combat pet per player, acting on the owner's turn. No PC attacks another PC unless both players say yes. For Levi and Paris, losing moves the story on: unconscious saves, and a cost (captured, an item lost, the villain escapes) in place of death. Give each NPC about three questions, then make something happen. Once per fight, hand the description of a finishing blow to a player who has not had one yet.
 - **Spotlight:** Every session gives each PC at least one real scene. Look for joint scenes between PCs before defaulting to solo beats.
 
 ## Player agency - a hard rule

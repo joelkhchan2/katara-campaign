@@ -1,5 +1,7 @@
 # Props
-- `standing/` holds props reused across sessions.
+- `standing/` holds props reused across sessions:
+  - `Table-Kit.pdf` (from `generators/make_table_kit.py`, then `render_html_pdf.js`): dice card x2, turn cards x4, fold-over initiative tents, HP and slot trackers for each PC. Print on card stock.
+  - `Sheet-Judy.pdf`, `Sheet-Dormir.pdf`, `Sheet-Chibi.pdf`, `Sheet-Sylvana.pdf`, `Sheet-Blank.pdf` (from `generators/make_fillable_sheets.py`): typed, fillable level 3 sheets. Every box is an editable form field. Values marked (check) are guesses to confirm with the player.
 - `session-N/` holds props for a single session.
 - `generators/` holds the PDF helper. See the `handout-pdf` skill.
 - Art for this campaign (Clarence, Noelle, Santa, Santa's office, Dormir, Judy and more) lives in Joel's Drive, not in this repo.
